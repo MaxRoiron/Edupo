@@ -1,0 +1,131 @@
+[
+  {
+    "id": "constitution-timeline-001",
+    "mode": "structure_politique",
+    "tags": [
+      "constitution"
+    ],
+    "type": "timeline",
+    "verifiable": true,
+    "data": {
+      "title": "Les grandes étapes de la Ve République",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Adoption de la Constitution de la Ve République",
+          "dateLabel": "1958"
+        },
+        {
+          "id": "2",
+          "label": "Référendum : élection du Président au suffrage universel direct",
+          "dateLabel": "1962"
+        },
+        {
+          "id": "3",
+          "label": "60 députés ou 60 sénateurs peuvent saisir le Conseil constitutionnel",
+          "dateLabel": "1974"
+        },
+        {
+          "id": "4",
+          "label": "Référendum : passage au quinquennat",
+          "dateLabel": "2000"
+        },
+        {
+          "id": "5",
+          "label": "Grande révision constitutionnelle (création de la QPC)",
+          "dateLabel": "2008"
+        }
+      ],
+      "explanation": "La Constitution de 1958 a été révisée plus de vingt fois ; la réforme de 2008 est la plus importante."
+    }
+  },
+  {
+    "id": "republique-timeline-001",
+    "mode": "structure_politique",
+    "tags": [
+      "republique"
+    ],
+    "type": "timeline",
+    "verifiable": true,
+    "data": {
+      "title": "Les fondements de la République",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Déclaration des droits de l’homme et du citoyen",
+          "dateLabel": "1789"
+        },
+        {
+          "id": "2",
+          "label": "Proclamation de la Ire République",
+          "dateLabel": "1792"
+        },
+        {
+          "id": "3",
+          "label": "Suffrage universel masculin",
+          "dateLabel": "1848"
+        },
+        {
+          "id": "4",
+          "label": "La Marseillaise devient l’hymne national",
+          "dateLabel": "1879"
+        },
+        {
+          "id": "5",
+          "label": "Loi de séparation des Églises et de l’État",
+          "dateLabel": "1905"
+        },
+        {
+          "id": "6",
+          "label": "Droit de vote des femmes",
+          "dateLabel": "1944"
+        }
+      ]
+    }
+  },
+  {
+    "id": "parcours-loi-timeline-001",
+    "mode": "structure_politique",
+    "tags": [
+      "parcours-loi"
+    ],
+    "type": "timeline",
+    "verifiable": true,
+    "data": {
+      "title": "Le parcours d’une loi",
+      "instruction": "Remets ces étapes dans l’ordre.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Dépôt d’un projet ou d’une proposition de loi"
+        },
+        {
+          "id": "2",
+          "label": "Examen en commission"
+        },
+        {
+          "id": "3",
+          "label": "Discussion et vote en séance publique"
+        },
+        {
+          "id": "4",
+          "label": "Navette entre l’Assemblée nationale et le Sénat"
+        },
+        {
+          "id": "5",
+          "label": "Adoption définitive du texte"
+        },
+        {
+          "id": "6",
+          "label": "Promulgation par le Président de la République"
+        },
+        {
+          "id": "7",
+          "label": "Publication au Journal officiel"
+        }
+      ]
+    }
+  }
+]

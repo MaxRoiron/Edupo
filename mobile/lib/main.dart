@@ -9,9 +9,11 @@ import 'screens/home_screen.dart';
 import 'screens/programs_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/structure_screen.dart';
+import 'game/screens/game_home_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   runApp(const EdupoApp());
 }
 
@@ -22,8 +24,9 @@ class EdupoApp extends StatefulWidget {
 }
 
 class _EdupoAppState extends State<EdupoApp> {
+  static const _gameTab = 4;
   int _currentIndex = 0;
-  late final List<Widget?> _pages = [_buildPage(0), null, null, null];
+  late final List<Widget?> _pages = [_buildPage(0), null, null, null, null];
 
   void _selectPage(int index) {
     if (index == _currentIndex) return;
@@ -40,13 +43,17 @@ class _EdupoAppState extends State<EdupoApp> {
     debugShowCheckedModeBanner: false,
     theme: AppTheme.lightTheme,
     home: AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: SystemUiOverlayStyle.dark.copyWith(
+        systemNavigationBarColor: Colors.transparent,
+        systemNavigationBarIconBrightness: Brightness.dark,
+      ),
       child: Scaffold(
+        extendBody: _currentIndex == _gameTab,
         backgroundColor: Civic.paper,
         body: IndexedStack(
           index: _currentIndex,
           children: List.generate(
-            4,
+            _pages.length,
             (index) => TickerMode(
               enabled: index == _currentIndex,
               child: _pages[index] ?? const SizedBox.shrink(),
@@ -117,6 +124,12 @@ class _EdupoAppState extends State<EdupoApp> {
                                 Icons.person_rounded,
                                 Icons.person_outline_rounded,
                                 'Compte',
+                              ),
+                              _nav(
+                                _gameTab,
+                                Icons.sports_esports_rounded,
+                                Icons.sports_esports_outlined,
+                                'Jeu',
                               ),
                             ],
                           ),
@@ -203,6 +216,7 @@ class _EdupoAppState extends State<EdupoApp> {
     1 => const ProgramsScreen(),
     2 => const StructureScreen(),
     3 => const ProfileScreen(embedded: true),
+    _gameTab => const GameHomeScreen(),
     _ => const HomeScreen(),
   };
 }

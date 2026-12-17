@@ -1,0 +1,852 @@
+[
+  {
+    "id": "apres-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "apres"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : L’Après",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Lancement de La France insoumise, dont sont issus ses fondateurs",
+          "dateLabel": "2016"
+        },
+        {
+          "id": "2",
+          "label": "Clémentine Autain et Alexis Corbière élus députés LFI",
+          "dateLabel": "2017"
+        },
+        {
+          "id": "3",
+          "label": "Non réinvestis par LFI aux législatives anticipées, ils sont réélus députés",
+          "dateLabel": "2024"
+        }
+      ]
+    }
+  },
+  {
+    "id": "debout-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "debout"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : Debout !",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "François Ruffin fonde le journal Fakir à Amiens",
+          "dateLabel": "1999"
+        },
+        {
+          "id": "2",
+          "label": "Sortie de son documentaire « Merci patron ! »",
+          "dateLabel": "2016"
+        },
+        {
+          "id": "3",
+          "label": "François Ruffin élu député de la Somme",
+          "dateLabel": "2017"
+        },
+        {
+          "id": "4",
+          "label": "Il rompt avec La France insoumise",
+          "dateLabel": "2024"
+        }
+      ]
+    }
+  },
+  {
+    "id": "dlf-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "dlf"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : Debout la France",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Nicolas Dupont-Aignan crée Debout la République",
+          "dateLabel": "1999"
+        },
+        {
+          "id": "2",
+          "label": "Il quitte l’UMP",
+          "dateLabel": "2007"
+        },
+        {
+          "id": "3",
+          "label": "Debout la République devient Debout la France",
+          "dateLabel": "2014"
+        },
+        {
+          "id": "4",
+          "label": "Il soutient Marine Le Pen au second tour de la présidentielle",
+          "dateLabel": "2017"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ecologistes-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "ecologistes"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : Les Écologistes",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Fondation des Verts",
+          "dateLabel": "1984"
+        },
+        {
+          "id": "2",
+          "label": "Dominique Voynet entre au gouvernement Jospin",
+          "dateLabel": "1997"
+        },
+        {
+          "id": "3",
+          "label": "Création d’Europe Écologie Les Verts",
+          "dateLabel": "2010"
+        },
+        {
+          "id": "4",
+          "label": "Victoires aux municipales à Lyon, Bordeaux et Strasbourg",
+          "dateLabel": "2020"
+        },
+        {
+          "id": "5",
+          "label": "EELV devient Les Écologistes",
+          "dateLabel": "2023"
+        }
+      ]
+    }
+  },
+  {
+    "id": "horizons-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "horizons"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : Horizons",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Édouard Philippe nommé Premier ministre",
+          "dateLabel": "2017"
+        },
+        {
+          "id": "2",
+          "label": "Il quitte Matignon et redevient maire du Havre",
+          "dateLabel": "2020"
+        },
+        {
+          "id": "3",
+          "label": "Fondation d’Horizons",
+          "dateLabel": "2021"
+        },
+        {
+          "id": "4",
+          "label": "Il quitte la présidence exécutive du parti",
+          "dateLabel": "2026"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lfi-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "lfi"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : La France insoumise",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Jean-Luc Mélenchon quitte le Parti socialiste",
+          "dateLabel": "2008"
+        },
+        {
+          "id": "2",
+          "label": "Lancement de La France insoumise",
+          "dateLabel": "2016"
+        },
+        {
+          "id": "3",
+          "label": "Premier groupe LFI à l’Assemblée nationale",
+          "dateLabel": "2017"
+        },
+        {
+          "id": "4",
+          "label": "Création de la Nupes",
+          "dateLabel": "2022"
+        },
+        {
+          "id": "5",
+          "label": "Création du Nouveau Front populaire",
+          "dateLabel": "2024"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lr-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "lr"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : Les Républicains",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Création de l’UMP",
+          "dateLabel": "2002"
+        },
+        {
+          "id": "2",
+          "label": "Nicolas Sarkozy élu président de la République",
+          "dateLabel": "2007"
+        },
+        {
+          "id": "3",
+          "label": "L’UMP devient Les Républicains",
+          "dateLabel": "2015"
+        },
+        {
+          "id": "4",
+          "label": "Éric Ciotti s’allie au RN et quitte le parti",
+          "dateLabel": "2024"
+        }
+      ]
+    }
+  },
+  {
+    "id": "les-patriotes-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "les-patriotes"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : Les Patriotes",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Florian Philippot devient vice-président du Front national",
+          "dateLabel": "2012"
+        },
+        {
+          "id": "2",
+          "label": "Il est élu député européen",
+          "dateLabel": "2014"
+        },
+        {
+          "id": "3",
+          "label": "Il quitte le FN et fonde Les Patriotes",
+          "dateLabel": "2017"
+        },
+        {
+          "id": "4",
+          "label": "Mobilisation contre le pass sanitaire",
+          "dateLabel": "2021"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lutte-ouvriere-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "lutte-ouvriere"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : Lutte ouvrière",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Naissance de Lutte ouvrière",
+          "dateLabel": "1968"
+        },
+        {
+          "id": "2",
+          "label": "Arlette Laguiller, première femme candidate à la présidentielle",
+          "dateLabel": "1974"
+        },
+        {
+          "id": "3",
+          "label": "Élection de députés européens LO-LCR",
+          "dateLabel": "1999"
+        },
+        {
+          "id": "4",
+          "label": "Première candidature présidentielle de Nathalie Arthaud",
+          "dateLabel": "2012"
+        }
+      ]
+    }
+  },
+  {
+    "id": "modem-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "modem"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : Mouvement démocrate",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Création de l’UDF, dont le MoDem est issu",
+          "dateLabel": "1978"
+        },
+        {
+          "id": "2",
+          "label": "François Bayrou fonde le MoDem",
+          "dateLabel": "2007"
+        },
+        {
+          "id": "3",
+          "label": "Alliance avec Emmanuel Macron",
+          "dateLabel": "2017"
+        },
+        {
+          "id": "4",
+          "label": "François Bayrou nommé Premier ministre",
+          "dateLabel": "2024"
+        }
+      ]
+    }
+  },
+  {
+    "id": "npa-anticapitaliste-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "npa-anticapitaliste"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : NPA — L’Anticapitaliste",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Olivier Besancenot candidat de la LCR à la présidentielle",
+          "dateLabel": "2002"
+        },
+        {
+          "id": "2",
+          "label": "La LCR laisse place au NPA",
+          "dateLabel": "2009"
+        },
+        {
+          "id": "3",
+          "label": "Première candidature présidentielle de Philippe Poutou",
+          "dateLabel": "2012"
+        },
+        {
+          "id": "4",
+          "label": "Scission du NPA",
+          "dateLabel": "2022"
+        }
+      ]
+    }
+  },
+  {
+    "id": "npa-revolutionnaires-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "npa-revolutionnaires"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : NPA — Révolutionnaires",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Fondation du NPA",
+          "dateLabel": "2009"
+        },
+        {
+          "id": "2",
+          "label": "Scission du NPA, naissance du NPA–Révolutionnaires",
+          "dateLabel": "2022"
+        },
+        {
+          "id": "3",
+          "label": "Selma Labib désignée candidate pour 2027",
+          "dateLabel": "2026"
+        }
+      ]
+    }
+  },
+  {
+    "id": "nous-france-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "nous-france"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : Nous France",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Xavier Bertrand nommé ministre de la Santé",
+          "dateLabel": "2005"
+        },
+        {
+          "id": "2",
+          "label": "Il devient président de la région Hauts-de-France",
+          "dateLabel": "2016"
+        },
+        {
+          "id": "3",
+          "label": "Il quitte Les Républicains",
+          "dateLabel": "2017"
+        },
+        {
+          "id": "4",
+          "label": "Il est réélu à la tête de la région",
+          "dateLabel": "2021"
+        }
+      ]
+    }
+  },
+  {
+    "id": "nouvelle-energie-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "nouvelle-energie"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : Nouvelle Énergie",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "David Lisnard élu maire de Cannes",
+          "dateLabel": "2014"
+        },
+        {
+          "id": "2",
+          "label": "Il est réélu dès le premier tour",
+          "dateLabel": "2020"
+        },
+        {
+          "id": "3",
+          "label": "Il devient président de l’Association des maires de France",
+          "dateLabel": "2021"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pcf-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "pcf"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : Parti communiste français",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Congrès de Tours : naissance du parti",
+          "dateLabel": "1920"
+        },
+        {
+          "id": "2",
+          "label": "Soutien au Front populaire",
+          "dateLabel": "1936"
+        },
+        {
+          "id": "3",
+          "label": "Quatre ministres communistes au gouvernement",
+          "dateLabel": "1981"
+        },
+        {
+          "id": "4",
+          "label": "Fabien Roussel devient secrétaire national",
+          "dateLabel": "2018"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ps-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "ps"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : Parti socialiste",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Création de la SFIO",
+          "dateLabel": "1905"
+        },
+        {
+          "id": "2",
+          "label": "Congrès d’Épinay",
+          "dateLabel": "1971"
+        },
+        {
+          "id": "3",
+          "label": "François Mitterrand élu président de la République",
+          "dateLabel": "1981"
+        },
+        {
+          "id": "4",
+          "label": "François Hollande élu président de la République",
+          "dateLabel": "2012"
+        }
+      ]
+    }
+  },
+  {
+    "id": "place-publique-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "place-publique"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : Place publique",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Fondation de Place publique",
+          "dateLabel": "2018"
+        },
+        {
+          "id": "2",
+          "label": "Raphaël Glucksmann mène la liste PS–Place publique aux européennes",
+          "dateLabel": "2019"
+        },
+        {
+          "id": "3",
+          "label": "Il dépasse 13 % aux européennes",
+          "dateLabel": "2024"
+        }
+      ]
+    }
+  },
+  {
+    "id": "rn-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "rn"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : Rassemblement national",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Création du Front national",
+          "dateLabel": "1972"
+        },
+        {
+          "id": "2",
+          "label": "Jean-Marie Le Pen au second tour de la présidentielle",
+          "dateLabel": "2002"
+        },
+        {
+          "id": "3",
+          "label": "Marine Le Pen prend la présidence du parti",
+          "dateLabel": "2011"
+        },
+        {
+          "id": "4",
+          "label": "Le Front national devient Rassemblement national",
+          "dateLabel": "2018"
+        },
+        {
+          "id": "5",
+          "label": "89 députés élus à l’Assemblée nationale",
+          "dateLabel": "2022"
+        }
+      ]
+    }
+  },
+  {
+    "id": "renaissance-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "renaissance"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : Renaissance",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Emmanuel Macron lance En Marche !",
+          "dateLabel": "2016"
+        },
+        {
+          "id": "2",
+          "label": "Il est élu président de la République",
+          "dateLabel": "2017"
+        },
+        {
+          "id": "3",
+          "label": "La République en marche devient Renaissance",
+          "dateLabel": "2022"
+        },
+        {
+          "id": "4",
+          "label": "Gabriel Attal annonce sa candidature pour 2027",
+          "dateLabel": "2026"
+        }
+      ]
+    }
+  },
+  {
+    "id": "reconquete-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "reconquete"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : Reconquête",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Éric Zemmour fonde Reconquête",
+          "dateLabel": "2021"
+        },
+        {
+          "id": "2",
+          "label": "Il obtient environ 7 % à la présidentielle",
+          "dateLabel": "2022"
+        },
+        {
+          "id": "3",
+          "label": "Marion Maréchal conduit la liste aux européennes",
+          "dateLabel": "2024"
+        }
+      ]
+    }
+  },
+  {
+    "id": "resistons-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "resistons"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : Résistons !",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Jean Lassalle devient maire de Lourdios-Ichère",
+          "dateLabel": "1977"
+        },
+        {
+          "id": "2",
+          "label": "Il est élu député des Pyrénées-Atlantiques",
+          "dateLabel": "2002"
+        },
+        {
+          "id": "3",
+          "label": "Il traverse la France à pied",
+          "dateLabel": "2013"
+        },
+        {
+          "id": "4",
+          "label": "Première candidature à la présidentielle",
+          "dateLabel": "2017"
+        },
+        {
+          "id": "5",
+          "label": "Seconde candidature à la présidentielle",
+          "dateLabel": "2022"
+        }
+      ]
+    }
+  },
+  {
+    "id": "revolution-permanente-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "revolution-permanente"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : Révolution permanente",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Rupture avec le NPA",
+          "dateLabel": "2021"
+        },
+        {
+          "id": "2",
+          "label": "Anasse Kazib n’obtient pas les parrainages pour la présidentielle",
+          "dateLabel": "2022"
+        },
+        {
+          "id": "3",
+          "label": "Anasse Kazib lance sa campagne pour 2027",
+          "dateLabel": "2026"
+        }
+      ]
+    }
+  },
+  {
+    "id": "udi-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "udi"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : UDI",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Jean-Louis Borloo fonde l’UDI",
+          "dateLabel": "2012"
+        },
+        {
+          "id": "2",
+          "label": "Jean-Christophe Lagarde prend la présidence",
+          "dateLabel": "2014"
+        },
+        {
+          "id": "3",
+          "label": "Hervé Marseille réélu président",
+          "dateLabel": "2025"
+        }
+      ]
+    }
+  },
+  {
+    "id": "udr-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "udr"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : UDR",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "Éric Ciotti élu député des Alpes-Maritimes",
+          "dateLabel": "2007"
+        },
+        {
+          "id": "2",
+          "label": "Il devient président des Républicains",
+          "dateLabel": "2022"
+        },
+        {
+          "id": "3",
+          "label": "Alliance avec le RN et création de l’UDR",
+          "dateLabel": "2024"
+        }
+      ]
+    }
+  },
+  {
+    "id": "upr-timeline-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "upr"
+    ],
+    "type": "timeline",
+    "verifiable": false,
+    "data": {
+      "title": "Les grandes dates : UPR",
+      "instruction": "Remets ces événements dans l’ordre chronologique.",
+      "items": [
+        {
+          "id": "1",
+          "label": "François Asselineau fonde l’UPR",
+          "dateLabel": "2007"
+        },
+        {
+          "id": "2",
+          "label": "Il est candidat à la présidentielle",
+          "dateLabel": "2017"
+        },
+        {
+          "id": "3",
+          "label": "Il lance sa campagne pour 2027",
+          "dateLabel": "2026"
+        }
+      ]
+    }
+  }
+]

@@ -136,6 +136,9 @@ void main() {
     await tester.tap(find.byIcon(Icons.account_balance_outlined));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('atlas-fr')), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.sports_esports_outlined));
+    await tester.pumpAndSettle();
+    expect(find.text('Développe ta connaissance politique'), findsOneWidget);
     await tester.tap(find.byIcon(Icons.home_outlined));
     await tester.pumpAndSettle();
     expect(scroll.controller!.offset, offset);

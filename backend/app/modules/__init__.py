@@ -8,3 +8,4 @@ from .user_data import UserData, ProfessionalStatus, SocialStatus, GenderIdentit
 from .user_vote import UserVote
 from .user_saved_law import UserSavedLaw
 from .users import User, users_router
+from .stats import stats_router
