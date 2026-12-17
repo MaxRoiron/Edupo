@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'theme/app_theme.dart';
@@ -6,6 +8,7 @@ import 'widgets/civic_components.dart';
 import 'screens/home_screen.dart';
 import 'screens/programs_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/structure_screen.dart';
 import 'game/screens/game_home_screen.dart';
 
 void main() {
@@ -25,7 +28,17 @@ class EdupoApp extends StatefulWidget {
 class _EdupoAppState extends State<EdupoApp> {
   static const _gameTab = 4;
   int _currentIndex = 0;
-  final List<Widget?> _pages = [const HomeScreen(), null, null, null, null];
+  late final List<Widget?> _pages = [_buildPage(0), null, null, null, null];
+
+  void _selectPage(int index) {
+    if (index == _currentIndex) return;
+    HapticFeedback.selectionClick();
+    setState(() {
+      _currentIndex = index;
+      _pages[index] ??= _buildPage(index);
+    });
+  }
+
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'Édupo',
@@ -46,7 +59,7 @@ class _EdupoAppState extends State<EdupoApp> {
         body: IndexedStack(
           index: _currentIndex,
           children: List.generate(
-            5,
+            _pages.length,
             (index) => TickerMode(
               enabled: index == _currentIndex,
               child: _pages[index] ?? const SizedBox.shrink(),
@@ -58,52 +71,76 @@ class _EdupoAppState extends State<EdupoApp> {
           child: Center(
             heightFactor: 1,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 540),
+              constraints: const BoxConstraints(maxWidth: 430),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                child: Material(
-                  color: Colors.white,
-                  elevation: 3,
-                  shadowColor: Civic.ink.withValues(alpha: .12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(25),
-                    side: const BorderSide(color: Civic.line),
+                padding: const EdgeInsets.fromLTRB(18, 8, 18, 12),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(40),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Civic.ink.withValues(alpha: .12),
+                        blurRadius: 28,
+                        offset: const Offset(0, 10),
+                      ),
+                      BoxShadow(
+                        color: Civic.blue.withValues(alpha: .07),
+                        blurRadius: 12,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(6),
-                    child: Row(
-                      children: [
-                        _nav(
-                          0,
-                          Icons.home_rounded,
-                          Icons.home_outlined,
-                          'Lois',
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(40),
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+                      child: Material(
+                        color: Colors.white.withValues(alpha: .88),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(40),
+                            border: Border.all(
+                              color: Colors.white.withValues(alpha: .95),
+                              width: 1.5,
+                            ),
+                          ),
+                          padding: const EdgeInsets.all(6),
+                          child: Row(
+                            children: [
+                              _nav(
+                                0,
+                                Icons.home_rounded,
+                                Icons.home_outlined,
+                                'Lois',
+                              ),
+                              _nav(
+                                1,
+                                Icons.grid_view_rounded,
+                                Icons.grid_view_outlined,
+                                'Partis',
+                              ),
+                              _nav(
+                                2,
+                                Icons.account_balance_rounded,
+                                Icons.account_balance_outlined,
+                                'Structure',
+                              ),
+                              _nav(
+                                3,
+                                Icons.person_rounded,
+                                Icons.person_outline_rounded,
+                                'Compte',
+                              ),
+                              _nav(
+                                _gameTab,
+                                Icons.sports_esports_rounded,
+                                Icons.sports_esports_outlined,
+                                'Jeu',
+                              ),
+                            ],
+                          ),
                         ),
-                        _nav(
-                          1,
-                          Icons.description_rounded,
-                          Icons.description_outlined,
-                          'Partis',
-                        ),
-                        _nav(
-                          2,
-                          Icons.account_balance_rounded,
-                          Icons.account_balance_outlined,
-                          'Structure',
-                        ),
-                        _nav(
-                          3,
-                          Icons.person_rounded,
-                          Icons.person_outline_rounded,
-                          'Compte',
-                        ),
-                        _nav(
-                          4,
-                          Icons.sports_esports_rounded,
-                          Icons.sports_esports_outlined,
-                          'Jeu',
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
@@ -119,45 +156,58 @@ class _EdupoAppState extends State<EdupoApp> {
     final selected = _currentIndex == index;
     return Expanded(
       child: Semantics(
+        label: label,
+        button: true,
         selected: selected,
-        child: Material(
-          color: selected ? Civic.blue : Colors.white,
-          borderRadius: BorderRadius.circular(19),
+        child: Tooltip(
+          message: label,
+          excludeFromSemantics: true,
           child: CivicPress(
-            radius: 19,
-            onTap: () {
-              if (index == _currentIndex) return;
-              setState(() {
-                _currentIndex = index;
-                _pages[index] ??= _buildPage(index);
-              });
-            },
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 61),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 8),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      selected ? selectedIcon : icon,
-                      color: selected ? Colors.white : Civic.muted,
-                      size: 22,
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: selected ? Colors.white : Civic.muted,
-                        fontSize: 10,
-                        fontWeight: selected
-                            ? FontWeight.w700
-                            : FontWeight.w500,
+            radius: 32,
+            onTap: () => _selectPage(index),
+            child: SizedBox(
+              height: 58,
+              child: Center(
+                child: AnimatedContainer(
+                  duration: Civic.duration(context, true),
+                  curve: Curves.easeOutCubic,
+                  width: 54,
+                  height: 54,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: selected
+                        ? const LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [Civic.blue, Color(0xFF6480FF)],
+                          )
+                        : null,
+                    boxShadow: selected
+                        ? [
+                            BoxShadow(
+                              color: Civic.blue.withValues(alpha: .24),
+                              blurRadius: 13,
+                              offset: const Offset(0, 5),
+                            ),
+                          ]
+                        : null,
+                  ),
+                  child: Center(
+                    child: AnimatedSwitcher(
+                      duration: Civic.duration(context),
+                      transitionBuilder: (child, animation) => FadeTransition(
+                        opacity: animation,
+                        child: ScaleTransition(scale: animation, child: child),
+                      ),
+                      child: Icon(
+                        selected ? selectedIcon : icon,
+                        key: ValueKey(selected),
+                        color: selected ? Colors.white : Civic.ink,
+                        size: 26,
+                        semanticLabel: null,
                       ),
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -168,72 +218,11 @@ class _EdupoAppState extends State<EdupoApp> {
   }
 
   Widget _buildPage(int index) => switch (index) {
-    0 => const HomeScreen(),
+    0 => HomeScreen(onOpenAccount: () => _selectPage(3)),
     1 => const ProgramsScreen(),
-    2 => _buildPlaceholderPage(
-      icon: Icons.account_balance_rounded,
-      title: 'Structure',
-      subtitle: 'Organisation institutionnelle',
-    ),
+    2 => const StructureScreen(),
     3 => const ProfileScreen(embedded: true),
-    4 => const GameHomeScreen(),
+    _gameTab => const GameHomeScreen(),
     _ => const HomeScreen(),
   };
-
-  Widget _buildPlaceholderPage({
-    Key? key,
-    required IconData icon,
-    required String title,
-    required String subtitle,
-  }) {
-    return Center(
-      key: key,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: AppColors.frBlue.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(24),
-            ),
-            child: Icon(icon, size: 48, color: AppColors.frBlue),
-          ),
-          const SizedBox(height: 24),
-          Text(
-            title,
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 22,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            subtitle,
-            style: const TextStyle(color: AppColors.textMuted, fontSize: 15),
-          ),
-          const SizedBox(height: 32),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-            decoration: BoxDecoration(
-              color: AppColors.frBlue.withValues(alpha: 0.05),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: AppColors.frBlue.withValues(alpha: 0.15),
-              ),
-            ),
-            child: const Text(
-              'Bientôt disponible',
-              style: TextStyle(
-                color: AppColors.frBlue,
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }
