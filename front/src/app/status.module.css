@@ -1,0 +1,20 @@
+.status, .loading {
+  width: min(92%, 38rem);
+  margin: clamp(2rem, 12vh, 8rem) auto;
+  color: var(--ink);
+}
+.status h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.status p, .loading { color: var(--muted); }
+.status a, .status button {
+  display: inline-block;
+  padding: .8rem 1.15rem;
+  margin: .5rem .6rem 0 0;
+  border: 1px solid var(--blue);
+  border-radius: 1rem;
+  color: var(--blue);
+  font-weight: 700;
+}
+.status button, .status a:hover {
+  background: var(--blue);
+  color: white;
+}

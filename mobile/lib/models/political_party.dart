@@ -117,9 +117,12 @@ class PoliticalParty {
     [
       name,
       abbreviation,
+      election2027.summary,
       ...leadership.map((p) => p.name),
       ...election2027.people.map((p) => p.name),
-      ...proposals.expand((p) => [p.theme, p.title, p.summary]),
+      ...proposals.expand(
+        (p) => [p.theme, p.title, p.summary, p.detail, p.context],
+      ),
     ].join(' '),
   ).contains(normalizePoliticalSearch(query.trim()));
   factory PoliticalParty.fromJson(Map<String, dynamic> json) => PoliticalParty(
@@ -145,6 +148,7 @@ class PoliticalParty {
 
 class IndependentCandidacy {
   const IndependentCandidacy({
+    required this.status,
     required this.name,
     required this.affiliation,
     required this.summary,
@@ -152,12 +156,13 @@ class IndependentCandidacy {
     required this.sources,
     required this.unknowns,
   });
-  final String name, affiliation, summary;
+  final String name, affiliation, summary, status;
   final List<PoliticalProposal> proposals;
   final List<PoliticalSource> sources;
   final List<String> unknowns;
   factory IndependentCandidacy.fromJson(Map<String, dynamic> json) =>
       IndependentCandidacy(
+        status: json['status'] as String,
         name: json['name'] as String,
         affiliation: json['affiliation'] as String,
         summary: json['summary'] as String,

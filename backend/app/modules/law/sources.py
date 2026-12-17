@@ -15,6 +15,7 @@ from .text import (
     normalized_subject,
     subject_title,
     relevance_score,
+    title_based_summary,
 )
 
 
@@ -110,6 +111,8 @@ def parse_dossiers(
                 if isinstance(vote_uid, str):
                     votes[vote_uid] = record.key
         record.activity_at = max(dates) if dates else None
+        record.description = title_based_summary(record.official_title, record.status)
+        record.description_source_url = record.source_url
         records[record.key] = record
     return records, votes
 
@@ -171,6 +174,9 @@ def parse_scrutins(
                 record.status = {"adopté": "adopted", "rejeté": "rejected"}.get(
                     result, "unknown"
                 )
+        if record.description.startswith("Repère de lecture :"):
+            record.description = title_based_summary(record.official_title, record.status)
+            record.description_source_url = record.source_url
 
 
 def parse_rss(content: bytes) -> list[LawRecord]:
@@ -274,8 +280,9 @@ def merge_rss(
             candidates = set(by_title.get(normalized_subject(entry.official_title), []))
         if len(candidates) == 1:
             target = records[next(iter(candidates))]
-            target.description = entry.description
-            target.description_source_url = entry.source_url
+            if entry.description:
+                target.description = entry.description
+                target.description_source_url = entry.source_url
             target.aliases.add(entry.source_url)
             # Dossier events are authoritative for status and publication dates.
         else:

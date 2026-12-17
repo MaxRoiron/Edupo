@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-10-20",
-  "scope": "Panorama documentaire de formations françaises actives dans la préparation de 2027, incluant des candidatures annoncées, des soutiens et des partis sans candidat propre vérifié. Les formations sont classées par ordre alphabétique, sans classement de préférence. Le dossier ne constitue pas la liste officielle ni exhaustive des candidats. Les déclarations et propositions retenues sont vérifiées au 20 octobre 2026 ; les incertitudes sont signalées dans chaque fiche.",
+  "checkedAt": "2026-12-14",
+  "scope": "Panorama documentaire de formations françaises actives dans la préparation de 2027, incluant des candidatures annoncées, des soutiens et des partis sans candidat propre vérifié. Les formations sont classées par ordre alphabétique, sans classement de préférence. Le dossier ne constitue pas la liste officielle ni exhaustive des candidats. Édition du 14 décembre 2026. Chaque source indique sa date de vérification.",
   "electionNotice": "Candidature annoncée ne signifie pas candidature validée. Le Conseil constitutionnel arrêtera la liste officielle après contrôle des conditions, dont au moins 500 présentations d’élus. Ce dossier ne constitue pas cette liste.",
   "sources": [
     {
@@ -70,7 +70,7 @@
       ],
       "election2027": {
         "status": "declared",
-        "summary": "La candidature de Jean-Luc Mélenchon est annoncée en mai 2026 et portée par le mouvement.",
+        "summary": "Jean-Luc Mélenchon est candidat pour LFI. Le 13 décembre, Les Écologistes ont confirmé leur soutien. L’accord de coalition fixe onze priorités communes.",
         "people": [
           {
             "name": "Jean-Luc Mélenchon",
@@ -83,7 +83,11 @@
         ],
         "sourceIds": [
           "lfi-candidature",
-          "lfi-declaration-presse"
+          "lfi-declaration-presse",
+          "coalition-consultation",
+          "lfi-edition",
+          "coalition-resultat",
+          "coalition-priorites"
         ]
       },
       "proposals": [
@@ -129,6 +133,41 @@
           "context": "Supports de campagne présidentielle 2027 consultés en octobre 2026.",
           "sourceIds": [
             "lfi-campagne"
+          ]
+        },
+        {
+          "id": "lfi-autonomie",
+          "theme": "Solidarités",
+          "title": "Garantir un revenu au niveau du seuil de pauvreté",
+          "summary": "La campagne propose que l’État complète ou remplace les revenus trop faibles, en commençant par les jeunes de moins de 25 ans.",
+          "detail": "Le plan donne comme référence 1 337 € par mois pour une personne seule et prévoit un montant adapté à la composition du foyer.",
+          "context": "Plan thématique de la campagne présidentielle, novembre 2026.",
+          "sourceIds": [
+            "lfi-pauvrete"
+          ]
+        },
+        {
+          "id": "lfi-coalition-energie",
+          "theme": "Énergie",
+          "title": "Viser 100 % d’énergies renouvelables en 2060",
+          "summary": "Développer le solaire, l’éolien et les énergies marines en organisant une sortie progressive du nucléaire.",
+          "detail": "L’accord prévoit de renoncer aux nouveaux réacteurs EPR2 et aux petits réacteurs modulaires. L’échéance de 2060 concerne la transition vers les renouvelables.",
+          "context": "Accord de coalition LFI et Les Écologistes approuvé le 13 décembre 2026. Mesure commune aux deux formations.",
+          "sourceIds": [
+            "coalition-texte",
+            "coalition-priorites"
+          ]
+        },
+        {
+          "id": "lfi-coalition-cantine",
+          "theme": "Éducation",
+          "title": "Rendre la cantine scolaire gratuite",
+          "summary": "Proposer à tous les enfants des repas préparés avec des produits locaux et biologiques.",
+          "detail": "Les deux formations rattachent cette mesure à leur politique agricole. Elles proposent aussi de soutenir les exploitations qui passent au bio.",
+          "context": "Accord de coalition LFI et Les Écologistes approuvé le 13 décembre 2026. Mesure commune aux deux formations.",
+          "sourceIds": [
+            "coalition-texte",
+            "coalition-priorites"
           ]
         }
       ],
@@ -180,16 +219,62 @@
           "url": "https://melenchon2027.fr/programme/decouvrir/",
           "publishedAt": null,
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "coalition-consultation",
+          "title": "Projet d’accord pour les élections de 2027",
+          "publisher": "La France insoumise",
+          "url": "https://lafranceinsoumise.fr/2026/11/30/communique-un-projet-daccord-historique-entre-la-france-insoumise-et-les-ecologistes/",
+          "publishedAt": "2026-11-30",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "id": "lfi-edition",
+          "title": "Introduction à la cinquième édition de L’Avenir en commun",
+          "publisher": "Campagne de Jean-Luc Mélenchon",
+          "url": "https://melenchon2027.fr/programme/livre/introduction/",
+          "publishedAt": null,
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "id": "lfi-pauvrete",
+          "title": "Plan thématique pour abolir la pauvreté (pages 16 à 18)",
+          "publisher": "Campagne de Jean-Luc Mélenchon",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/PLAN-ABOLIR-LA-PAUVRETE.pdf",
+          "publishedAt": null,
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "id": "coalition-resultat",
+          "title": "Résultat du vote sur la coalition entre Les Écologistes et LFI",
+          "publisher": "LCP – Assemblée nationale",
+          "url": "https://lcp.fr/actualites/presidentielle-2027-les-ecologistes-approuvent-leur-accord-de-coalition-avec-la-france",
+          "publishedAt": "2026-12-13",
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "coalition-texte",
+          "title": "Accord de coalition entre Les Écologistes et La France insoumise",
+          "publisher": "Les Écologistes et La France insoumise",
+          "url": "https://lesecologistes.fr/document/5aaH2VyUySaU3GsMOg2Yvl/accord-coalition-v2.pdf",
+          "publishedAt": null,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "coalition-priorites",
+          "title": "Approbation de l’accord et priorités communes",
+          "publisher": "Les Écologistes",
+          "url": "https://www.lesecologistes.fr/posts/548xK1CZVif6lgjPDXeTBP/les-ecologistes-approuvent-l-accord-de-coalition-avec-la-france-insoumise",
+          "publishedAt": "2026-12-13",
+          "checkedAt": "2026-12-14"
         }
       ],
       "notes": [
-        "Le site annonce le livre-programme réactualisé pour le 6 novembre : ne pas présenter sa publication future comme déjà réalisée au 20 octobre.",
+        "La campagne publie en ligne la cinquième édition de L’Avenir en commun. Les mesures budgétaires d’octobre conservent leur contexte d’origine.",
         "Le PDF budgétaire indique expressément qu’il n’est pas le chiffrage complet du programme pluriannuel.",
         "Les anciens montants de SMIC des programmes 2022/2024 ne remplacent pas le montant annoncé dans le document d’octobre 2026."
       ],
-      "unknowns": [
-        "Programme final complet à réexaminer lors de sa publication ; validation légale de la candidature non encore acquise."
-      ]
+      "unknowns": []
     },
     {
       "id": "ps",
@@ -208,7 +293,7 @@
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Le PS soutient Raphaël Glucksmann, issu de Place publique, après la primaire du 11 octobre 2026.",
+        "summary": "Raphaël Glucksmann, désigné lors de la primaire du 11 octobre et soutenu par le PS et Place publique, a lancé sa campagne à Paris le 6 décembre.",
         "people": [
           {
             "name": "Raphaël Glucksmann",
@@ -220,7 +305,8 @@
         ],
         "sourceIds": [
           "ps-primaire",
-          "pp-resultat"
+          "pp-resultat",
+          "discours-paris-dec"
         ]
       },
       "proposals": [
@@ -266,6 +352,17 @@
           "context": "Projet national socialiste 2026, chapitre santé.",
           "sourceIds": [
             "ps-projet-sante"
+          ]
+        },
+        {
+          "id": "ps-proportionnelle-dec",
+          "theme": "Institutions",
+          "title": "Changer le mode de scrutin avant une dissolution",
+          "summary": "Raphaël Glucksmann propose de faire voter la proportionnelle aux législatives avant de dissoudre l’Assemblée nationale.",
+          "detail": "Les électeurs éliraient ensuite les députés selon les nouvelles règles. La première étape suppose que la réforme soit adoptée.",
+          "context": "Engagement personnel du candidat commun lors du meeting du 6 décembre 2026.",
+          "sourceIds": [
+            "discours-paris-dec"
           ]
         }
       ],
@@ -317,6 +414,14 @@
           "url": "https://www.parti-socialiste-ariege.fr/les-socialistes-clarifient-leur-ligne-politique/",
           "publishedAt": "2026-07-23",
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "discours-paris-dec",
+          "title": "Discours de lancement de campagne du 6 décembre",
+          "publisher": "LCP – Assemblée nationale",
+          "url": "https://lcp.fr/actualites/presidentielle-2027-raphael-glucksmann-promet-la-proportionnelle-avant-de-dissoudre-l",
+          "publishedAt": "2026-12-07",
+          "checkedAt": "2026-12-12"
         }
       ],
       "notes": [
@@ -343,21 +448,23 @@
         }
       ],
       "election2027": {
-        "status": "declared",
-        "summary": "Marine Tondelier est la candidate désignée ; sa campagne reste ouverte à un rassemblement de la gauche et de l’écologie.",
+        "status": "support",
+        "summary": "Les Écologistes soutiennent Jean-Luc Mélenchon. Le 13 décembre, les adhérents ont approuvé la coalition avec LFI par 67 % des suffrages exprimés, avec 75 % de participation.",
         "people": [
           {
-            "name": "Marine Tondelier",
-            "status": "Candidate désignée ; stratégie de rassemblement encore discutée",
+            "name": "Jean-Luc Mélenchon",
+            "status": "Candidat soutenu par Les Écologistes",
             "sourceIds": [
-              "eco-strategie",
-              "eco-actualite-octobre"
+              "coalition-resultat"
             ]
           }
         ],
         "sourceIds": [
           "eco-strategie",
-          "eco-actualite-octobre"
+          "eco-actualite-octobre",
+          "coalition-consultation",
+          "coalition-resultat",
+          "coalition-priorites"
         ]
       },
       "proposals": [
@@ -367,7 +474,7 @@
           "title": "Atteindre 500 000 rénovations performantes par an",
           "summary": "Accélérer la rénovation énergétique par MaPrimeRénov’.",
           "detail": "Objectif indiqué p. 21 du PDF ; l’impact annoncé par le parti n’est pas repris comme résultat démontré.",
-          "context": "Projet 2027 des Écologistes.",
+          "context": "Projet 2027 des Écologistes avant la coalition avec LFI.",
           "sourceIds": [
             "eco-programme2027"
           ]
@@ -378,7 +485,7 @@
           "title": "Passer à 32 heures dans les métiers pénibles ou de nuit",
           "summary": "Réduire le temps de travail sans perte de salaire dans ces métiers.",
           "detail": "Mesure ciblée p. 57 ; ne pas la présenter comme un passage immédiat généralisé pour tous.",
-          "context": "Projet 2027 des Écologistes.",
+          "context": "Projet 2027 des Écologistes avant la coalition avec LFI.",
           "sourceIds": [
             "eco-programme2027"
           ]
@@ -389,7 +496,7 @@
           "title": "Créer 2 000 centres de santé d’ici 2030",
           "summary": "Développer des centres notamment ruraux et dans les quartiers prioritaires.",
           "detail": "Le texte prévoit plusieurs professions de santé dans ces centres (p. 114).",
-          "context": "Projet 2027 des Écologistes.",
+          "context": "Projet 2027 des Écologistes avant la coalition avec LFI.",
           "sourceIds": [
             "eco-programme2027"
           ]
@@ -400,9 +507,33 @@
           "title": "Instaurer la proportionnelle intégrale aux législatives",
           "summary": "Élire l’Assemblée à la proportionnelle sans prime majoritaire.",
           "detail": "Le projet retient des circonscriptions régionales et la représentativité territoriale (p. 162).",
-          "context": "Projet 2027 des Écologistes.",
+          "context": "Projet 2027 des Écologistes avant la coalition avec LFI.",
           "sourceIds": [
             "eco-programme2027"
+          ]
+        },
+        {
+          "id": "ecologistes-coalition-energie",
+          "theme": "Énergie",
+          "title": "Viser 100 % d’énergies renouvelables en 2060",
+          "summary": "Développer le solaire, l’éolien et les énergies marines en organisant une sortie progressive du nucléaire.",
+          "detail": "L’accord prévoit de renoncer aux nouveaux réacteurs EPR2 et aux petits réacteurs modulaires. L’échéance de 2060 concerne la transition vers les renouvelables.",
+          "context": "Accord de coalition LFI et Les Écologistes approuvé le 13 décembre 2026. Mesure commune aux deux formations.",
+          "sourceIds": [
+            "coalition-texte",
+            "coalition-priorites"
+          ]
+        },
+        {
+          "id": "ecologistes-coalition-cantine",
+          "theme": "Éducation",
+          "title": "Rendre la cantine scolaire gratuite",
+          "summary": "Proposer à tous les enfants des repas préparés avec des produits locaux et biologiques.",
+          "detail": "Les deux formations rattachent cette mesure à leur politique agricole. Elles proposent aussi de soutenir les exploitations qui passent au bio.",
+          "context": "Accord de coalition LFI et Les Écologistes approuvé le 13 décembre 2026. Mesure commune aux deux formations.",
+          "sourceIds": [
+            "coalition-texte",
+            "coalition-priorites"
           ]
         }
       ],
@@ -446,15 +577,44 @@
           "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf",
           "publishedAt": null,
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "coalition-consultation",
+          "title": "Projet d’accord pour les élections de 2027",
+          "publisher": "La France insoumise",
+          "url": "https://lafranceinsoumise.fr/2026/11/30/communique-un-projet-daccord-historique-entre-la-france-insoumise-et-les-ecologistes/",
+          "publishedAt": "2026-11-30",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "id": "coalition-resultat",
+          "title": "Résultat du vote sur la coalition entre Les Écologistes et LFI",
+          "publisher": "LCP – Assemblée nationale",
+          "url": "https://lcp.fr/actualites/presidentielle-2027-les-ecologistes-approuvent-leur-accord-de-coalition-avec-la-france",
+          "publishedAt": "2026-12-13",
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "coalition-texte",
+          "title": "Accord de coalition entre Les Écologistes et La France insoumise",
+          "publisher": "Les Écologistes et La France insoumise",
+          "url": "https://lesecologistes.fr/document/5aaH2VyUySaU3GsMOg2Yvl/accord-coalition-v2.pdf",
+          "publishedAt": null,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "coalition-priorites",
+          "title": "Approbation de l’accord et priorités communes",
+          "publisher": "Les Écologistes",
+          "url": "https://www.lesecologistes.fr/posts/548xK1CZVif6lgjPDXeTBP/les-ecologistes-approuvent-l-accord-de-coalition-avec-la-france-insoumise",
+          "publishedAt": "2026-12-13",
+          "checkedAt": "2026-12-14"
         }
       ],
       "notes": [
-        "Le Projet 2027 publié est distinct du programme de Yannick Jadot en 2022.",
-        "La désignation partisane ne préjuge pas d’éventuels accords de retrait ou de rassemblement ultérieurs."
+        "Le vote écarte la candidature autonome de Marine Tondelier. Les mesures du projet écologiste présentées ici ne figurent pas nécessairement parmi les onze priorités communes."
       ],
-      "unknowns": [
-        "Issue des négociations d’alliance ; validation légale des candidatures non encore acquise."
-      ]
+      "unknowns": []
     },
     {
       "id": "pcf",
@@ -614,7 +774,7 @@
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Raphaël Glucksmann est candidat et vainqueur de la primaire du 11 octobre 2026, soutenu par Place publique et le PS.",
+        "summary": "Raphaël Glucksmann, désigné lors de la primaire du 11 octobre et soutenu par le PS et Place publique, a lancé sa campagne à Paris le 6 décembre.",
         "people": [
           {
             "name": "Raphaël Glucksmann",
@@ -627,7 +787,8 @@
         ],
         "sourceIds": [
           "pp-resultat",
-          "pp-primaire-presse"
+          "pp-primaire-presse",
+          "discours-paris-dec"
         ]
       },
       "proposals": [
@@ -673,6 +834,17 @@
           "context": "Projet partisan L’Acte I, juin 2025.",
           "sourceIds": [
             "pp-acte1-pdf"
+          ]
+        },
+        {
+          "id": "place-publique-proportionnelle-dec",
+          "theme": "Institutions",
+          "title": "Changer le mode de scrutin avant une dissolution",
+          "summary": "Raphaël Glucksmann propose de faire voter la proportionnelle aux législatives avant de dissoudre l’Assemblée nationale.",
+          "detail": "Les électeurs éliraient ensuite les députés selon les nouvelles règles. La première étape suppose que la réforme soit adoptée.",
+          "context": "Engagement personnel du candidat commun lors du meeting du 6 décembre 2026.",
+          "sourceIds": [
+            "discours-paris-dec"
           ]
         }
       ],
@@ -724,6 +896,14 @@
           "url": "https://www.lemonde.fr/politique/article/2025/06/24/raphael-glucksmann-pose-ses-jalons-et-son-programme-pour-l-election-presidentielle-2027_6615544_823448.html",
           "publishedAt": "2025-06-24",
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "discours-paris-dec",
+          "title": "Discours de lancement de campagne du 6 décembre",
+          "publisher": "LCP – Assemblée nationale",
+          "url": "https://lcp.fr/actualites/presidentielle-2027-raphael-glucksmann-promet-la-proportionnelle-avant-de-dissoudre-l",
+          "publishedAt": "2026-12-07",
+          "checkedAt": "2026-12-12"
         }
       ],
       "notes": [
@@ -1097,19 +1277,21 @@
         }
       ],
       "election2027": {
-        "status": "declared",
-        "summary": "François Ruffin mène une campagne présidentielle autonome sous l’intitulé Nous Président !.",
+        "status": "withdrawn",
+        "summary": "François Ruffin a retiré sa candidature. Il explique cette décision dans une déclaration publiée le 22 novembre. Les mesures ci-dessous proviennent de la campagne menée avant ce retrait.",
         "people": [
           {
             "name": "François Ruffin",
-            "status": "Candidat déclaré",
+            "status": "Candidature retirée en novembre 2026",
             "sourceIds": [
-              "debout-campagne"
+              "debout-campagne",
+              "debout-retrait"
             ]
           }
         ],
         "sourceIds": [
-          "debout-campagne"
+          "debout-campagne",
+          "debout-retrait"
         ]
       },
       "proposals": [
@@ -1198,15 +1380,21 @@
           "url": "https://nouspresident.fr/temps-loisirs/",
           "publishedAt": null,
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "debout-retrait",
+          "title": "Annonce du retrait de la candidature",
+          "publisher": "François Ruffin",
+          "url": "https://francoisruffin.fr/presidentielle-2027-face-au-risque-du-pire-je-retire-ma-candidature/",
+          "publishedAt": "2026-11-22",
+          "checkedAt": "2026-12-12"
         }
       ],
       "notes": [
         "Debout ! est distinct de Debout la France et de L’Après.",
         "Les cahiers et plans d’action constituent un corpus évolutif ; leurs dates exactes de publication ne sont pas affichées sur les pages consultées."
       ],
-      "unknowns": [
-        "Éventuels accords de rassemblement et validation légale de la candidature non encore acquis."
-      ]
+      "unknowns": []
     },
     {
       "id": "apres",
@@ -1485,7 +1673,7 @@
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Gabriel Attal a annoncé sa candidature le 22 mai 2026 à Mur-de-Barrez. Cette déclaration ne vaut pas validation administrative de candidature.",
+        "summary": "Gabriel Attal a présenté le 2 décembre un livret de 74 engagements, notamment sur l’école et les salaires. Il maintient sa candidature et propose une concertation avec d’autres candidats en janvier.",
         "people": [
           {
             "name": "Gabriel Attal",
@@ -1498,7 +1686,8 @@
         ],
         "sourceIds": [
           "re-attal-bio",
-          "re-lcp-candidacy"
+          "re-lcp-candidacy",
+          "re-dec"
         ]
       },
       "proposals": [
@@ -1599,6 +1788,14 @@
           "url": "https://attalpresident.fr/actualites/gabriel-attal-debat-avec-les-francais-a-blois-et-a-bourges",
           "publishedAt": "2026-10-05",
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "re-dec",
+          "title": "Présentation du livret de campagne du 2 décembre",
+          "publisher": "LCP – Assemblée nationale",
+          "url": "https://lcp.fr/actualites/jusqu-a-noel-pour-decider-gabriel-attal-fixe-une-echeance-pour-la-primaire-et-donne",
+          "publishedAt": "2026-12-02",
+          "checkedAt": "2026-12-12"
         }
       ],
       "notes": [
@@ -1637,7 +1834,7 @@
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Édouard Philippe conduit une campagne pour 2027 et cherche à élargir ses soutiens à droite et au centre. Il a quitté la présidence exécutive d'Horizons au 1er octobre 2026.",
+        "summary": "Édouard Philippe est candidat pour Horizons. Sa campagne publie un premier ensemble de propositions et précise que d’autres thèmes seront ajoutés.",
         "people": [
           {
             "name": "Édouard Philippe",
@@ -1650,7 +1847,8 @@
         ],
         "sourceIds": [
           "hor-campaign-committee",
-          "hor-afp-leadership"
+          "hor-afp-leadership",
+          "hor-programme-nov"
         ]
       },
       "proposals": [
@@ -1708,6 +1906,28 @@
           "context": "Priorité de campagne 2027, page non datée.",
           "sourceIds": [
             "hor-children"
+          ]
+        },
+        {
+          "id": "hor-ecole",
+          "theme": "Éducation",
+          "title": "Revaloriser le salaire des professeurs",
+          "summary": "Le candidat propose une hausse de 20 % du salaire des professeurs.",
+          "detail": "Le volet scolaire associe cette hausse à une réduction de la taille des classes en maternelle.",
+          "context": "Programme de campagne publié par Édouard Philippe, version du 30 novembre 2026.",
+          "sourceIds": [
+            "hor-programme-nov"
+          ]
+        },
+        {
+          "id": "hor-logement",
+          "theme": "Logement",
+          "title": "Réduire les frais du premier achat immobilier",
+          "summary": "Édouard Philippe propose de supprimer les frais dits « de notaire » pour les moins de 35 ans lors d’un premier achat.",
+          "detail": "La mesure annoncée vise une première acquisition et comporte une condition d’âge.",
+          "context": "Programme de campagne publié par Édouard Philippe, version du 30 novembre 2026.",
+          "sourceIds": [
+            "hor-programme-nov"
           ]
         }
       ],
@@ -1783,6 +2003,14 @@
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-attentive-a-ses-enfants",
           "publishedAt": null,
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "hor-programme-nov",
+          "title": "Le programme présidentiel, version du 30 novembre",
+          "publisher": "Avec Édouard 2027",
+          "url": "https://www.edouardphilippe.fr/programme",
+          "publishedAt": "2026-11-30",
+          "checkedAt": "2026-12-12"
         }
       ],
       "notes": [
@@ -2105,6 +2333,90 @@
       ]
     },
     {
+      "id": "france-humaniste",
+      "name": "La France humaniste",
+      "abbreviation": "LFH",
+      "description": "Mouvement fondé par Dominique de Villepin. Son projet pour 2027 porte notamment sur les institutions, la justice sociale et les collectivités locales.",
+      "officialWebsite": "https://lafrancehumaniste.fr/",
+      "leadership": [
+        {
+          "name": "Dominique de Villepin",
+          "role": "Fondateur",
+          "sourceIds": [
+            "lfh-annonce"
+          ]
+        }
+      ],
+      "election2027": {
+        "status": "declared",
+        "summary": "Dominique de Villepin a annoncé sa candidature le 20 novembre 2026 et publié le Projet France 2027.",
+        "people": [
+          {
+            "name": "Dominique de Villepin",
+            "status": "Candidat déclaré",
+            "sourceIds": [
+              "lfh-campagne"
+            ]
+          }
+        ],
+        "sourceIds": [
+          "lfh-campagne"
+        ]
+      },
+      "sources": [
+        {
+          "id": "lfh-campagne",
+          "title": "Lettre de candidature du 20 novembre 2026",
+          "publisher": "Dominique de Villepin",
+          "url": "https://villepin.fr/",
+          "publishedAt": "2026-11-20",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "id": "lfh-institutions",
+          "title": "Le projet institutionnel en 20 propositions",
+          "publisher": "La France humaniste",
+          "url": "https://lafrancehumaniste.fr/programme/institutions.html",
+          "publishedAt": null,
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "id": "lfh-annonce",
+          "title": "Annonce de candidature du fondateur de La France humaniste",
+          "publisher": "RTL",
+          "url": "https://www.rtl.fr/actu/politique/presidentielle-2027-dominique-de-villepin-officialise-sa-candidature-pour-lutter-contre-un-pourrissement-politique-et-social-7900698569",
+          "publishedAt": "2026-11-20",
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "proposals": [
+        {
+          "id": "lfh-referendum",
+          "theme": "Institutions",
+          "title": "Ouvrir un référendum à l’initiative des citoyens",
+          "summary": "Cinq millions de signatures déclencheraient un processus référendaire contraignant.",
+          "detail": "La proposition prévoit un an de débat national associant citoyens, parlementaires et partenaires sociaux.",
+          "context": "Projet France 2027, volet institutions, proposition 4.",
+          "sourceIds": [
+            "lfh-institutions"
+          ]
+        },
+        {
+          "id": "lfh-foncier",
+          "theme": "Fiscalité",
+          "title": "Donner aux collectivités une recette fiscale modulable",
+          "summary": "Le candidat veut faire d’une taxe foncière dont le montant pourrait être modulé la principale ressource budgétaire des collectivités.",
+          "detail": "La proposition associe cette recette à une clarification des responsabilités locales.",
+          "context": "Projet France 2027, volet institutions, proposition 8.",
+          "sourceIds": [
+            "lfh-institutions"
+          ]
+        }
+      ],
+      "notes": [],
+      "unknowns": []
+    },
+    {
       "id": "lr",
       "name": "Les Républicains",
       "abbreviation": "LR",
@@ -2120,7 +2432,7 @@
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Bruno Retailleau a annoncé sa candidature le 12 février 2026. Les adhérents ont choisi sa désignation comme candidat LR lors de la consultation d’avril, annoncée par le parti le 20 avril 2026.",
+        "summary": "Désigné par les adhérents LR en avril, Bruno Retailleau a proposé en novembre une primaire de la droite et du centre les 31 janvier et 7 février 2027. Ces dates relèvent de sa proposition.",
         "people": [
           {
             "name": "Bruno Retailleau",
@@ -2133,7 +2445,8 @@
         ],
         "sourceIds": [
           "lr-candidature",
-          "lr-designation"
+          "lr-designation",
+          "lr-calendrier"
         ]
       },
       "proposals": [
@@ -2233,6 +2546,14 @@
           "url": "https://republicains.fr/actualites/2026/09/16/produire-en-france-la-meilleure-des-solutions-ecologiques/",
           "publishedAt": "2026-09-16",
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "lr-calendrier",
+          "title": "Proposition de calendrier pour une primaire",
+          "publisher": "LCP – Assemblée nationale",
+          "url": "https://lcp.fr/actualites/presidentielle-bruno-retailleau-propose-une-primaire-les-31-janvier-et-7-fevrier-445008",
+          "publishedAt": "2026-11-12",
+          "checkedAt": "2026-12-12"
         }
       ],
       "officialWebsite": "https://republicains.fr/",
@@ -2265,7 +2586,7 @@
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Marine Le Pen a annoncé sa candidature le 7 juillet 2026. La situation judiciaire a évolué depuis 2025 : la presse rapporte une peine d’inéligibilité ferme considérée comme purgée en appel. Des pourvois en cassation restent en cours ; la candidature déclarée ne vaut pas validation définitive.",
+        "summary": "Marine Le Pen porte la candidature annoncée du RN. Au 11 décembre, la procédure en cassation laisse une incertitude sur son éligibilité. Jordan Bardella préside le parti.",
         "people": [
           {
             "name": "Marine Le Pen",
@@ -2275,20 +2596,13 @@
               "rn-cassation",
               "rn-campagne"
             ]
-          },
-          {
-            "name": "Jordan Bardella",
-            "status": "Président du parti ; ne pas le présenter comme candidat présidentiel désigné à cette date",
-            "sourceIds": [
-              "rn-bardella",
-              "rn-campagne"
-            ]
           }
         ],
         "sourceIds": [
           "rn-ap",
           "rn-cassation",
-          "rn-campagne"
+          "rn-campagne",
+          "rn-dec"
         ]
       },
       "proposals": [
@@ -2413,6 +2727,14 @@
           "url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f",
           "publishedAt": "2026-10-06",
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "rn-dec",
+          "title": "Situation de la candidature et procédure en cassation",
+          "publisher": "Le Monde",
+          "url": "https://www.lemonde.fr/politique/article/2026/12/11/marine-le-pen-menacee-par-le-couperet-judiciaire-avant-la-presidentielle-de-2027_6820642_823448.html",
+          "publishedAt": "2026-12-11",
+          "checkedAt": "2026-12-12"
         }
       ],
       "officialWebsite": "https://rassemblementnational.fr/",
@@ -2449,7 +2771,7 @@
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Éric Zemmour a annoncé sur BFMTV, le 17 septembre 2026, qu’il serait candidat à la présidentielle de 2027.",
+        "summary": "Éric Zemmour a confirmé sa candidature à l’élection présidentielle le 10 novembre. Sarah Knafo figure dans la direction du parti.",
         "people": [
           {
             "name": "Éric Zemmour",
@@ -2457,18 +2779,11 @@
             "sourceIds": [
               "reconquete-lcp"
             ]
-          },
-          {
-            "name": "Sarah Knafo",
-            "status": "Figure du parti ; aucune candidature distincte vérifiée",
-            "sourceIds": [
-              "reconquete-afp",
-              "reconquete-lcp"
-            ]
           }
         ],
         "sourceIds": [
-          "reconquete-lcp"
+          "reconquete-lcp",
+          "rec-nov"
         ]
       },
       "proposals": [
@@ -2557,6 +2872,14 @@
           "url": "https://www.parti-reconquete.fr/equipe",
           "publishedAt": null,
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "rec-nov",
+          "title": "Déclaration de candidature du 10 novembre",
+          "publisher": "Éric Zemmour",
+          "url": "https://www.youtube.com/watch?v=6qDUG34PYWo",
+          "publishedAt": "2026-11-10",
+          "checkedAt": "2026-12-12"
         }
       ],
       "officialWebsite": "https://www.parti-reconquete.fr/",
@@ -2565,7 +2888,6 @@
       ],
       "unknowns": [
         "Date de publication exacte du plan non indiquée sur la page consultée.",
-        "Un article de fédération du 28 septembre 2026 dit encore attendre une annonce ; cette mention est incohérente avec l’annonce télévisée du 17 septembre recoupée par LCP et la presse.",
         "Les effets financiers revendiqués par le plan ne sont pas reproduits comme économies établies."
       ]
     },
@@ -3385,20 +3707,22 @@
       ],
       "election2027": {
         "status": "conditional",
-        "summary": "Xavier Bertrand a affirmé le 27 août 2026 qu’il serait candidat. La publication de son mouvement du 29 septembre distingue cette intention d’une officialisation encore annoncée entre mi-octobre et la fin de l’année.",
+        "summary": "Dans un entretien du 7 décembre, Xavier Bertrand annonce vouloir déclarer sa candidature en janvier 2027.",
         "people": [
           {
             "name": "Xavier Bertrand",
-            "status": "Intention de candidature annoncée ; officialisation formelle non vérifiée",
+            "status": "Déclaration annoncée pour janvier 2027",
             "sourceIds": [
               "nf-aout",
-              "nf-septembre"
+              "nf-septembre",
+              "nf-dec"
             ]
           }
         ],
         "sourceIds": [
           "nf-aout",
-          "nf-septembre"
+          "nf-septembre",
+          "nf-dec"
         ]
       },
       "proposals": [
@@ -3468,6 +3792,14 @@
           "url": "https://www.nousfrance.fr/2026/09/presidentielle-2027-xavier-bertrand-candidat-en-embuscade/",
           "publishedAt": "2026-09-29",
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "nf-dec",
+          "title": "Entretien sur le calendrier de la candidature",
+          "publisher": "Nous France, entretien à La Voix du Nord",
+          "url": "https://www.nousfrance.fr/2026/12/etre-le-candidat-de-plus-aujourdhui-ce-serait-une-erreur-pourquoi-xavier-bertrand-attend-son-heure-pour-se-declarer-a-la-presidentielle-la-voix-du-nord/",
+          "publishedAt": null,
+          "checkedAt": "2026-12-12"
         }
       ],
       "officialWebsite": "https://www.nousfrance.fr/",
@@ -3475,8 +3807,7 @@
         "L’intention de Xavier Bertrand est distincte de la désignation du candidat des Républicains."
       ],
       "unknowns": [
-        "Les rubriques thématiques Travail/Immigration/Autorité consultées n’affichent pas de mesures détaillées ; aucune mesure technique n’est inventée à partir de leur seul titre.",
-        "Aucun programme présidentiel 2027 complet retrouvé dans les sources consultées."
+        "La déclaration formelle annoncée pour janvier reste à suivre."
       ]
     }
   ],

@@ -8,7 +8,8 @@ import 'law_detail_screen.dart';
 import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, this.onOpenAccount});
+  final VoidCallback? onOpenAccount;
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
@@ -319,12 +320,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         foregroundColor: Civic.blue,
                         side: const BorderSide(color: Civic.line),
                       ),
-                      onPressed: () => Navigator.of(context).push(
-                        CivicPageRoute(
-                          context: context,
-                          builder: (_) => const ProfileScreen(),
-                        ),
-                      ),
+                      onPressed:
+                          widget.onOpenAccount ??
+                          () => Navigator.of(context).push(
+                            CivicPageRoute(
+                              context: context,
+                              builder: (_) => const ProfileScreen(),
+                            ),
+                          ),
                       icon: const Icon(Icons.person_outline_rounded, size: 22),
                     ),
                   ],

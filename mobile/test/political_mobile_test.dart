@@ -76,6 +76,33 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('candidature hors parti et recherche par mesure', (tester) async {
+    await show(tester, feed());
+    await tester.enterText(find.byType(TextField), 'Platret');
+    await tester.pumpAndSettle();
+    expect(find.text('Gilles Platret'), findsOneWidget);
+    expect(find.text('Aucun résultat pour ces critères.'), findsNothing);
+    await tester.tap(find.text('Mesures'));
+    await tester.enterText(find.byType(TextField), 'semaine de 39 heures');
+    await tester.pumpAndSettle();
+    expect(find.text('Revenir à une semaine de 39 heures'), findsOneWidget);
+    expect(find.text('Porter l’âge de la retraite à 65 ans'), findsNothing);
+  });
+
+  testWidgets(
+    'le comparateur indique les thèmes documentés pour les deux partis',
+    (tester) async {
+      await show(tester, feed());
+      await tester.tap(find.text('Comparer deux partis'));
+      await tester.pumpAndSettle();
+      expect(find.text('Un thème, deux partis.'), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.expand_more_rounded).first);
+      await tester.pumpAndSettle();
+      expect(find.text('Choisir un thème'), findsOneWidget);
+      expect(find.text('Mesures des deux partis'), findsWidgets);
+    },
+  );
+
   testWidgets('cartes compactes, couleur et drapeau politique visibles', (
     tester,
   ) async {
@@ -86,6 +113,45 @@ void main() {
     expect(find.text('Gauche'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'candidate portrait opens its photo credit, uncertain party has none',
+    (tester) async {
+      await show(tester, feed());
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('party-card-debout')),
+          matching: find.byKey(const ValueKey('candidate-portrait')),
+        ),
+        findsNothing,
+      );
+      await tester.enterText(find.byType(TextField), 'Bompard');
+      await tester.pumpAndSettle();
+      final declaredCard = find.byKey(const ValueKey('party-card-lfi'));
+      final photo = find.descendant(
+        of: declaredCard,
+        matching: find.byKey(const ValueKey('candidate-portrait')),
+      );
+      expect(photo, findsOneWidget);
+      await tester.tap(photo);
+      await tester.pumpAndSettle();
+      expect(find.text('Crédits photo'), findsOneWidget);
+      expect(find.text('Jean-Luc Mélenchon'), findsWidgets);
+      await tester.tapAt(const Offset(10, 100));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'MoDem');
+      await tester.pumpAndSettle();
+      final uncertainCard = find.byKey(const ValueKey('party-card-modem'));
+      expect(uncertainCard, findsOneWidget);
+      expect(
+        find.descendant(
+          of: uncertainCard,
+          matching: find.byKey(const ValueKey('candidate-portrait')),
+        ),
+        findsNothing,
+      );
+    },
+  );
 
   testWidgets('filtre des candidatures, liste paresseuse, recherche épinglée', (
     tester,
@@ -163,6 +229,7 @@ void main() {
   ) async {
     await show(tester, ProgramDetailScreen(party: party));
     await tester.ensureVisible(find.text('Qui dirige ce parti ?'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Qui dirige ce parti ?'));
     await tester.pumpAndSettle();
     expect(find.text('Manuel Bompard'), findsOneWidget);
@@ -296,6 +363,7 @@ void main() {
   ) async {
     final empty = jsonDecode(raw) as Map<String, dynamic>;
     empty['parties'] = [];
+    empty['additionalCandidates'] = [];
     await show(
       tester,
       ProgramsScreen(

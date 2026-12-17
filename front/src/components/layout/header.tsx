@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import styles from './header.module.css';
 
@@ -12,9 +10,9 @@ export default function Header() {
           <span className={styles.logoRed}>po</span>
         </Link>
         <nav className={styles.nav}>
-          <Link href="/" className={styles.navLink}>Accueil</Link>
-          <Link href="/dashboard" className={styles.navLink}>Tableau de bord</Link>
-          <Link href="/login" className={styles.authButton}>Connexion</Link>
+          <Link href="/" className={styles.navLink}>Les lois</Link>
+          <Link href="/structure-politique" className={styles.navLink}>Structure politique</Link>
+          <Link href="/compte" className={styles.authButton}>Mon compte</Link>
         </nav>
       </div>
     </header>

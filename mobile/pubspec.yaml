@@ -66,8 +66,10 @@ flutter:
         - asset: assets/fonts/Manrope.ttf
 
   assets:
+    - assets/data/atlas/
     - assets/data/political_parties_2027.json
     - assets/images/politicians/
+    - assets/images/maps/
     - assets/images/lfilogo.png
     - assets/images/pslogo.png
     - assets/images/ellvlogo.png

@@ -1,38 +1,46 @@
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/Manrope.ttf') format('truetype');
+  font-display: swap;
+}
 :root {
-  --fr-blue: #002395;
-  --fr-red: #ED2939;
-  --fr-white: #FFFFFF;
-  --fr-background: #F5F7FA;
-  --fr-text: #161616;
-  --fr-text-light: #666666;
-  --fr-card-bg: #FFFFFF;
-  --fr-border: #E5E5E5;
+  --blue: #294ff0;
+  --coral: #ff6554;
+  --citron: #ddf16a;
+  --ink: #171d2d;
+  --muted: #5d6574;
+  --paper: #f8f6f0;
+  --surface: #fff;
+  --line: #e1e0da;
+  --pale-blue: #e9edff;
+  --fr-blue: var(--blue);
+  --fr-red: var(--coral);
+  --fr-white: var(--surface);
+  --fr-background: var(--paper);
+  --fr-text: var(--ink);
+  --fr-text-light: var(--muted);
+  --fr-card-bg: var(--surface);
+  --fr-border: var(--line);
 }
-
-* {
-  box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: 'Marianne', system-ui, -apple-system, sans-serif;
-  /* Marianne is the French gov font, fallback to system */
-  background-color: var(--fr-background);
-  color: var(--fr-text);
-  line-height: 1.5;
+  min-width: 320px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin-top: 0;
-  color: var(--fr-blue);
-}
-
-a {
-  color: var(--fr-blue);
-  text-decoration: none;
+button, input { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--blue); }
+h1, h2, h3, h4, h5, h6 { margin-top: 0; color: var(--ink); line-height: 1.15; letter-spacing: -.035em; }
+::selection { background: var(--citron); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

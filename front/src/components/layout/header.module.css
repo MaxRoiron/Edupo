@@ -1,64 +1,12 @@
-.header {
-    background-color: var(--fr-white);
-    border-bottom: 1px solid var(--fr-border);
-    padding: 16px 0;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-}
-
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-size: 1.5rem;
-    font-weight: 800;
-    text-decoration: none;
-    letter-spacing: -0.02em;
-}
-
-.logoBlue {
-    color: var(--fr-blue);
-}
-
-.logoRed {
-    color: var(--fr-red);
-}
-
-.nav {
-    display: flex;
-    gap: 24px;
-    align-items: center;
-}
-
-.navLink {
-    color: var(--fr-text);
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 0.95rem;
-    transition: color 0.2s;
-}
-
-.navLink:hover {
-    color: var(--fr-blue);
-}
-
-.authButton {
-    background-color: var(--fr-blue);
-    color: var(--fr-white);
-    padding: 8px 16px;
-    border-radius: 4px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.9rem;
-    transition: background-color 0.2s;
-    margin-left: 20px;
-}
-
-.authButton:hover {
-    background-color: #001b75;
-}
+.header { position: sticky; top: 0; z-index: 50; background: rgb(248 246 240 / 91%); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px); }
+.container { max-width: 1240px; margin: auto; min-height: 76px; padding: 0 30px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.logo { display: inline-flex; align-items: center; gap: 3px; color: var(--ink); font-size: 1.55rem; font-weight: 800; letter-spacing: -.08em; flex: none; }
+.logo:hover { color: var(--ink); }
+.logoBlue, .logoRed { color: var(--ink); }
+.logoRed::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: 3px; border-radius: 50%; background: var(--coral); }
+.nav { display: flex; gap: 8px; align-items: center; }
+.navLink { padding: 10px 15px; border-radius: 999px; font-size: .85rem; font-weight: 700; transition: background .2s, color .2s, transform .2s; white-space: nowrap; }
+.navLink:hover, .navLink[aria-current='page'] { background: var(--pale-blue); color: var(--blue); transform: translateY(-1px); }
+.authButton { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; margin-left: 8px; padding: 9px 18px; border-radius: 999px; background: var(--ink); color: white; font-size: .84rem; font-weight: 800; transition: background .2s, transform .2s; }
+.authButton:hover { background: var(--blue); color: white; transform: translateY(-2px); }
+@media (max-width: 640px) { .container { min-height: 66px; padding: 0 16px; gap: 8px; } .logo { font-size: 1.35rem; } .nav { gap: 0; } .navLink { font-size: .72rem; padding: 9px 8px; } .authButton { min-height: 34px; padding: 8px 10px; font-size: .72rem; margin-left: 2px; } }

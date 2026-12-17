@@ -386,6 +386,18 @@
       "file": "File:Portrait d'Éric Zemmour, avril 2022.jpg",
       "width": 480,
       "height": 672
+    },
+    {
+      "name": "Dominique de Villepin",
+      "asset": "assets/images/politicians/dominique-de-villepin.jpg",
+      "author": "Georges Seguin (Okki), recadrage Commons, image redimensionnée",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_(2010).jpg",
+      "file": "File:Dominique de Villepin (2010).jpg",
+      "width": 499,
+      "height": 500,
+      "checkedAt": "2026-12-12"
     }
   ],
   "unavailable": [

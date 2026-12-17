@@ -62,12 +62,17 @@ def _download(name: str, url: str, state: dict) -> tuple[bytes, dict]:
         "content_hash"
     )
     headers = {"User-Agent": "Edupo/1.0 (education citoyenne; official open data)"}
+    # A slow trickle of bytes can otherwise evade httpx's per-read timeout and
+    # hold the shared synchronization lock indefinitely.
+    deadline = time.monotonic() + max(90, settings.LAW_SYNC_TIMEOUT_SECONDS * 3)
     if committed_cache:
         if state.get("etag"):
             headers["If-None-Match"] = state["etag"]
         if state.get("modified"):
             headers["If-Modified-Since"] = state["modified"]
     for attempt in range(3):
+        if time.monotonic() >= deadline:
+            raise RuntimeError(f"{name}: téléchargement officiel trop lent")
         try:
             with httpx.Client(
                 timeout=settings.LAW_SYNC_TIMEOUT_SECONDS, follow_redirects=True
@@ -80,6 +85,8 @@ def _download(name: str, url: str, state: dict) -> tuple[bytes, dict]:
                     response.raise_for_status()
                     chunks, size = [], 0
                     for chunk in response.iter_bytes():
+                        if time.monotonic() >= deadline:
+                            raise TimeoutError("Téléchargement officiel trop lent")
                         size += len(chunk)
                         if size > 64 * 1024 * 1024:
                             raise ValueError("Réponse officielle trop volumineuse")
@@ -199,6 +206,18 @@ def _sync_once(force: bool = False) -> dict:
                                 f"Source {name} indisponible; données précédentes conservées"
                             )
                             logger.exception("Échec du téléchargement %s", name)
+                # A verified prior Assembly snapshot can still be paired with
+                # a fresh RSS feed. Keep the source error visible and retain
+                # its original success date rather than claiming freshness.
+                for name in ("dossiers", "scrutins"):
+                    if name in contents:
+                        continue
+                    state = states.get(name)
+                    path = Path(settings.LAW_SOURCE_CACHE_DIR) / f"{settings.LAW_LEGISLATURE}-{name}"
+                    if state and path.exists():
+                        cached = path.read_bytes()
+                        if hashlib.sha256(cached).hexdigest() == state.content_hash:
+                            contents[name] = cached
                 if (
                     not force
                     and not errors
@@ -360,6 +379,9 @@ async def synchronize_laws(force: bool = False) -> dict:
 async def periodic_law_scraper() -> None:
     while True:
         await synchronize_laws()
+        from .enrichment import backfill_official_motives
+
+        await asyncio.to_thread(backfill_official_motives, 100)
         await asyncio.sleep(settings.LAW_SYNC_INTERVAL_SECONDS)
 
 

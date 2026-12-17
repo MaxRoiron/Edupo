@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'app_theme.dart';
 
-/// Visual tokens scoped to the redesigned law feed and account surfaces.
+/// Shared visual language across Édupo's civic atlas.
 abstract final class Civic {
   static const blue = AppColors.frBlue;
   static const red = AppColors.frRed;
-  static const paper = Color(0xFFF6F6F2);
-  static const ink = Color(0xFF151B2B);
-  static const muted = Color(0xFF616778);
-  static const line = Color(0xFFE3E5EB);
-  static const pale = Color(0xFFEBEFFB);
-  static const green = Color(0xFF167454);
+  static const paper = AppColors.background;
+  static const ink = AppColors.textPrimary;
+  static const muted = AppColors.textSecondary;
+  static const line = AppColors.border;
+  static const pale = Color(0xFFE9EDFF);
+  static const citron = AppColors.citron;
+  static const green = Color(0xFF127D66);
   static const radius = 24.0;
   static const fast = Duration(milliseconds: 140);
   static const normal = Duration(milliseconds: 220);

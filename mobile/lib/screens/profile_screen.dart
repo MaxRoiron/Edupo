@@ -8,6 +8,8 @@ import 'account_edit_screen.dart';
 import 'login_screen.dart';
 import 'register_screen.dart';
 import 'admin_users_screen.dart';
+import 'my_votes_screen.dart';
+import 'saved_laws_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key, this.embedded = false});
@@ -426,6 +428,33 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _label(_genders, _personal?['gender_identity_id']),
           ),
         ]),
+      const SizedBox(height: 28),
+      Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Text('Votre participation', style: Civic.heading(19)),
+      ),
+      CivicButton(
+        label: 'Mes votes',
+        icon: Icons.how_to_vote_rounded,
+        onPressed: () => Navigator.of(context).push(
+          CivicPageRoute(
+            context: context,
+            builder: (_) => const MyVotesScreen(),
+          ),
+        ),
+      ),
+      const SizedBox(height: 12),
+      CivicButton(
+        label: 'Favoris et archives',
+        secondary: true,
+        icon: Icons.star_outline_rounded,
+        onPressed: () => Navigator.of(context).push(
+          CivicPageRoute(
+            context: context,
+            builder: (_) => const SavedLawsScreen(),
+          ),
+        ),
+      ),
       const SizedBox(height: 28),
       if (_user!['role'] == 'admin') ...[
         CivicButton(

@@ -1,40 +1,13 @@
-import { Law } from '@/types';
+import type { Law } from '@/types';
 
-export const laws: Law[] = [
-    {
-        id: 'loi-programmation-militaire-2024-2030',
-        title: 'Loi de programmation militaire 2024-2030',
-        summary: 'Définit les orientations et les moyens de la politique de défense pour les sept prochaines années, avec un budget en hausse significative.',
-        date: '1er Août 2023',
-        category: 'Défense',
-        details: 'Cette loi prévoit 413 milliards d\'euros de crédits pour les armées sur la période, afin de moderniser les équipements, renforcer la dissuasion nucléaire et adapter les forces aux nouvelles menaces (cyber, spatial, hybridité).',
-    },
-    {
-        id: 'loi-industrie-verte',
-        title: 'Loi relative à l\'industrie verte',
-        summary: 'Vise à réindustrialiser la France tout en favorisant la transition écologique par des mesures fiscales et de simplification administrative.',
-        date: '23 Octobre 2023',
-        category: 'Économie & Écologie',
-        details: 'La loi crée un crédit d\'impôt "investissement industries vertes", accélère les implantations industrielles, et met en place un label "site clés en main France 2030". Elle mobilise également l\'épargne privée vers le financement de la transition écologique.',
-    },
-    {
-        id: 'loi-plein-emploi',
-        title: 'Loi pour le plein emploi',
-        summary: 'Transforme Pôle emploi en "France Travail" et réforme le RSA avec des droits et devoirs renforcés pour les allocataires.',
-        date: '18 Décembre 2023',
-        category: 'Travail & Social',
-        details: 'Création du réseau France Travail pour coordonner tous les acteurs de l\'emploi. Conditionnement du RSA à 15 heures d\'activité hebdomadaire d\'insertion. Amélioration de l\'accueil des jeunes enfants pour faciliter le retour à l\'emploi des parents.',
-    },
-    {
-        id: 'loi-immigration-integration',
-        title: 'Loi pour contrôler l\'immigration, améliorer l\'intégration',
-        summary: 'Texte visant à mieux contrôler les flux migratoires et renforcer l\'intégration des étrangers en situation régulière.',
-        date: '26 Janvier 2024',
-        category: 'Intérieur',
-        details: 'Le texte durcit les conditions de regroupement familial, rétablit le délit de séjour irrégulier, et conditionne certaines prestations sociales. Il prévoit également la régularisation des travailleurs sans papiers dans les métiers en tension.',
-    },
-];
+export const statusLabel = (status: string) => ({
+  pending: 'En cours d’examen', adopted: 'Adopté à l’Assemblée',
+  rejected: 'Rejeté à l’Assemblée', promulgated: 'Loi promulguée',
+  withdrawn: 'Texte retiré',
+}[status] ?? 'Statut à vérifier');
 
-export function getLaw(id: string): Law | undefined {
-    return laws.find((l) => l.id === id);
+export function lawDate(law: Law): string {
+  const value = law.vote_date ?? law.published_at;
+  return value ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'Europe/Paris' }).format(new Date(value))
+    : law.status === 'pending' ? 'Date de vote non annoncée' : 'Date non disponible';
 }

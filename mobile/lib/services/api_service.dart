@@ -270,6 +270,29 @@ class ApiService {
 
   static Future<ApiResponse> getMyLawVote(String lawId) async =>
       _lawVote(lawId);
+  static Future<ApiResponse> getMyVotes() =>
+      _accountRequest('GET', '/me/votes');
+  static Future<ApiResponse> getSavedLaws({String collection = 'favorites'}) =>
+      _accountRequest('GET', '/me/saved-laws?collection=$collection');
+  static Future<ApiResponse> getSavedLawState(String lawId) =>
+      _accountRequest('GET', '/law/${Uri.encodeComponent(lawId)}/saved-state');
+  static Future<ApiResponse> updateSavedLawState(
+    String lawId, {
+    bool? favorite,
+    bool? archived,
+  }) => _accountRequest(
+    'PATCH',
+    '/law/${Uri.encodeComponent(lawId)}/saved-state',
+    body: {
+      'favorite': ?favorite,
+      'archived': ?archived,
+    },
+  );
+  static Future<ApiResponse> getLaw(String lawId) => _accountRequest(
+    'GET',
+    '/law/${Uri.encodeComponent(lawId)}',
+    public: true,
+  );
   static Future<ApiResponse> saveLawVote(String lawId, String position) async =>
       _lawVote(lawId, position: position);
 

@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-10-20",
-  "scope": "Renaissance, Horizons, MoDem et UDI ; sources accessibles au 20 octobre 2026. Les candidatures déclarées restent distinctes des candidatures validées par le Conseil constitutionnel.",
+  "checkedAt": "2026-12-12",
+  "scope": "Centre, centre droit et La France humaniste. Édition du 12 décembre 2026. Chaque source porte sa propre date de vérification.",
   "parties": [
     {
       "id": "renaissance",
@@ -26,7 +26,7 @@
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Gabriel Attal a annoncé sa candidature le 22 mai 2026 à Mur-de-Barrez. Cette déclaration ne vaut pas validation administrative de candidature.",
+        "summary": "Gabriel Attal a présenté le 2 décembre un livret de 74 engagements, notamment sur l’école et les salaires. Il maintient sa candidature et propose une concertation avec d’autres candidats en janvier.",
         "people": [
           {
             "name": "Gabriel Attal",
@@ -39,7 +39,8 @@
         ],
         "sourceIds": [
           "re-attal-bio",
-          "re-lcp-candidacy"
+          "re-lcp-candidacy",
+          "re-dec"
         ]
       },
       "proposals": [
@@ -140,6 +141,14 @@
           "url": "https://attalpresident.fr/actualites/gabriel-attal-debat-avec-les-francais-a-blois-et-a-bourges",
           "publishedAt": "2026-10-05",
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "re-dec",
+          "title": "Présentation du livret de campagne du 2 décembre",
+          "publisher": "LCP – Assemblée nationale",
+          "url": "https://lcp.fr/actualites/jusqu-a-noel-pour-decider-gabriel-attal-fixe-une-echeance-pour-la-primaire-et-donne",
+          "publishedAt": "2026-12-02",
+          "checkedAt": "2026-12-12"
         }
       ],
       "notes": [
@@ -178,7 +187,7 @@
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Édouard Philippe conduit une campagne pour 2027 et cherche à élargir ses soutiens à droite et au centre. Il a quitté la présidence exécutive d'Horizons au 1er octobre 2026.",
+        "summary": "Édouard Philippe est candidat pour Horizons. Sa campagne publie un premier ensemble de propositions et précise que d’autres thèmes seront ajoutés.",
         "people": [
           {
             "name": "Édouard Philippe",
@@ -191,7 +200,8 @@
         ],
         "sourceIds": [
           "hor-campaign-committee",
-          "hor-afp-leadership"
+          "hor-afp-leadership",
+          "hor-programme-nov"
         ]
       },
       "proposals": [
@@ -249,6 +259,28 @@
           "context": "Priorité de campagne 2027, page non datée.",
           "sourceIds": [
             "hor-children"
+          ]
+        },
+        {
+          "id": "hor-ecole",
+          "theme": "Éducation",
+          "title": "Revaloriser le salaire des professeurs",
+          "summary": "Le candidat propose une hausse de 20 % du salaire des professeurs.",
+          "detail": "Le volet scolaire associe cette hausse à une réduction de la taille des classes en maternelle.",
+          "context": "Programme de campagne publié par Édouard Philippe, version du 30 novembre 2026.",
+          "sourceIds": [
+            "hor-programme-nov"
+          ]
+        },
+        {
+          "id": "hor-logement",
+          "theme": "Logement",
+          "title": "Réduire les frais du premier achat immobilier",
+          "summary": "Édouard Philippe propose de supprimer les frais dits « de notaire » pour les moins de 35 ans lors d’un premier achat.",
+          "detail": "La mesure annoncée vise une première acquisition et comporte une condition d’âge.",
+          "context": "Programme de campagne publié par Édouard Philippe, version du 30 novembre 2026.",
+          "sourceIds": [
+            "hor-programme-nov"
           ]
         }
       ],
@@ -324,6 +356,14 @@
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-attentive-a-ses-enfants",
           "publishedAt": null,
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "hor-programme-nov",
+          "title": "Le programme présidentiel, version du 30 novembre",
+          "publisher": "Avec Édouard 2027",
+          "url": "https://www.edouardphilippe.fr/programme",
+          "publishedAt": "2026-11-30",
+          "checkedAt": "2026-12-12"
         }
       ],
       "notes": [
@@ -644,6 +684,90 @@
       "descriptionSourceIds": [
         "udi-values"
       ]
+    },
+    {
+      "id": "france-humaniste",
+      "name": "La France humaniste",
+      "abbreviation": "LFH",
+      "description": "Mouvement fondé par Dominique de Villepin. Son projet pour 2027 porte notamment sur les institutions, la justice sociale et les collectivités locales.",
+      "officialWebsite": "https://lafrancehumaniste.fr/",
+      "leadership": [
+        {
+          "name": "Dominique de Villepin",
+          "role": "Fondateur",
+          "sourceIds": [
+            "lfh-annonce"
+          ]
+        }
+      ],
+      "election2027": {
+        "status": "declared",
+        "summary": "Dominique de Villepin a annoncé sa candidature le 20 novembre 2026 et publié le Projet France 2027.",
+        "people": [
+          {
+            "name": "Dominique de Villepin",
+            "status": "Candidat déclaré",
+            "sourceIds": [
+              "lfh-campagne"
+            ]
+          }
+        ],
+        "sourceIds": [
+          "lfh-campagne"
+        ]
+      },
+      "sources": [
+        {
+          "id": "lfh-campagne",
+          "title": "Lettre de candidature du 20 novembre 2026",
+          "publisher": "Dominique de Villepin",
+          "url": "https://villepin.fr/",
+          "publishedAt": "2026-11-20",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "id": "lfh-institutions",
+          "title": "Le projet institutionnel en 20 propositions",
+          "publisher": "La France humaniste",
+          "url": "https://lafrancehumaniste.fr/programme/institutions.html",
+          "publishedAt": null,
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "id": "lfh-annonce",
+          "title": "Annonce de candidature du fondateur de La France humaniste",
+          "publisher": "RTL",
+          "url": "https://www.rtl.fr/actu/politique/presidentielle-2027-dominique-de-villepin-officialise-sa-candidature-pour-lutter-contre-un-pourrissement-politique-et-social-7900698569",
+          "publishedAt": "2026-11-20",
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "proposals": [
+        {
+          "id": "lfh-referendum",
+          "theme": "Institutions",
+          "title": "Ouvrir un référendum à l’initiative des citoyens",
+          "summary": "Cinq millions de signatures déclencheraient un processus référendaire contraignant.",
+          "detail": "La proposition prévoit un an de débat national associant citoyens, parlementaires et partenaires sociaux.",
+          "context": "Projet France 2027, volet institutions, proposition 4.",
+          "sourceIds": [
+            "lfh-institutions"
+          ]
+        },
+        {
+          "id": "lfh-foncier",
+          "theme": "Fiscalité",
+          "title": "Donner aux collectivités une recette fiscale modulable",
+          "summary": "Le candidat veut faire d’une taxe foncière dont le montant pourrait être modulé la principale ressource budgétaire des collectivités.",
+          "detail": "La proposition associe cette recette à une clarification des responsabilités locales.",
+          "context": "Projet France 2027, volet institutions, proposition 8.",
+          "sourceIds": [
+            "lfh-institutions"
+          ]
+        }
+      ],
+      "notes": [],
+      "unknowns": []
     }
   ],
   "electionRules": {

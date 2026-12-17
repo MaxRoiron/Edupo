@@ -47,10 +47,11 @@ void main() {
           final uri = Uri.parse(source.url);
           expect(uri.scheme, 'https');
           expect(uri.host, isNotEmpty);
-          expect(source.checkedAt, catalog.checkedAt);
+          final verified = DateTime.parse(source.checkedAt);
+          expect(verified.isAfter(cutoff), isFalse);
           if (source.publishedAt != null) {
             expect(
-              DateTime.parse(source.publishedAt!).isAfter(cutoff),
+              DateTime.parse(source.publishedAt!).isAfter(verified),
               isFalse,
               reason: source.url,
             );
@@ -73,6 +74,12 @@ void main() {
       expect(byId['horizons']!.leadership.first.name, 'Christophe Béchu');
       expect(byId['modem']!.election2027.isDeclared, isFalse);
       expect(byId['npa-anticapitaliste']!.election2027.status, 'support');
+      expect(byId['ecologistes']!.election2027.status, 'support');
+      expect(
+        byId['ecologistes']!.election2027.people.single.name,
+        'Jean-Luc Mélenchon',
+      );
+      expect(byId['debout']!.election2027.status, 'withdrawn');
       expect(byId['apres']!.election2027.status, 'withdrawn');
     },
   );

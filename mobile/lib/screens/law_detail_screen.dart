@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'login_screen.dart';
 import '../services/api_service.dart';
+import '../services/auth_service.dart';
 import '../models/law.dart';
 import '../theme/app_theme.dart';
 import '../widgets/hemicycle_chart.dart';
@@ -19,6 +20,7 @@ class _LawDetailScreenState extends State<LawDetailScreen>
     with SingleTickerProviderStateMixin {
   bool _savingVote = false;
   String? _vote; // null = pas voté, 'oui', 'non', 'abstention'
+  bool _favorite = false, _archived = false, _savingSaved = false;
   late AnimationController _animController;
   late Animation<double> _fadeAnimation;
 
@@ -26,6 +28,8 @@ class _LawDetailScreenState extends State<LawDetailScreen>
   List<dynamic> _groups = [];
   Map<String, dynamic> _voteSummary = {};
   bool _isLoadingVotes = false;
+  bool _assemblyUnavailable = false;
+  int _voteRevision = 0, _savedRevision = 0;
   String? _hemicycleFilter; // null, 'pour', 'contre', 'abstention'
   String? _selectedGroup; // null or group abbreviation
 
@@ -41,14 +45,19 @@ class _LawDetailScreenState extends State<LawDetailScreen>
       curve: Curves.easeOut,
     );
     _animController.forward();
+    AuthService.sessionChanges.addListener(_sessionChanged);
     _loadMyVote();
+    _loadSavedState();
     if (widget.law.hasResults) {
       _fetchAssemblyVotes();
     }
   }
 
   Future<void> _fetchAssemblyVotes() async {
-    setState(() => _isLoadingVotes = true);
+    setState(() {
+      _isLoadingVotes = true;
+      _assemblyUnavailable = false;
+    });
     try {
       final resp = await ApiService.getAssemblyVotes(widget.law.scrutinId!);
       if (resp.success && resp.data != null) {
@@ -62,6 +71,7 @@ class _LawDetailScreenState extends State<LawDetailScreen>
       } else {
         if (mounted) {
           setState(() {
+            _assemblyUnavailable = resp.statusCode != 404;
             _voteSummary = {};
             _groups = [];
             _individualVotes = [];
@@ -70,6 +80,7 @@ class _LawDetailScreenState extends State<LawDetailScreen>
       }
     } catch (e) {
       debugPrint('Error fetching votes: $e');
+      _assemblyUnavailable = true;
       if (mounted) {
         setState(() {
           _voteSummary = {};
@@ -83,13 +94,80 @@ class _LawDetailScreenState extends State<LawDetailScreen>
 
   @override
   void dispose() {
+    AuthService.sessionChanges.removeListener(_sessionChanged);
     _animController.dispose();
     super.dispose();
   }
 
+  void _sessionChanged() {
+    if (!mounted) return;
+    setState(() {
+      _vote = null;
+      _savingVote = false;
+      _savingSaved = false;
+      _favorite = false;
+      _archived = false;
+    });
+    _loadMyVote();
+    _loadSavedState();
+  }
+
+  Future<void> _loadSavedState() async {
+    final revision = ++_savedRevision;
+    final response = await ApiService.getSavedLawState(widget.law.id);
+    if (!mounted || revision != _savedRevision || !response.success) return;
+    setState(() {
+      _favorite = response.data?['favorite'] == true;
+      _archived = response.data?['archived'] == true;
+    });
+  }
+
+  Future<void> _toggleSaved({required bool favorite}) async {
+    if (_savingSaved) return;
+    final revision = ++_savedRevision;
+    setState(() => _savingSaved = true);
+    final next = favorite ? !_favorite : !_archived;
+    final response = await ApiService.updateSavedLawState(
+      widget.law.id,
+      favorite: favorite ? next : null,
+      archived: favorite ? null : next,
+    );
+    if (!mounted || revision != _savedRevision) return;
+    setState(() {
+      _savingSaved = false;
+      if (response.success) {
+        _favorite = response.data?['favorite'] == true;
+        _archived = response.data?['archived'] == true;
+      }
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          response.success
+              ? favorite
+                    ? (next ? 'Ajouté aux favoris.' : 'Retiré des favoris.')
+                    : (next ? 'Ajouté à vos archives.' : 'Retiré des archives.')
+              : response.message ?? 'Enregistrement impossible.',
+        ),
+        action: response.statusCode == 401
+            ? SnackBarAction(
+                label: 'Connexion',
+                onPressed: () async {
+                  await Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const LoginScreen()),
+                  );
+                  if (mounted) _loadSavedState();
+                },
+              )
+            : null,
+      ),
+    );
+  }
+
   Future<void> _loadMyVote() async {
+    final revision = ++_voteRevision;
     final response = await ApiService.getMyLawVote(widget.law.id);
-    if (mounted && response.success) {
+    if (mounted && revision == _voteRevision && response.success) {
       final position = response.data?['position'];
       setState(
         () => _vote = switch (position) {
@@ -104,6 +182,7 @@ class _LawDetailScreenState extends State<LawDetailScreen>
 
   Future<void> _handleVote(String vote) async {
     if (_savingVote) return;
+    final revision = ++_voteRevision;
     setState(() => _savingVote = true);
     final position = {
       'oui': 'pour',
@@ -111,7 +190,7 @@ class _LawDetailScreenState extends State<LawDetailScreen>
       'abstention': 'abstention',
     }[vote]!;
     final response = await ApiService.saveLawVote(widget.law.id, position);
-    if (!mounted) return;
+    if (!mounted || revision != _voteRevision) return;
     setState(() {
       _savingVote = false;
       if (response.success) _vote = vote;
@@ -204,7 +283,7 @@ class _LawDetailScreenState extends State<LawDetailScreen>
                       TextButton(
                         onPressed: () =>
                             _openSource(widget.law.descriptionSourceUrl),
-                        child: const Text('Source du résumé : Vie publique'),
+                        child: const Text('Source de cette explication'),
                       ),
                     // Title
                     Text(
@@ -215,6 +294,45 @@ class _LawDetailScreenState extends State<LawDetailScreen>
                         fontWeight: FontWeight.w800,
                         height: 1.3,
                       ),
+                    ),
+                    const SizedBox(height: 14),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        FilterChip(
+                          label: Text(
+                            _favorite ? 'Dans mes favoris' : 'Favoris',
+                          ),
+                          avatar: Icon(
+                            _favorite
+                                ? Icons.star_rounded
+                                : Icons.star_outline_rounded,
+                            size: 19,
+                          ),
+                          selected: _favorite,
+                          showCheckmark: false,
+                          onSelected: _savingSaved
+                              ? null
+                              : (_) => _toggleSaved(favorite: true),
+                        ),
+                        FilterChip(
+                          label: Text(
+                            _archived ? 'Dans mes archives' : 'Archiver',
+                          ),
+                          avatar: Icon(
+                            _archived
+                                ? Icons.inventory_2_rounded
+                                : Icons.inventory_2_outlined,
+                            size: 18,
+                          ),
+                          selected: _archived,
+                          showCheckmark: false,
+                          onSelected: _savingSaved
+                              ? null
+                              : (_) => _toggleSaved(favorite: false),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 10),
 
@@ -273,14 +391,43 @@ class _LawDetailScreenState extends State<LawDetailScreen>
                           ),
                         ],
                       ),
-                      child: Text(
-                        widget.law.description,
-                        style: const TextStyle(
-                          color: AppColors.textPrimary,
-                          fontSize: 15,
-                          height: 1.8,
-                          letterSpacing: 0.1,
-                        ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            widget.law.description,
+                            style: const TextStyle(
+                              color: AppColors.textPrimary,
+                              fontSize: 15,
+                              height: 1.8,
+                              letterSpacing: 0.1,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          const Divider(color: AppColors.border),
+                          const SizedBox(height: 8),
+                          Text(
+                            switch (widget.law.status) {
+                              'pending' =>
+                                'Ce texte est encore en cours d’examen : il peut changer avant un vote définitif.',
+                              'adopted' =>
+                                'Le vote à l’Assemblée nationale ne termine pas à lui seul le parcours de la loi.',
+                              'rejected' =>
+                                'Ce texte a été rejeté à l’Assemblée nationale.',
+                              'promulgated' =>
+                                'La loi est promulguée. La source officielle précise ses modalités d’application.',
+                              'withdrawn' =>
+                                'Ce texte a été retiré de la procédure.',
+                              _ =>
+                                'Vérifiez le statut et la source officielle de ce texte.',
+                            },
+                            style: const TextStyle(
+                              color: AppColors.textSecondary,
+                              fontSize: 12,
+                              height: 1.5,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     const SizedBox(height: 36),
@@ -453,7 +600,18 @@ class _LawDetailScreenState extends State<LawDetailScreen>
         child: const CircularProgressIndicator(color: AppColors.frBlue),
       );
     }
-    if (_individualVotes.isEmpty) {
+    if (_assemblyUnavailable) {
+      return Column(
+        children: [
+          const Text('Le résultat du scrutin n’a pas pu être chargé.'),
+          TextButton(
+            onPressed: _fetchAssemblyVotes,
+            child: const Text('Réessayer'),
+          ),
+        ],
+      );
+    }
+    if (_individualVotes.isEmpty && _voteSummary.isEmpty) {
       return Container(
         height: 200,
         alignment: Alignment.center,

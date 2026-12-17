@@ -44,6 +44,7 @@ const politicalIdentities = <String, PoliticalIdentity>{
   'upr': PoliticalIdentity('Souverainiste', Color(0xFF586274)),
   'resistons': PoliticalIdentity('Centre', Color(0xFF8E6A3B)),
   'nouvelle-energie': PoliticalIdentity('Droite', Color(0xFF167A87)),
+  'france-humaniste': PoliticalIdentity('Gaulliste', Color(0xFF446375)),
   'nous-france': PoliticalIdentity('Droite', Color(0xFF5362A2)),
 };
 

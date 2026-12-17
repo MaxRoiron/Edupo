@@ -561,9 +561,61 @@ def test_technical_legacy_description_is_not_kept_as_an_explanation(session):
     session.commit()
     persist_records(session, {record.key: record}, now)
     session.commit()
-    assert "résumé pédagogique" in law.description
+    assert "Repère de lecture" in law.description
+    assert "logement" in law.description
     assert not law.description.startswith("Le texte original")
+
+
+def test_title_fallback_does_not_replace_attributed_official_motives(session):
+    now = datetime(2026, 10, 6, tzinfo=timezone.utc)
+    record = LawRecord(
+        "an:DL1",
+        "Proposition de loi visant à faciliter l'accès aux soins",
+        "https://www.assemblee-nationale.fr/dyn/17/dossiers/DL1",
+        "assemblee",
+        description="Repère de lecture : ce dossier porte sur les soins.",
+        description_source_url="https://www.assemblee-nationale.fr/dyn/17/dossiers/DL1",
+        activity_at=now,
+    )
+    persist_records(session, {record.key: record}, now)
+    session.commit()
+    law = session.exec(select(Law)).one()
+    law.description = "Présentation des auteurs, d’après l’exposé des motifs déposé : Ce texte facilite les soins."
+    law.description_source_url = "https://www.assemblee-nationale.fr/dyn/docs/PIONANR5L17B1.raw"
+    session.add(law)
+    session.commit()
+    persist_records(session, {record.key: record}, now)
+    session.commit()
+    assert law.description.startswith("Présentation des auteurs")
+    assert law.description_source_url.endswith("PIONANR5L17B1.raw")
 
 
 def test_double_encoded_html_is_plain_text():
     assert plain_text("&amp;lt;p&amp;gt;Texte&amp;lt;/p&amp;gt;") == "Texte"
+
+
+def test_confirmed_dossier_absorbs_provisional_reading_and_saved_choices(session, test_user):
+    from app.modules.user_saved_law.model import UserSavedLaw
+    from app.modules.law.services import save_citizen_vote, read_citizen_vote
+    now = datetime.now(timezone.utc)
+    def record(key):
+        return LawRecord(key, "Projet de loi sur les transports", f"https://example.test/{key}", "assemblee", activity_at=now)
+    final, provisional = record("an:DL"), record("an-subject:42")
+    reading = {"uid": "VTANR5L17V42", "numero": "42", "dateScrutin": now.date().isoformat()}
+    provisional.scrutins.append(reading)
+    persist_records(session, {item.key: item for item in [final, provisional]}, now)
+    session.commit()
+    canonical = session.exec(select(Law).where(Law.source_key == final.key)).one()
+    old = session.exec(select(Law).where(Law.source_key == provisional.key)).one()
+    save_citizen_vote(session, old.id, test_user.id, "pour")
+    session.add(UserSavedLaw(law_id=old.id, user_id=test_user.id, archived=True))
+    session.add(UserSavedLaw(law_id=canonical.id, user_id=test_user.id, favorite=True))
+    session.commit()
+    final.scrutins.append(reading)
+    persist_records(session, {final.key: final}, now)
+    session.commit()
+    assert canonical.scrutin_id == reading["uid"]
+    assert old.merged_into_id == canonical.id and old.scrutin_id is None
+    saved = session.exec(select(UserSavedLaw)).one()
+    assert saved.law_id == canonical.id and saved.favorite and saved.archived
+    assert read_citizen_vote(session, canonical.id, test_user.id)["position"] == "pour"

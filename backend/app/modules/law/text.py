@@ -203,6 +203,26 @@ def normalized_subject(title: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", normalized))
 
 
+def title_based_summary(title: str, status: str) -> str:
+    """A transparent reading aid when the official dossier has no synopsis.
+
+    Never infer individual measures from a bill title. A richer official-source
+    description may replace this text later.
+    """
+    subject = subject_title(title).strip(" .?") or plain_text(title).strip(" .?")
+    state = {
+        "pending": "Le texte est en cours d’examen et peut encore être modifié.",
+        "adopted": "Un scrutin de l’Assemblée l’a adopté ; cela ne signifie pas à lui seul que la loi est en vigueur.",
+        "rejected": "Le dernier scrutin enregistré l’a rejeté ; son parcours éventuel doit être vérifié dans le dossier officiel.",
+        "promulgated": "Le dossier indique une promulgation ; les dates d’application peuvent varier selon les dispositions.",
+        "withdrawn": "Le dossier indique un retrait du texte.",
+    }.get(status, "L’étape précise du parcours législatif reste à confirmer dans le dossier officiel.")
+    return (
+        f"Repère de lecture : ce dossier porte sur « {subject} ». "
+        f"{state} L’intitulé ne détaille pas les mesures : consultez le texte officiel pour les vérifier."
+    )
+
+
 def relevance_score(title: str, description: str) -> int:
     text = normalized_subject(f"{title} {description}")
     # One hit per theme prevents broad omnibus bills from dominating the feed.

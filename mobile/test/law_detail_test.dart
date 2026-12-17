@@ -77,6 +77,12 @@ void main() {
       ApiService.setHttpClient(
         MockClient((request) async {
           expect(request.headers['Authorization'], 'Bearer test-token');
+          if (request.url.path.endsWith('/saved-state')) {
+            return http.Response(
+              jsonEncode({'law_id': 1, 'favorite': false, 'archived': false}),
+              200,
+            );
+          }
           if (request.method == 'PUT') {
             saved =
                 (jsonDecode(request.body) as Map<String, dynamic>)['position']
@@ -115,4 +121,69 @@ void main() {
       expect(find.text('✓ Votre choix'), findsOneWidget);
     },
   );
+
+  testWidgets('Favorite and archive choices persist independently', (
+    tester,
+  ) async {
+    FlutterSecureStorage.setMockInitialValues({'access_token': 'test-token'});
+    var favorite = false;
+    var archived = false;
+    ApiService.setHttpClient(
+      MockClient((request) async {
+        if (request.url.path.endsWith('/my-vote')) {
+          return http.Response(
+            jsonEncode({'law_id': 1, 'position': null}),
+            200,
+          );
+        }
+        if (request.url.path.endsWith('/saved-state')) {
+          if (request.method == 'PATCH') {
+            final body = jsonDecode(request.body) as Map<String, dynamic>;
+            if (body.containsKey('favorite')) {
+              favorite = body['favorite'] == true;
+            }
+            if (body.containsKey('archived')) {
+              archived = body['archived'] == true;
+            }
+          }
+          return http.Response(
+            jsonEncode({
+              'law_id': 1,
+              'favorite': favorite,
+              'archived': archived,
+            }),
+            200,
+          );
+        }
+        return http.Response('{}', 404);
+      }),
+    );
+    const law = Law(
+      id: '1',
+      title: 'Le vote des étudiants',
+      description: 'Résumé',
+      category: 'Éducation',
+      status: 'pending',
+    );
+    Widget screen() => MaterialApp(
+      theme: AppTheme.lightTheme,
+      home: const LawDetailScreen(law: law),
+    );
+    await tester.pumpWidget(screen());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Favoris'));
+    await tester.pumpAndSettle();
+    expect(favorite, isTrue);
+    expect(archived, isFalse);
+    await tester.tap(find.text('Archiver'));
+    await tester.pumpAndSettle();
+    expect(favorite, isTrue);
+    expect(archived, isTrue);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(screen());
+    await tester.pumpAndSettle();
+    expect(find.text('Dans mes favoris'), findsOneWidget);
+    expect(find.text('Dans mes archives'), findsOneWidget);
+  });
 }

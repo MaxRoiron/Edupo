@@ -291,4 +291,12 @@ const politicalPortraits = <String, PoliticalPortrait>{
     sourceUrl:
         "https://commons.wikimedia.org/wiki/File:Portrait_d%27%C3%89ric_Zemmour,_avril_2022.jpg",
   ),
+  "Dominique de Villepin": PoliticalPortrait(
+    asset: "assets/images/politicians/dominique-de-villepin.jpg",
+    author: "Georges Seguin (Okki), recadrage Commons, image redimensionnée",
+    license: "CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_(2010).jpg",
+  ),
 };

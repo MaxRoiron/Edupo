@@ -1,8 +1,5 @@
+import styles from './status.module.css';
 
 export default function Loading() {
-    return (
-        <div>
-            <h1>Loading...</h1>
-        </div>
-    )
+  return <p className={styles.loading} role="status">Chargement en cours…</p>;
 }

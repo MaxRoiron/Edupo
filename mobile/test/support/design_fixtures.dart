@@ -92,6 +92,65 @@ class DesignFixtures {
       if (scenario == 'expired') return http.Response('Session expired', 401);
       return json(user);
     }
+    if (path == '/me/votes' && request.method == 'GET') {
+      if (scenario == 'loading') return pending.future;
+      if (scenario == 'error') return json({'detail': 'Unavailable'}, 503);
+      if (scenario == 'empty') return json([]);
+      return json([
+        {
+          'law_id': 12,
+          'title': 'Faciliter l’accès au logement étudiant',
+          'short_title': 'Logement étudiant',
+          'category': 'Logement',
+          'status': 'adopted',
+          'activity_at': '2026-10-13T12:00:00',
+          'is_active': true,
+          'position': 'pour',
+          'assembly': {
+            'pour': 330,
+            'contre': 220,
+            'abstentions': 27,
+            'votants': 577,
+            'sort': 'adopté',
+            'vote_date': '2026-10-13',
+          },
+        },
+        {
+          'law_id': 13,
+          'title': 'Une proposition sur les transports du quotidien',
+          'short_title': 'Transports du quotidien',
+          'category': 'Transports',
+          'status': 'pending',
+          'activity_at': '2026-10-12T12:00:00',
+          'is_active': true,
+          'position': 'contre',
+          'assembly': null,
+        },
+      ]);
+    }
+    if (path == '/me/saved-laws' && request.method == 'GET') {
+      if (scenario == 'loading') return pending.future;
+      if (scenario == 'error') return json({'detail': 'Unavailable'}, 503);
+      if (scenario == 'empty') return json([]);
+      final archives = request.url.queryParameters['collection'] == 'archives';
+      return json([
+        {
+          'law_id': archives ? 14 : 12,
+          'title': archives
+              ? 'Développer les transports du quotidien'
+              : 'Faciliter l’accès au logement étudiant',
+          'short_title': archives
+              ? 'Transports du quotidien'
+              : 'Logement étudiant',
+          'category': archives ? 'Transports' : 'Logement',
+          'status': archives ? 'pending' : 'adopted',
+          'is_active': true,
+          'favorite': !archives,
+          'archived': archives,
+          'updated_at': '2026-11-10T10:00:00',
+        },
+      ]);
+    }
     if (path == '/me/data' && request.method == 'GET') {
       if (scenario == 'partial') return json({'detail': 'Unavailable'}, 503);
       if (scenario == 'no-personal') return json({'detail': 'Not found'}, 404);

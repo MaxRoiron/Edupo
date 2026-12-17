@@ -12,6 +12,8 @@ import 'package:mobile/services/law_feed_controller.dart';
 import 'package:mobile/widgets/law_card.dart';
 import 'package:mobile/main.dart';
 
+import 'support/atlas_assets.dart';
+
 void main() {
   setUp(() => LawFeedCache.instance.clear());
 
@@ -121,7 +123,9 @@ void main() {
         );
       }),
     );
-    await tester.pumpWidget(const EdupoApp());
+    await tester.pumpWidget(
+      DefaultAssetBundle(bundle: AtlasAssets(), child: const EdupoApp()),
+    );
     await tester.pumpAndSettle();
     await tester.drag(find.byType(CustomScrollView), const Offset(0, -700));
     await tester.pumpAndSettle();
@@ -131,6 +135,7 @@ void main() {
     final offset = scroll.controller!.offset;
     await tester.tap(find.byIcon(Icons.account_balance_outlined));
     await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('atlas-fr')), findsOneWidget);
     await tester.tap(find.byIcon(Icons.home_outlined));
     await tester.pumpAndSettle();
     expect(scroll.controller!.offset, offset);

@@ -179,6 +179,7 @@ def save_citizen_vote(
     from app.modules.user_vote.model import UserVote
     from sqlalchemy.dialects.postgresql import insert as pg_insert
     from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+    from datetime import UTC, datetime
 
     law = read_law(session, law_id)
     law_id = law.id
@@ -195,12 +196,14 @@ def save_citizen_vote(
         .on_conflict_do_nothing(index_elements=["position"])
     )
     vote = session.exec(select(Vote).where(Vote.position == position)).one()
+    voted_at = datetime.now(UTC)
     statement = insert(UserVote).values(
-        user_id=user_id, law_id=law_id, position_id=vote.id
+        user_id=user_id, law_id=law_id, position_id=vote.id, voted_at=voted_at
     )
     session.execute(
         statement.on_conflict_do_update(
-            index_elements=["user_id", "law_id"], set_={"position_id": vote.id}
+            index_elements=["user_id", "law_id"],
+            set_={"position_id": vote.id, "voted_at": voted_at},
         )
     )
     session.commit()

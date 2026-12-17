@@ -1,5 +1,16 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Tests du flux des lois
+
+```bash
+npm ci
+npx playwright install chromium
+npm run build
+npm run test:e2e
+```
+
+Les tests lancent une instance de production sur le port 3100 et simulent une collecte lente, les recherches concurrentes, la pagination et les pannes réseau sans modifier la base. Pour utiliser un Chrome existant, définir `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`. Le [rapport d’optimisation](../docs/backend/rapport_optimisation_lois.md) détaille le comportement et les mesures.
+
 ## Getting Started
 
 First, run the development server:

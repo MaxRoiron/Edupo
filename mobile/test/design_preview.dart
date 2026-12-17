@@ -17,6 +17,9 @@ import 'package:mobile/screens/account_edit_screen.dart';
 import 'package:mobile/screens/login_screen.dart';
 import 'package:mobile/screens/profile_screen.dart';
 import 'package:mobile/screens/register_screen.dart';
+import 'package:mobile/screens/structure_screen.dart';
+import 'package:mobile/screens/my_votes_screen.dart';
+import 'package:mobile/screens/saved_laws_screen.dart';
 import 'package:mobile/services/api_service.dart';
 import 'package:mobile/services/auth_service.dart';
 import 'package:mobile/theme/app_theme.dart';
@@ -30,7 +33,10 @@ void main() async {
   final screen = params['screen'] ?? 'home';
   final fixture = DesignFixtures(scenario: params['state'] ?? 'success');
   ApiService.setHttpClient(fixture.client);
-  if (screen == 'profile' || screen == 'edit') {
+  if (screen == 'profile' ||
+      screen == 'edit' ||
+      screen == 'votes' ||
+      screen == 'saved') {
     await AuthService.saveToken('local-design-session');
   } else {
     await AuthService.deleteToken();
@@ -68,6 +74,9 @@ void main() async {
     'profile' || 'guest' => const ProfileScreen(embedded: true),
     'login' => const LoginScreen(),
     'register' => const RegisterScreen(),
+    'structure' => const StructureScreen(),
+    'votes' => const MyVotesScreen(),
+    'saved' => const SavedLawsScreen(),
     'edit' => AccountEditScreen(
       section: params['personal'] == 'true'
           ? AccountSection.personal

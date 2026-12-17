@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  // Primary palette — French Republic inspired
-  static const Color frBlue = Color(0xFF002395);
-  static const Color frRed = Color(0xFFED2939);
+  // Édupo atlas palette. Keep legacy names for existing screens.
+  static const Color frBlue = Color(0xFF294FF0);
+  static const Color frRed = Color(0xFFFF6554);
   static const Color frWhite = Color(0xFFFFFFFF);
+  static const Color citron = Color(0xFFDDF16A);
 
   // Backgrounds
-  static const Color background = Color(0xFFF5F7FA);
+  static const Color background = Color(0xFFF8F6F0);
   static const Color cardBackground = Color(0xFFFFFFFF);
-  static const Color surfaceDark = Color(0xFF0A1628);
+  static const Color surfaceDark = Color(0xFF171D2D);
 
   // Text
-  static const Color textPrimary = Color(0xFF161616);
-  static const Color textSecondary = Color(0xFF666666);
+  static const Color textPrimary = Color(0xFF171D2D);
+  static const Color textSecondary = Color(0xFF5D6574);
   static const Color textOnDark = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF9CA3AF);
+  static const Color textMuted = Color(0xFF626B78);
 
   // Accents
   static const Color accentBlue = Color(0xFF3B82F6);
@@ -24,8 +25,8 @@ class AppColors {
   static const Color accentPurple = Color(0xFF8B5CF6);
 
   // Borders & Dividers
-  static const Color border = Color(0xFFE5E5E5);
-  static const Color divider = Color(0xFFF0F0F0);
+  static const Color border = Color(0xFFE1E0DA);
+  static const Color divider = Color(0xFFECEAE4);
 
   // Glassmorphism
   static const Color glassWhite = Color(0xCCFFFFFF);   // 80% white
@@ -52,7 +53,7 @@ class AppTheme {
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
-      fontFamily: 'Roboto',
+      fontFamily: 'Manrope',
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.frBlue,
         primary: AppColors.frBlue,
@@ -62,8 +63,8 @@ class AppTheme {
       ),
       scaffoldBackgroundColor: AppColors.background,
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.frBlue,
-        foregroundColor: AppColors.textOnDark,
+        backgroundColor: AppColors.background,
+        foregroundColor: AppColors.textPrimary,
         elevation: 0,
         centerTitle: false,
       ),

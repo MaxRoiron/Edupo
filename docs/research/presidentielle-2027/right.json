@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-10-20",
-  "scope": "Droite et mouvements souverainistes ; statut documentaire arrêté au 20 octobre 2026.",
+  "checkedAt": "2026-12-12",
+  "scope": "Droite et mouvements souverainistes. Édition du 12 décembre 2026. Chaque source porte sa propre date de vérification.",
   "parties": [
     {
       "id": "lr",
@@ -19,7 +19,7 @@
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Bruno Retailleau a annoncé sa candidature le 12 février 2026. Les adhérents ont choisi sa désignation comme candidat LR lors de la consultation d’avril, annoncée par le parti le 20 avril 2026.",
+        "summary": "Désigné par les adhérents LR en avril, Bruno Retailleau a proposé en novembre une primaire de la droite et du centre les 31 janvier et 7 février 2027. Ces dates relèvent de sa proposition.",
         "people": [
           {
             "name": "Bruno Retailleau",
@@ -32,7 +32,8 @@
         ],
         "sourceIds": [
           "lr-candidature",
-          "lr-designation"
+          "lr-designation",
+          "lr-calendrier"
         ]
       },
       "proposals": [
@@ -132,6 +133,14 @@
           "url": "https://republicains.fr/actualites/2026/09/16/produire-en-france-la-meilleure-des-solutions-ecologiques/",
           "publishedAt": "2026-09-16",
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "lr-calendrier",
+          "title": "Proposition de calendrier pour une primaire",
+          "publisher": "LCP – Assemblée nationale",
+          "url": "https://lcp.fr/actualites/presidentielle-bruno-retailleau-propose-une-primaire-les-31-janvier-et-7-fevrier-445008",
+          "publishedAt": "2026-11-12",
+          "checkedAt": "2026-12-12"
         }
       ],
       "officialWebsite": "https://republicains.fr/",
@@ -164,7 +173,7 @@
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Marine Le Pen a annoncé sa candidature le 7 juillet 2026. La situation judiciaire a évolué depuis 2025 : la presse rapporte une peine d’inéligibilité ferme considérée comme purgée en appel. Des pourvois en cassation restent en cours ; la candidature déclarée ne vaut pas validation définitive.",
+        "summary": "Marine Le Pen porte la candidature annoncée du RN. Au 11 décembre, la procédure en cassation laisse une incertitude sur son éligibilité. Jordan Bardella préside le parti.",
         "people": [
           {
             "name": "Marine Le Pen",
@@ -174,20 +183,13 @@
               "rn-cassation",
               "rn-campagne"
             ]
-          },
-          {
-            "name": "Jordan Bardella",
-            "status": "Président du parti ; ne pas le présenter comme candidat présidentiel désigné à cette date",
-            "sourceIds": [
-              "rn-bardella",
-              "rn-campagne"
-            ]
           }
         ],
         "sourceIds": [
           "rn-ap",
           "rn-cassation",
-          "rn-campagne"
+          "rn-campagne",
+          "rn-dec"
         ]
       },
       "proposals": [
@@ -312,6 +314,14 @@
           "url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f",
           "publishedAt": "2026-10-06",
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "rn-dec",
+          "title": "Situation de la candidature et procédure en cassation",
+          "publisher": "Le Monde",
+          "url": "https://www.lemonde.fr/politique/article/2026/12/11/marine-le-pen-menacee-par-le-couperet-judiciaire-avant-la-presidentielle-de-2027_6820642_823448.html",
+          "publishedAt": "2026-12-11",
+          "checkedAt": "2026-12-12"
         }
       ],
       "officialWebsite": "https://rassemblementnational.fr/",
@@ -348,7 +358,7 @@
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Éric Zemmour a annoncé sur BFMTV, le 17 septembre 2026, qu’il serait candidat à la présidentielle de 2027.",
+        "summary": "Éric Zemmour a confirmé sa candidature à l’élection présidentielle le 10 novembre. Sarah Knafo figure dans la direction du parti.",
         "people": [
           {
             "name": "Éric Zemmour",
@@ -356,18 +366,11 @@
             "sourceIds": [
               "reconquete-lcp"
             ]
-          },
-          {
-            "name": "Sarah Knafo",
-            "status": "Figure du parti ; aucune candidature distincte vérifiée",
-            "sourceIds": [
-              "reconquete-afp",
-              "reconquete-lcp"
-            ]
           }
         ],
         "sourceIds": [
-          "reconquete-lcp"
+          "reconquete-lcp",
+          "rec-nov"
         ]
       },
       "proposals": [
@@ -456,6 +459,14 @@
           "url": "https://www.parti-reconquete.fr/equipe",
           "publishedAt": null,
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "rec-nov",
+          "title": "Déclaration de candidature du 10 novembre",
+          "publisher": "Éric Zemmour",
+          "url": "https://www.youtube.com/watch?v=6qDUG34PYWo",
+          "publishedAt": "2026-11-10",
+          "checkedAt": "2026-12-12"
         }
       ],
       "officialWebsite": "https://www.parti-reconquete.fr/",
@@ -464,7 +475,6 @@
       ],
       "unknowns": [
         "Date de publication exacte du plan non indiquée sur la page consultée.",
-        "Un article de fédération du 28 septembre 2026 dit encore attendre une annonce ; cette mention est incohérente avec l’annonce télévisée du 17 septembre recoupée par LCP et la presse.",
         "Les effets financiers revendiqués par le plan ne sont pas reproduits comme économies établies."
       ]
     },
@@ -1284,20 +1294,22 @@
       ],
       "election2027": {
         "status": "conditional",
-        "summary": "Xavier Bertrand a affirmé le 27 août 2026 qu’il serait candidat. La publication de son mouvement du 29 septembre distingue cette intention d’une officialisation encore annoncée entre mi-octobre et la fin de l’année.",
+        "summary": "Dans un entretien du 7 décembre, Xavier Bertrand annonce vouloir déclarer sa candidature en janvier 2027.",
         "people": [
           {
             "name": "Xavier Bertrand",
-            "status": "Intention de candidature annoncée ; officialisation formelle non vérifiée",
+            "status": "Déclaration annoncée pour janvier 2027",
             "sourceIds": [
               "nf-aout",
-              "nf-septembre"
+              "nf-septembre",
+              "nf-dec"
             ]
           }
         ],
         "sourceIds": [
           "nf-aout",
-          "nf-septembre"
+          "nf-septembre",
+          "nf-dec"
         ]
       },
       "proposals": [
@@ -1367,6 +1379,14 @@
           "url": "https://www.nousfrance.fr/2026/09/presidentielle-2027-xavier-bertrand-candidat-en-embuscade/",
           "publishedAt": "2026-09-29",
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "nf-dec",
+          "title": "Entretien sur le calendrier de la candidature",
+          "publisher": "Nous France, entretien à La Voix du Nord",
+          "url": "https://www.nousfrance.fr/2026/12/etre-le-candidat-de-plus-aujourdhui-ce-serait-une-erreur-pourquoi-xavier-bertrand-attend-son-heure-pour-se-declarer-a-la-presidentielle-la-voix-du-nord/",
+          "publishedAt": null,
+          "checkedAt": "2026-12-12"
         }
       ],
       "officialWebsite": "https://www.nousfrance.fr/",
@@ -1374,8 +1394,7 @@
         "L’intention de Xavier Bertrand est distincte de la désignation du candidat des Républicains."
       ],
       "unknowns": [
-        "Les rubriques thématiques Travail/Immigration/Autorité consultées n’affichent pas de mesures détaillées ; aucune mesure technique n’est inventée à partir de leur seul titre.",
-        "Aucun programme présidentiel 2027 complet retrouvé dans les sources consultées."
+        "La déclaration formelle annoncée pour janvier reste à suivre."
       ]
     }
   ],
