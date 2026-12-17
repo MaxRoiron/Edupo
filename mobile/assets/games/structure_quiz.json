@@ -1,0 +1,748 @@
+[
+  {
+    "id": "republique-1",
+    "mode": "structure_politique",
+    "tags": [
+      "republique"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle est la devise de la République française ?",
+      "choices": {
+        "A": "Liberté, Égalité, Fraternité",
+        "B": "Travail, Famille, Patrie"
+      },
+      "correct": "A",
+      "explanation": "La devise figure à l’article 2 de la Constitution de 1958.",
+      "source": "Constitution du 4 octobre 1958, art. 2"
+    }
+  },
+  {
+    "id": "republique-2",
+    "mode": "structure_politique",
+    "tags": [
+      "republique"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année a été votée la loi séparant les Églises et l’État ?",
+      "choices": {
+        "A": "1905",
+        "B": "1882",
+        "C": "1946"
+      },
+      "correct": "A",
+      "explanation": "La loi du 9 décembre 1905 fonde la laïcité institutionnelle en France."
+    }
+  },
+  {
+    "id": "republique-3",
+    "mode": "structure_politique",
+    "tags": [
+      "republique"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel est le jour de la fête nationale française ?",
+      "choices": {
+        "A": "Le 14 juillet",
+        "B": "Le 11 novembre"
+      },
+      "correct": "A",
+      "explanation": "Elle a été instituée par une loi de 1880 et rappelle notamment la fête de la Fédération de 1790."
+    }
+  },
+  {
+    "id": "republique-4",
+    "mode": "structure_politique",
+    "tags": [
+      "republique"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Comment l’article 1er de la Constitution qualifie-t-il la République ?",
+      "choices": {
+        "A": "Indivisible, laïque, démocratique et sociale",
+        "B": "Fédérale, laïque et sociale"
+      },
+      "correct": "A",
+      "explanation": "L’article 1er affirme aussi l’égalité devant la loi de tous les citoyens, sans distinction.",
+      "source": "Constitution du 4 octobre 1958, art. 1"
+    }
+  },
+  {
+    "id": "republique-5",
+    "mode": "structure_politique",
+    "tags": [
+      "republique"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année la Déclaration des droits de l’homme et du citoyen a-t-elle été adoptée ?",
+      "choices": {
+        "A": "1789",
+        "B": "1848",
+        "C": "1946"
+      },
+      "correct": "A",
+      "explanation": "Le texte a été adopté le 26 août 1789 et fait partie du bloc de constitutionnalité."
+    }
+  },
+  {
+    "id": "constitution-1",
+    "mode": "structure_politique",
+    "tags": [
+      "constitution"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année la Constitution de la Ve République a-t-elle été adoptée ?",
+      "choices": {
+        "A": "1958",
+        "B": "1946",
+        "C": "1875"
+      },
+      "correct": "A",
+      "explanation": "Approuvée par référendum le 28 septembre 1958, elle a été promulguée le 4 octobre."
+    }
+  },
+  {
+    "id": "constitution-2",
+    "mode": "structure_politique",
+    "tags": [
+      "constitution"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle personnalité est associée à l’inspiration de la Constitution de 1958 ?",
+      "choices": {
+        "A": "Charles de Gaulle",
+        "B": "Georges Pompidou"
+      },
+      "correct": "A",
+      "explanation": "Le général de Gaulle en a défini les grandes lignes, avec Michel Debré chargé de la rédaction."
+    }
+  },
+  {
+    "id": "constitution-3",
+    "mode": "structure_politique",
+    "tags": [
+      "constitution"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel article permet au Président d’exercer des pouvoirs exceptionnels en cas de crise grave ?",
+      "choices": {
+        "A": "L’article 16",
+        "B": "L’article 49",
+        "C": "L’article 34"
+      },
+      "correct": "A",
+      "explanation": "L’article 16 s’applique quand les institutions ou l’intégrité du territoire sont menacées de manière grave et immédiate.",
+      "source": "Constitution du 4 octobre 1958, art. 16"
+    }
+  },
+  {
+    "id": "constitution-4",
+    "mode": "structure_politique",
+    "tags": [
+      "constitution"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle est la durée du mandat présidentiel depuis la révision de 2000 ?",
+      "choices": {
+        "A": "5 ans",
+        "B": "7 ans"
+      },
+      "correct": "A",
+      "explanation": "Le quinquennat a été adopté par référendum en 2000 et appliqué dès 2002."
+    }
+  },
+  {
+    "id": "constitution-5",
+    "mode": "structure_politique",
+    "tags": [
+      "constitution"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Comment une révision de la Constitution peut-elle être adoptée par le Parlement ?",
+      "choices": {
+        "A": "Par le Congrès, aux trois cinquièmes des suffrages exprimés",
+        "B": "À la majorité simple de l’Assemblée nationale"
+      },
+      "correct": "A",
+      "explanation": "Après un vote identique des deux assemblées, le Congrès se réunit à Versailles (article 89).",
+      "source": "Constitution du 4 octobre 1958, art. 89"
+    }
+  },
+  {
+    "id": "assemblee-1",
+    "mode": "structure_politique",
+    "tags": [
+      "assemblee"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Combien de députés siègent à l’Assemblée nationale ?",
+      "choices": {
+        "A": "577",
+        "B": "348",
+        "C": "925"
+      },
+      "correct": "A",
+      "explanation": "Les 577 députés représentent les circonscriptions, y compris outre-mer et Français de l’étranger."
+    }
+  },
+  {
+    "id": "assemblee-2",
+    "mode": "structure_politique",
+    "tags": [
+      "assemblee"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle est la durée du mandat d’un député ?",
+      "choices": {
+        "A": "5 ans",
+        "B": "6 ans",
+        "C": "7 ans"
+      },
+      "correct": "A",
+      "explanation": "Le mandat est de cinq ans, sauf dissolution de l’Assemblée."
+    }
+  },
+  {
+    "id": "assemblee-3",
+    "mode": "structure_politique",
+    "tags": [
+      "assemblee"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Comment sont élus les députés ?",
+      "choices": {
+        "A": "Au suffrage universel direct, par scrutin majoritaire à deux tours",
+        "B": "Au suffrage indirect, par des grands électeurs"
+      },
+      "correct": "A",
+      "explanation": "Chaque circonscription élit un député lors de législatives à deux tours."
+    }
+  },
+  {
+    "id": "assemblee-4",
+    "mode": "structure_politique",
+    "tags": [
+      "assemblee"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel outil permet à l’Assemblée de renverser le Gouvernement ?",
+      "choices": {
+        "A": "La motion de censure",
+        "B": "La question au Gouvernement"
+      },
+      "correct": "A",
+      "explanation": "Elle doit être adoptée à la majorité absolue des membres de l’Assemblée (article 49).",
+      "source": "Constitution du 4 octobre 1958, art. 49"
+    }
+  },
+  {
+    "id": "assemblee-5",
+    "mode": "structure_politique",
+    "tags": [
+      "assemblee"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui peut décider de dissoudre l’Assemblée nationale ?",
+      "choices": {
+        "A": "Le Président de la République",
+        "B": "Le Premier ministre"
+      },
+      "correct": "A",
+      "explanation": "Le Président le décide après consultation du Premier ministre et des présidents des assemblées (article 12).",
+      "source": "Constitution du 4 octobre 1958, art. 12"
+    }
+  },
+  {
+    "id": "senat-1",
+    "mode": "structure_politique",
+    "tags": [
+      "senat"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Combien de sénateurs compte le Sénat ?",
+      "choices": {
+        "A": "348",
+        "B": "577"
+      },
+      "correct": "A",
+      "explanation": "Le Sénat compte 348 sénateurs, contre 577 députés à l’Assemblée."
+    }
+  },
+  {
+    "id": "senat-2",
+    "mode": "structure_politique",
+    "tags": [
+      "senat"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Par qui sont élus les sénateurs ?",
+      "choices": {
+        "A": "Par des grands électeurs, principalement des élus locaux",
+        "B": "Directement par l’ensemble des citoyens"
+      },
+      "correct": "A",
+      "explanation": "Le Sénat est élu au suffrage universel indirect."
+    }
+  },
+  {
+    "id": "senat-3",
+    "mode": "structure_politique",
+    "tags": [
+      "senat"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle est la durée du mandat d’un sénateur ?",
+      "choices": {
+        "A": "6 ans",
+        "B": "5 ans",
+        "C": "9 ans"
+      },
+      "correct": "A",
+      "explanation": "Le mandat est de six ans depuis 2003 (neuf ans auparavant), avec un renouvellement par moitié tous les trois ans."
+    }
+  },
+  {
+    "id": "senat-4",
+    "mode": "structure_politique",
+    "tags": [
+      "senat"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui assure l’intérim du Président de la République en cas de vacance ?",
+      "choices": {
+        "A": "Le président du Sénat",
+        "B": "Le président de l’Assemblée nationale"
+      },
+      "correct": "A",
+      "explanation": "L’article 7 confie cet intérim au président du Sénat.",
+      "source": "Constitution du 4 octobre 1958, art. 7"
+    }
+  },
+  {
+    "id": "senat-5",
+    "mode": "structure_politique",
+    "tags": [
+      "senat"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel rôle la Constitution attribue-t-elle particulièrement au Sénat ?",
+      "choices": {
+        "A": "Assurer la représentation des collectivités territoriales",
+        "B": "Voter seul le budget de l’État"
+      },
+      "correct": "A",
+      "explanation": "L’article 24 précise que le Sénat représente les collectivités territoriales de la République.",
+      "source": "Constitution du 4 octobre 1958, art. 24"
+    }
+  },
+  {
+    "id": "parcours-loi-1",
+    "mode": "structure_politique",
+    "tags": [
+      "parcours-loi"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Comment appelle-t-on un texte de loi déposé par le Gouvernement ?",
+      "choices": {
+        "A": "Un projet de loi",
+        "B": "Une proposition de loi"
+      },
+      "correct": "A",
+      "explanation": "Un texte déposé par un parlementaire s’appelle une proposition de loi."
+    }
+  },
+  {
+    "id": "parcours-loi-2",
+    "mode": "structure_politique",
+    "tags": [
+      "parcours-loi"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Que permet la procédure accélérée ?",
+      "choices": {
+        "A": "Réunir une commission mixte paritaire après une seule lecture par assemblée",
+        "B": "Adopter la loi sans passer par le Parlement"
+      },
+      "correct": "A",
+      "explanation": "Le Gouvernement peut l’engager pour raccourcir le va-et-vient entre les deux assemblées."
+    }
+  },
+  {
+    "id": "parcours-loi-3",
+    "mode": "structure_politique",
+    "tags": [
+      "parcours-loi"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel est le rôle d’une commission mixte paritaire (CMP) ?",
+      "choices": {
+        "A": "Proposer un texte de compromis entre députés et sénateurs",
+        "B": "Vérifier la conformité du texte à la Constitution"
+      },
+      "correct": "A",
+      "explanation": "Elle réunit sept députés et sept sénateurs en cas de désaccord."
+    }
+  },
+  {
+    "id": "parcours-loi-4",
+    "mode": "structure_politique",
+    "tags": [
+      "parcours-loi"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui promulgue la loi ?",
+      "choices": {
+        "A": "Le Président de la République",
+        "B": "Le président de l’Assemblée nationale"
+      },
+      "correct": "A",
+      "explanation": "Il promulgue la loi dans les quinze jours suivant son adoption (article 10).",
+      "source": "Constitution du 4 octobre 1958, art. 10"
+    }
+  },
+  {
+    "id": "parcours-loi-5",
+    "mode": "structure_politique",
+    "tags": [
+      "parcours-loi"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui a le dernier mot en cas de désaccord persistant entre les deux assemblées ?",
+      "choices": {
+        "A": "L’Assemblée nationale, à la demande du Gouvernement",
+        "B": "Le Sénat"
+      },
+      "correct": "A",
+      "explanation": "L’article 45 permet à l’Assemblée de statuer définitivement après l’échec de la CMP.",
+      "source": "Constitution du 4 octobre 1958, art. 45"
+    }
+  },
+  {
+    "id": "executif-1",
+    "mode": "structure_politique",
+    "tags": [
+      "executif"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui nomme le Premier ministre ?",
+      "choices": {
+        "A": "Le Président de la République",
+        "B": "Le président de l’Assemblée nationale",
+        "C": "Le président du Sénat"
+      },
+      "correct": "A",
+      "explanation": "L’article 8 prévoit que le Président nomme le Premier ministre.",
+      "source": "Constitution du 4 octobre 1958, art. 8"
+    }
+  },
+  {
+    "id": "executif-2",
+    "mode": "structure_politique",
+    "tags": [
+      "executif"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui détermine et conduit la politique de la Nation ?",
+      "choices": {
+        "A": "Le Gouvernement",
+        "B": "Le Président de la République"
+      },
+      "correct": "A",
+      "explanation": "L’article 20 confie cette mission au Gouvernement, qui dispose de l’administration et de la force armée.",
+      "source": "Constitution du 4 octobre 1958, art. 20"
+    }
+  },
+  {
+    "id": "executif-3",
+    "mode": "structure_politique",
+    "tags": [
+      "executif"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui est le chef des armées ?",
+      "choices": {
+        "A": "Le Président de la République",
+        "B": "Le Premier ministre"
+      },
+      "correct": "A",
+      "explanation": "L’article 15 fait du Président le chef des armées.",
+      "source": "Constitution du 4 octobre 1958, art. 15"
+    }
+  },
+  {
+    "id": "executif-4",
+    "mode": "structure_politique",
+    "tags": [
+      "executif"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui préside le Conseil des ministres ?",
+      "choices": {
+        "A": "Le Président de la République",
+        "B": "Le Premier ministre"
+      },
+      "correct": "A",
+      "explanation": "L’article 9 le prévoit ; le Premier ministre peut le suppléer exceptionnellement.",
+      "source": "Constitution du 4 octobre 1958, art. 9"
+    }
+  },
+  {
+    "id": "executif-5",
+    "mode": "structure_politique",
+    "tags": [
+      "executif"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel mécanisme permet au Gouvernement de faire adopter un texte sans vote, sauf motion de censure ?",
+      "choices": {
+        "A": "L’article 49, alinéa 3",
+        "B": "L’article 16"
+      },
+      "correct": "A",
+      "explanation": "Le texte est considéré comme adopté si aucune motion de censure n’est votée.",
+      "source": "Constitution du 4 octobre 1958, art. 49"
+    }
+  },
+  {
+    "id": "conseil-constitutionnel-1",
+    "mode": "structure_politique",
+    "tags": [
+      "conseil-constitutionnel"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Combien de membres nommés compte le Conseil constitutionnel ?",
+      "choices": {
+        "A": "9",
+        "B": "12",
+        "C": "7"
+      },
+      "correct": "A",
+      "explanation": "Trois sont nommés par le Président de la République, trois par le président de l’Assemblée et trois par celui du Sénat."
+    }
+  },
+  {
+    "id": "conseil-constitutionnel-2",
+    "mode": "structure_politique",
+    "tags": [
+      "conseil-constitutionnel"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle est la durée du mandat de ses membres ?",
+      "choices": {
+        "A": "9 ans, non renouvelable",
+        "B": "6 ans, renouvelable"
+      },
+      "correct": "A",
+      "explanation": "Un tiers du Conseil est renouvelé tous les trois ans."
+    }
+  },
+  {
+    "id": "conseil-constitutionnel-3",
+    "mode": "structure_politique",
+    "tags": [
+      "conseil-constitutionnel"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel est son rôle principal ?",
+      "choices": {
+        "A": "Vérifier la conformité des lois à la Constitution",
+        "B": "Juger les litiges entre particuliers"
+      },
+      "correct": "A",
+      "explanation": "Il contrôle la constitutionnalité des lois, avant ou après leur promulgation."
+    }
+  },
+  {
+    "id": "conseil-constitutionnel-4",
+    "mode": "structure_politique",
+    "tags": [
+      "conseil-constitutionnel"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Que permet la question prioritaire de constitutionnalité (QPC) ?",
+      "choices": {
+        "A": "À un justiciable de contester une loi au cours d’un procès",
+        "B": "De dissoudre l’Assemblée nationale"
+      },
+      "correct": "A",
+      "explanation": "Ce mécanisme existe depuis 2010."
+    }
+  },
+  {
+    "id": "conseil-constitutionnel-5",
+    "mode": "structure_politique",
+    "tags": [
+      "conseil-constitutionnel"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui veille à la régularité de l’élection présidentielle ?",
+      "choices": {
+        "A": "Le Conseil constitutionnel",
+        "B": "Le Conseil d’État"
+      },
+      "correct": "A",
+      "explanation": "Il proclame aussi les résultats (article 58).",
+      "source": "Constitution du 4 octobre 1958, art. 58"
+    }
+  },
+  {
+    "id": "elections-1",
+    "mode": "structure_politique",
+    "tags": [
+      "elections"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel est le mode de scrutin de l’élection présidentielle ?",
+      "choices": {
+        "A": "Majoritaire à deux tours",
+        "B": "Proportionnel à un tour"
+      },
+      "correct": "A",
+      "explanation": "Si aucun candidat n’a la majorité absolue au premier tour, un second tour oppose les deux premiers."
+    }
+  },
+  {
+    "id": "elections-2",
+    "mode": "structure_politique",
+    "tags": [
+      "elections"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Depuis 1962, comment est élu le Président de la République ?",
+      "choices": {
+        "A": "Au suffrage universel direct",
+        "B": "Par les parlementaires réunis en Congrès"
+      },
+      "correct": "A",
+      "explanation": "Le principe a été adopté par référendum en 1962."
+    }
+  },
+  {
+    "id": "elections-3",
+    "mode": "structure_politique",
+    "tags": [
+      "elections"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "À partir de quel âge peut-on voter en France ?",
+      "choices": {
+        "A": "18 ans",
+        "B": "16 ans"
+      },
+      "correct": "A",
+      "explanation": "La majorité électorale est fixée à 18 ans depuis 1974."
+    }
+  },
+  {
+    "id": "elections-4",
+    "mode": "structure_politique",
+    "tags": [
+      "elections"
+    ],
+    "type": "quiz",
+    "verifiable": false,
+    "data": {
+      "prompt": "Quel est le mode de scrutin des élections européennes en France ?",
+      "choices": {
+        "A": "Proportionnel, sur une liste nationale",
+        "B": "Majoritaire à deux tours par circonscription"
+      },
+      "correct": "A",
+      "explanation": "Depuis 2019, la France forme une circonscription unique avec un seuil de 5 % des suffrages."
+    }
+  },
+  {
+    "id": "elections-5",
+    "mode": "structure_politique",
+    "tags": [
+      "elections"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle est la durée du mandat des conseillers municipaux ?",
+      "choices": {
+        "A": "6 ans",
+        "B": "5 ans",
+        "C": "4 ans"
+      },
+      "correct": "A",
+      "explanation": "Les conseillers municipaux sont élus pour six ans."
+    }
+  }
+]

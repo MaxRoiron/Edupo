@@ -1,0 +1,1825 @@
+[
+  {
+    "id": "lfi-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "lfi"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année a été lancé le mouvement La France insoumise ?",
+      "choices": {
+        "A": "2016",
+        "B": "2008",
+        "C": "2022"
+      },
+      "correct": "A",
+      "explanation": "Le mouvement a été lancé en 2016 autour de Jean-Luc Mélenchon."
+    }
+  },
+  {
+    "id": "lfi-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "lfi"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle personnalité est à l’origine de La France insoumise ?",
+      "choices": {
+        "A": "Jean-Luc Mélenchon",
+        "B": "Benoît Hamon"
+      },
+      "correct": "A",
+      "explanation": "Jean-Luc Mélenchon a porté le mouvement dès sa création."
+    }
+  },
+  {
+    "id": "lfi-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "lfi"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle réforme institutionnelle LFI défend-elle de longue date ?",
+      "choices": {
+        "A": "Le passage à une VIe République",
+        "B": "Le renforcement des pouvoirs du Président"
+      },
+      "correct": "A",
+      "explanation": "Elle propose notamment une Assemblée constituante."
+    }
+  },
+  {
+    "id": "lfi-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "lfi"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle alliance LFI a-t-elle formée en 2022 avec d’autres partis de gauche ?",
+      "choices": {
+        "A": "La NUPES",
+        "B": "Ensemble"
+      },
+      "correct": "A",
+      "explanation": "La Nouvelle Union populaire écologique et sociale a été créée pour les législatives de 2022."
+    }
+  },
+  {
+    "id": "ps-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "ps"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année le Parti socialiste actuel a-t-il été refondé lors du congrès d’Épinay ?",
+      "choices": {
+        "A": "1971",
+        "B": "1905",
+        "C": "1958"
+      },
+      "correct": "A",
+      "explanation": "François Mitterrand en prend la tête en 1971 ; la SFIO datait de 1905."
+    }
+  },
+  {
+    "id": "ps-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "ps"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel candidat socialiste a été élu Président de la République en 1981 ?",
+      "choices": {
+        "A": "François Mitterrand",
+        "B": "Jacques Chirac"
+      },
+      "correct": "A",
+      "explanation": "Il a été réélu en 1988."
+    }
+  },
+  {
+    "id": "ps-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "ps"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel socialiste a été élu Président de la République en 2012 ?",
+      "choices": {
+        "A": "François Hollande",
+        "B": "Lionel Jospin"
+      },
+      "correct": "A",
+      "explanation": "François Hollande l’a emporté au second tour de 2012."
+    }
+  },
+  {
+    "id": "ps-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "ps"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel symbole le PS utilise-t-il depuis 1971 ?",
+      "choices": {
+        "A": "Le poing et la rose",
+        "B": "La faucille et le marteau"
+      },
+      "correct": "A",
+      "explanation": "La rose au poing est l’emblème historique du parti."
+    }
+  },
+  {
+    "id": "ecologistes-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "ecologistes"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel était l’ancien nom du parti Les Écologistes ?",
+      "choices": {
+        "A": "Europe Écologie Les Verts",
+        "B": "Génération Écologie"
+      },
+      "correct": "A",
+      "explanation": "Le parti s’est rebaptisé Les Écologistes en 2023."
+    }
+  },
+  {
+    "id": "ecologistes-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "ecologistes"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année le parti Les Verts a-t-il été fondé ?",
+      "choices": {
+        "A": "1984",
+        "B": "1973",
+        "C": "2010"
+      },
+      "correct": "A",
+      "explanation": "Les Verts sont fondés en 1984 ; EELV naît en 2010."
+    }
+  },
+  {
+    "id": "ecologistes-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "ecologistes"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel agronome écologiste a été candidat à la présidentielle de 1974 ?",
+      "choices": {
+        "A": "René Dumont",
+        "B": "Antoine Waechter"
+      },
+      "correct": "A",
+      "explanation": "Il est considéré comme le premier candidat écologiste."
+    }
+  },
+  {
+    "id": "ecologistes-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "ecologistes"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel thème est au cœur du projet des Écologistes ?",
+      "choices": {
+        "A": "La transition écologique",
+        "B": "La sortie de l’euro"
+      },
+      "correct": "A",
+      "explanation": "Le parti associe écologie, justice sociale et démocratie participative."
+    }
+  },
+  {
+    "id": "pcf-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "pcf"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année le Parti communiste français a-t-il été fondé ?",
+      "choices": {
+        "A": "1920",
+        "B": "1936",
+        "C": "1945"
+      },
+      "correct": "A",
+      "explanation": "Il naît au congrès de Tours, en 1920."
+    }
+  },
+  {
+    "id": "pcf-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "pcf"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel symbole figure sur l’emblème historique du PCF ?",
+      "choices": {
+        "A": "La faucille et le marteau",
+        "B": "Le poing et la rose"
+      },
+      "correct": "A",
+      "explanation": "L’emblème renvoie aux ouvriers et aux paysans."
+    }
+  },
+  {
+    "id": "pcf-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "pcf"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel quotidien est historiquement lié au PCF ?",
+      "choices": {
+        "A": "L’Humanité",
+        "B": "Le Figaro"
+      },
+      "correct": "A",
+      "explanation": "Fondé en 1904 par Jean Jaurès, il est devenu l’organe du PCF."
+    }
+  },
+  {
+    "id": "pcf-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "pcf"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel responsable communiste a été candidat à la présidentielle de 2022 ?",
+      "choices": {
+        "A": "Fabien Roussel",
+        "B": "Georges Marchais",
+        "C": "Marie-George Buffet"
+      },
+      "correct": "A",
+      "explanation": "Fabien Roussel est secrétaire national du PCF."
+    }
+  },
+  {
+    "id": "place-publique-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "place-publique"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année Place publique a-t-il été lancé ?",
+      "choices": {
+        "A": "2018",
+        "B": "2008",
+        "C": "2022"
+      },
+      "correct": "A",
+      "explanation": "Le mouvement est lancé fin 2018."
+    }
+  },
+  {
+    "id": "place-publique-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "place-publique"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui est cofondateur de Place publique ?",
+      "choices": {
+        "A": "Raphaël Glucksmann",
+        "B": "Jean-Luc Mélenchon"
+      },
+      "correct": "A",
+      "explanation": "Il a cofondé le mouvement avec d’autres personnalités de la société civile."
+    }
+  },
+  {
+    "id": "place-publique-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "place-publique"
+    ],
+    "type": "quiz",
+    "verifiable": false,
+    "data": {
+      "prompt": "Quelle élection de 2019 a vu Place publique conduire une liste avec le PS ?",
+      "choices": {
+        "A": "Les européennes",
+        "B": "La présidentielle"
+      },
+      "correct": "A",
+      "explanation": "La liste a été conduite par Raphaël Glucksmann."
+    }
+  },
+  {
+    "id": "place-publique-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "place-publique"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle orientation européenne affiche Place publique ?",
+      "choices": {
+        "A": "Pro-européenne",
+        "B": "Souverainiste"
+      },
+      "correct": "A",
+      "explanation": "Le parti défend une Europe plus sociale et écologique."
+    }
+  },
+  {
+    "id": "lutte-ouvriere-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "lutte-ouvriere"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année Arlette Laguiller a-t-elle été candidate pour la première fois à la présidentielle ?",
+      "choices": {
+        "A": "1974",
+        "B": "1995",
+        "C": "2002"
+      },
+      "correct": "A",
+      "explanation": "Elle a été candidate de Lutte ouvrière en 1974, puis à plusieurs reprises jusqu’en 2007."
+    }
+  },
+  {
+    "id": "lutte-ouvriere-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "lutte-ouvriere"
+    ],
+    "type": "quiz",
+    "verifiable": false,
+    "data": {
+      "prompt": "Quelle porte-parole de Lutte ouvrière a été candidate à six présidentielles entre 1974 et 2007 ?",
+      "choices": {
+        "A": "Arlette Laguiller",
+        "B": "Nathalie Arthaud"
+      },
+      "correct": "A",
+      "explanation": "Nathalie Arthaud lui a succédé comme candidate en 2012."
+    }
+  },
+  {
+    "id": "lutte-ouvriere-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "lutte-ouvriere"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "De quel courant d’idées Lutte ouvrière se réclame-t-elle ?",
+      "choices": {
+        "A": "Le trotskisme",
+        "B": "Le gaullisme"
+      },
+      "correct": "A",
+      "explanation": "L’organisation se définit comme communiste révolutionnaire."
+    }
+  },
+  {
+    "id": "lutte-ouvriere-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "lutte-ouvriere"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle idée structure le projet de Lutte ouvrière ?",
+      "choices": {
+        "A": "L’indépendance politique et l’organisation des travailleurs",
+        "B": "La défense du libéralisme économique"
+      },
+      "correct": "A",
+      "explanation": "Elle se présente comme un parti des travailleurs."
+    }
+  },
+  {
+    "id": "npa-revolutionnaires-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "npa-revolutionnaires"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "De quelle autre organisation le NPA–Révolutionnaires est-il distinct ?",
+      "choices": {
+        "A": "Du NPA–L’Anticapitaliste",
+        "B": "De La France insoumise"
+      },
+      "correct": "A",
+      "explanation": "Les deux organisations se réclament de l’héritage du NPA."
+    }
+  },
+  {
+    "id": "npa-revolutionnaires-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "npa-revolutionnaires"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel courant d’idées l’organisation revendique-t-elle ?",
+      "choices": {
+        "A": "Le communisme révolutionnaire",
+        "B": "Le libéralisme"
+      },
+      "correct": "A",
+      "explanation": "Elle se dit anticapitaliste et révolutionnaire."
+    }
+  },
+  {
+    "id": "npa-revolutionnaires-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "npa-revolutionnaires"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année le NPA d’origine a-t-il été fondé ?",
+      "choices": {
+        "A": "2009",
+        "B": "1969",
+        "C": "2017"
+      },
+      "correct": "A",
+      "explanation": "Il est lancé en 2009 à partir de la LCR."
+    }
+  },
+  {
+    "id": "npa-revolutionnaires-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "npa-revolutionnaires"
+    ],
+    "type": "quiz",
+    "verifiable": false,
+    "data": {
+      "prompt": "Quel responsable est associé au NPA–Révolutionnaires ?",
+      "choices": {
+        "A": "Selma Labib",
+        "B": "Marine Tondelier"
+      },
+      "correct": "A",
+      "explanation": "Le parti fait partie des formations d’extrême gauche."
+    }
+  },
+  {
+    "id": "npa-anticapitaliste-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "npa-anticapitaliste"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année le Nouveau Parti anticapitaliste a-t-il été fondé ?",
+      "choices": {
+        "A": "2009",
+        "B": "1969",
+        "C": "2017"
+      },
+      "correct": "A",
+      "explanation": "Il succède à la Ligue communiste révolutionnaire."
+    }
+  },
+  {
+    "id": "npa-anticapitaliste-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "npa-anticapitaliste"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "De quelle organisation le NPA est-il issu ?",
+      "choices": {
+        "A": "La LCR",
+        "B": "Le Parti socialiste"
+      },
+      "correct": "A",
+      "explanation": "La Ligue communiste révolutionnaire s’est dissoute pour le créer."
+    }
+  },
+  {
+    "id": "npa-anticapitaliste-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "npa-anticapitaliste"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel porte-parole médiatique a accompagné les débuts du NPA ?",
+      "choices": {
+        "A": "Olivier Besancenot",
+        "B": "Jean-Luc Mélenchon"
+      },
+      "correct": "A",
+      "explanation": "Il a été candidat à la présidentielle de 2002 et 2007 pour la LCR."
+    }
+  },
+  {
+    "id": "npa-anticapitaliste-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "npa-anticapitaliste"
+    ],
+    "type": "quiz",
+    "verifiable": false,
+    "data": {
+      "prompt": "Quelle stratégie privilégie le NPA–L’Anticapitaliste ?",
+      "choices": {
+        "A": "Une stratégie unitaire de gauche",
+        "B": "L’alliance avec la droite"
+      },
+      "correct": "A",
+      "explanation": "Il se définit comme anticapitaliste et écosocialiste."
+    }
+  },
+  {
+    "id": "debout-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "debout"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle personnalité est à l’origine du mouvement Debout ! ?",
+      "choices": {
+        "A": "François Ruffin",
+        "B": "Xavier Bertrand"
+      },
+      "correct": "A",
+      "explanation": "Le mouvement est construit autour de François Ruffin."
+    }
+  },
+  {
+    "id": "debout-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "debout"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle valeur le mouvement met-il particulièrement en avant ?",
+      "choices": {
+        "A": "La reconnaissance du travail",
+        "B": "La sortie de l’euro"
+      },
+      "correct": "A",
+      "explanation": "Il défend aussi la relocalisation et la transition écologique."
+    }
+  },
+  {
+    "id": "debout-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "debout"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle orientation économique Debout ! défend-il ?",
+      "choices": {
+        "A": "La relocalisation",
+        "B": "La délocalisation accrue"
+      },
+      "correct": "A",
+      "explanation": "Le mouvement veut produire davantage localement."
+    }
+  },
+  {
+    "id": "debout-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "debout"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Dans quel espace politique Debout ! se situe-t-il ?",
+      "choices": {
+        "A": "À gauche",
+        "B": "À droite"
+      },
+      "correct": "A",
+      "explanation": "Il se présente comme un mouvement de gauche."
+    }
+  },
+  {
+    "id": "apres-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "apres"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "De quel mouvement sont issus plusieurs fondateurs de L’Après ?",
+      "choices": {
+        "A": "La France insoumise",
+        "B": "Renaissance",
+        "C": "Le Rassemblement national"
+      },
+      "correct": "A",
+      "explanation": "L’organisation rassemble notamment d’anciens membres de LFI."
+    }
+  },
+  {
+    "id": "apres-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "apres"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle stratégie L’Après défend-elle ?",
+      "choices": {
+        "A": "L’unité des gauches",
+        "B": "L’union des droites"
+      },
+      "correct": "A",
+      "explanation": "Elle appelle à rassembler les forces de gauche et écologistes."
+    }
+  },
+  {
+    "id": "apres-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "apres"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle personnalité fait partie des figures de L’Après ?",
+      "choices": {
+        "A": "Clémentine Autain",
+        "B": "Bruno Retailleau"
+      },
+      "correct": "A",
+      "explanation": "Alexis Corbière en est une autre figure."
+    }
+  },
+  {
+    "id": "apres-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "apres"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Dans quel espace politique L’Après se situe-t-il ?",
+      "choices": {
+        "A": "À gauche",
+        "B": "Au centre droit"
+      },
+      "correct": "A",
+      "explanation": "Elle défend une transformation sociale et écologique."
+    }
+  },
+  {
+    "id": "revolution-permanente-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "revolution-permanente"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle ligne Révolution permanente défend-elle ?",
+      "choices": {
+        "A": "Le communisme révolutionnaire",
+        "B": "La social-démocratie réformiste"
+      },
+      "correct": "A",
+      "explanation": "L’organisation parle de contrôle de l’économie par les travailleurs."
+    }
+  },
+  {
+    "id": "revolution-permanente-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "revolution-permanente"
+    ],
+    "type": "quiz",
+    "verifiable": false,
+    "data": {
+      "prompt": "Quelle porte-parole a été candidate de Révolution permanente à la présidentielle de 2022 ?",
+      "choices": {
+        "A": "Anasse Kazib",
+        "B": "Nathalie Arthaud"
+      },
+      "correct": "A",
+      "explanation": "Sa candidature n’a pas obtenu les parrainages nécessaires."
+    }
+  },
+  {
+    "id": "revolution-permanente-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "revolution-permanente"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel principe guide la politique internationale de l’organisation ?",
+      "choices": {
+        "A": "L’internationalisme",
+        "B": "Le nationalisme économique"
+      },
+      "correct": "A",
+      "explanation": "Elle défend une politique internationaliste."
+    }
+  },
+  {
+    "id": "revolution-permanente-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "revolution-permanente"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Dans quel espace se situe Révolution permanente ?",
+      "choices": {
+        "A": "L’extrême gauche",
+        "B": "La droite libérale"
+      },
+      "correct": "A",
+      "explanation": "Elle fait partie des organisations d’extrême gauche."
+    }
+  },
+  {
+    "id": "renaissance-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "renaissance"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "De quel mouvement Renaissance est-il issu ?",
+      "choices": {
+        "A": "En Marche",
+        "B": "Le Parti socialiste"
+      },
+      "correct": "A",
+      "explanation": "Le parti a pris le nom de Renaissance en 2022."
+    }
+  },
+  {
+    "id": "renaissance-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "renaissance"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année En Marche a-t-il été fondé ?",
+      "choices": {
+        "A": "2016",
+        "B": "2012",
+        "C": "2022"
+      },
+      "correct": "A",
+      "explanation": "Le mouvement est lancé en avril 2016."
+    }
+  },
+  {
+    "id": "renaissance-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "renaissance"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle personnalité a fondé En Marche ?",
+      "choices": {
+        "A": "Emmanuel Macron",
+        "B": "Manuel Valls"
+      },
+      "correct": "A",
+      "explanation": "Il a été élu Président de la République en 2017."
+    }
+  },
+  {
+    "id": "renaissance-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "renaissance"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle orientation européenne Renaissance défend-il ?",
+      "choices": {
+        "A": "L’intégration européenne",
+        "B": "La sortie de l’Union"
+      },
+      "correct": "A",
+      "explanation": "Le parti se dit réformateur et pro-européen."
+    }
+  },
+  {
+    "id": "horizons-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "horizons"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle personnalité a fondé Horizons ?",
+      "choices": {
+        "A": "Édouard Philippe",
+        "B": "François Bayrou"
+      },
+      "correct": "A",
+      "explanation": "Le parti est fondé par l’ancien Premier ministre."
+    }
+  },
+  {
+    "id": "horizons-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "horizons"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année Horizons a-t-il été fondé ?",
+      "choices": {
+        "A": "2021",
+        "B": "2017",
+        "C": "2012"
+      },
+      "correct": "A",
+      "explanation": "Le parti est lancé à l’automne 2021."
+    }
+  },
+  {
+    "id": "horizons-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "horizons"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel poste Édouard Philippe a-t-il occupé de 2017 à 2020 ?",
+      "choices": {
+        "A": "Premier ministre",
+        "B": "Ministre de l’Intérieur"
+      },
+      "correct": "A",
+      "explanation": "Il a dirigé le Gouvernement sous le premier mandat d’Emmanuel Macron."
+    }
+  },
+  {
+    "id": "horizons-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "horizons"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle orientation européenne Horizons défend-il ?",
+      "choices": {
+        "A": "L’intégration européenne",
+        "B": "La sortie de l’Union"
+      },
+      "correct": "A",
+      "explanation": "Le parti est aussi attaché à la compétitivité économique."
+    }
+  },
+  {
+    "id": "modem-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "modem"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année le Mouvement démocrate a-t-il été fondé ?",
+      "choices": {
+        "A": "2007",
+        "B": "1999",
+        "C": "2017"
+      },
+      "correct": "A",
+      "explanation": "Il est créé en 2007 après l’élection présidentielle."
+    }
+  },
+  {
+    "id": "modem-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "modem"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel responsable a fondé le MoDem ?",
+      "choices": {
+        "A": "François Bayrou",
+        "B": "Jean Lassalle"
+      },
+      "correct": "A",
+      "explanation": "Il avait recueilli plus de 18 % des voix à la présidentielle de 2007."
+    }
+  },
+  {
+    "id": "modem-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "modem"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "De quel parti le MoDem est-il issu en grande partie ?",
+      "choices": {
+        "A": "L’UDF",
+        "B": "Le RPR"
+      },
+      "correct": "A",
+      "explanation": "L’Union pour la démocratie française est son origine principale."
+    }
+  },
+  {
+    "id": "modem-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "modem"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Dans quel espace politique le MoDem se situe-t-il ?",
+      "choices": {
+        "A": "Au centre",
+        "B": "À l’extrême gauche"
+      },
+      "correct": "A",
+      "explanation": "Il met en avant le pluralisme et la recherche de compromis."
+    }
+  },
+  {
+    "id": "udi-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "udi"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année l’UDI a-t-elle été fondée ?",
+      "choices": {
+        "A": "2012",
+        "B": "1978",
+        "C": "2002"
+      },
+      "correct": "A",
+      "explanation": "Elle est lancée en 2012 autour de Jean-Louis Borloo."
+    }
+  },
+  {
+    "id": "udi-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "udi"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle personnalité a fondé l’UDI ?",
+      "choices": {
+        "A": "Jean-Louis Borloo",
+        "B": "François Bayrou"
+      },
+      "correct": "A",
+      "explanation": "Elle réunit plusieurs partis du centre et du centre droit."
+    }
+  },
+  {
+    "id": "udi-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "udi"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle thématique est chère à l’UDI ?",
+      "choices": {
+        "A": "La décentralisation",
+        "B": "La planification centralisée"
+      },
+      "correct": "A",
+      "explanation": "Elle valorise le rôle des collectivités locales."
+    }
+  },
+  {
+    "id": "udi-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "udi"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Dans quel espace politique l’UDI se situe-t-elle ?",
+      "choices": {
+        "A": "Au centre droit",
+        "B": "À la gauche radicale"
+      },
+      "correct": "A",
+      "explanation": "Elle se dit centriste et européenne."
+    }
+  },
+  {
+    "id": "lr-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "lr"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "De quel parti Les Républicains ont-ils pris la suite en 2015 ?",
+      "choices": {
+        "A": "L’UMP",
+        "B": "Le RPR",
+        "C": "Le PS"
+      },
+      "correct": "A",
+      "explanation": "L’Union pour un mouvement populaire a été rebaptisée en 2015."
+    }
+  },
+  {
+    "id": "lr-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "lr"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui était la candidate de LR à la présidentielle de 2022 ?",
+      "choices": {
+        "A": "Valérie Pécresse",
+        "B": "François Fillon",
+        "C": "Alain Juppé"
+      },
+      "correct": "A",
+      "explanation": "Elle a été désignée à l’issue d’un congrès du parti."
+    }
+  },
+  {
+    "id": "lr-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "lr"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel président issu de la droite a gouverné de 1995 à 2007 ?",
+      "choices": {
+        "A": "Jacques Chirac",
+        "B": "Valéry Giscard d’Estaing"
+      },
+      "correct": "A",
+      "explanation": "Il a été élu en 1995 et réélu en 2002."
+    }
+  },
+  {
+    "id": "lr-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "lr"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelles priorités LR met-il en avant ?",
+      "choices": {
+        "A": "La sécurité et la baisse de la fiscalité",
+        "B": "La planification écologique"
+      },
+      "correct": "A",
+      "explanation": "Le parti insiste aussi sur la souveraineté et le travail."
+    }
+  },
+  {
+    "id": "rn-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "rn"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel était l’ancien nom du Rassemblement national ?",
+      "choices": {
+        "A": "Le Front national",
+        "B": "L’UMP"
+      },
+      "correct": "A",
+      "explanation": "Le parti a changé de nom en 2018."
+    }
+  },
+  {
+    "id": "rn-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "rn"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui a fondé le Front national en 1972 ?",
+      "choices": {
+        "A": "Jean-Marie Le Pen",
+        "B": "Marine Le Pen"
+      },
+      "correct": "A",
+      "explanation": "Marine Le Pen en a pris la présidence en 2011."
+    }
+  },
+  {
+    "id": "rn-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "rn"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelles thématiques le RN met-il au centre de son programme ?",
+      "choices": {
+        "A": "La souveraineté nationale et le contrôle de l’immigration",
+        "B": "Le fédéralisme européen"
+      },
+      "correct": "A",
+      "explanation": "Il met aussi en avant la sécurité et le pouvoir d’achat."
+    }
+  },
+  {
+    "id": "rn-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "rn"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle candidate du RN s’est qualifiée pour le second tour de 2022 ?",
+      "choices": {
+        "A": "Marine Le Pen",
+        "B": "Éric Zemmour"
+      },
+      "correct": "A",
+      "explanation": "Elle y affrontait Emmanuel Macron."
+    }
+  },
+  {
+    "id": "reconquete-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "reconquete"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui a fondé Reconquête ?",
+      "choices": {
+        "A": "Éric Zemmour",
+        "B": "Éric Ciotti"
+      },
+      "correct": "A",
+      "explanation": "Le mouvement a été lancé par Éric Zemmour."
+    }
+  },
+  {
+    "id": "reconquete-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "reconquete"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année Reconquête a-t-il été fondé ?",
+      "choices": {
+        "A": "2021",
+        "B": "2017",
+        "C": "2012"
+      },
+      "correct": "A",
+      "explanation": "Il naît à la fin de 2021, avant la présidentielle."
+    }
+  },
+  {
+    "id": "reconquete-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "reconquete"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel sujet est central dans le programme de Reconquête ?",
+      "choices": {
+        "A": "Une forte restriction de l’immigration",
+        "B": "Le fédéralisme européen"
+      },
+      "correct": "A",
+      "explanation": "Il propose aussi de réduire la dépense publique."
+    }
+  },
+  {
+    "id": "reconquete-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "reconquete"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle était l’activité d’Éric Zemmour avant son engagement politique ?",
+      "choices": {
+        "A": "Journaliste et essayiste",
+        "B": "Haut fonctionnaire"
+      },
+      "correct": "A",
+      "explanation": "Il était éditorialiste et auteur d’essais."
+    }
+  },
+  {
+    "id": "udr-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "udr"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel responsable dirige l’Union des droites pour la République ?",
+      "choices": {
+        "A": "Éric Ciotti",
+        "B": "Xavier Bertrand"
+      },
+      "correct": "A",
+      "explanation": "Il avait précédemment présidé Les Républicains."
+    }
+  },
+  {
+    "id": "udr-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "udr"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel mot d’ordre structure le mouvement ?",
+      "choices": {
+        "A": "L’union des droites",
+        "B": "L’union de la gauche"
+      },
+      "correct": "A",
+      "explanation": "Le nom du mouvement l’indique."
+    }
+  },
+  {
+    "id": "udr-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "udr"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année Éric Ciotti a-t-il quitté LR pour s’allier au RN ?",
+      "choices": {
+        "A": "2024",
+        "B": "2012",
+        "C": "2019"
+      },
+      "correct": "A",
+      "explanation": "Il l’a fait avant les législatives anticipées de 2024."
+    }
+  },
+  {
+    "id": "udr-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "udr"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelles mesures économiques le mouvement met-il en avant ?",
+      "choices": {
+        "A": "Une fiscalité réduite",
+        "B": "Une hausse générale des impôts"
+      },
+      "correct": "A",
+      "explanation": "Il défend aussi une réforme de l’État."
+    }
+  },
+  {
+    "id": "dlf-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "dlf"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui dirige Debout la France ?",
+      "choices": {
+        "A": "Nicolas Dupont-Aignan",
+        "B": "Éric Zemmour"
+      },
+      "correct": "A",
+      "explanation": "Il en est le fondateur et le dirigeant."
+    }
+  },
+  {
+    "id": "dlf-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "dlf"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle orientation caractérise Debout la France ?",
+      "choices": {
+        "A": "Le souverainisme",
+        "B": "Le fédéralisme européen"
+      },
+      "correct": "A",
+      "explanation": "Le mouvement défend un projet indépendantiste et démocratique."
+    }
+  },
+  {
+    "id": "dlf-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "dlf"
+    ],
+    "type": "quiz",
+    "verifiable": false,
+    "data": {
+      "prompt": "Debout la France est issu de Debout la République. En quelle année ce premier mouvement a-t-il été fondé ?",
+      "choices": {
+        "A": "1999",
+        "B": "2014",
+        "C": "1974"
+      },
+      "correct": "A",
+      "explanation": "Le mouvement a été renommé par la suite Debout la France."
+    }
+  },
+  {
+    "id": "dlf-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "dlf"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "À combien d’élections présidentielles Nicolas Dupont-Aignan s’est-il présenté entre 2012 et 2022 ?",
+      "choices": {
+        "A": "3",
+        "B": "1",
+        "C": "5"
+      },
+      "correct": "A",
+      "explanation": "Il a été candidat en 2012, 2017 et 2022."
+    }
+  },
+  {
+    "id": "les-patriotes-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "les-patriotes"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui dirige Les Patriotes ?",
+      "choices": {
+        "A": "Florian Philippot",
+        "B": "Éric Ciotti"
+      },
+      "correct": "A",
+      "explanation": "Il avait quitté le Front national en 2017."
+    }
+  },
+  {
+    "id": "les-patriotes-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "les-patriotes"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle mesure est centrale dans le programme des Patriotes ?",
+      "choices": {
+        "A": "La sortie de l’Union européenne",
+        "B": "Le fédéralisme européen"
+      },
+      "correct": "A",
+      "explanation": "Le mouvement met en avant la souveraineté nationale."
+    }
+  },
+  {
+    "id": "les-patriotes-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "les-patriotes"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année Les Patriotes ont-ils été fondés ?",
+      "choices": {
+        "A": "2017",
+        "B": "2007",
+        "C": "2022"
+      },
+      "correct": "A",
+      "explanation": "Florian Philippot les a lancés après son départ du FN."
+    }
+  },
+  {
+    "id": "les-patriotes-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "les-patriotes"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "De quel parti Florian Philippot était-il vice-président auparavant ?",
+      "choices": {
+        "A": "Du Front national",
+        "B": "Du Parti socialiste"
+      },
+      "correct": "A",
+      "explanation": "Il avait occupé cette fonction de 2012 à 2017."
+    }
+  },
+  {
+    "id": "upr-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "upr"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui a fondé l’Union populaire républicaine ?",
+      "choices": {
+        "A": "François Asselineau",
+        "B": "Nicolas Dupont-Aignan"
+      },
+      "correct": "A",
+      "explanation": "Le mouvement dirigé par François Asselineau a été créé en 2007."
+    }
+  },
+  {
+    "id": "upr-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "upr"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "De quelles organisations l’UPR demande-t-elle la sortie ?",
+      "choices": {
+        "A": "De l’Union européenne, de l’euro et de l’OTAN",
+        "B": "De l’ONU uniquement"
+      },
+      "correct": "A",
+      "explanation": "Ce sont ses principales revendications."
+    }
+  },
+  {
+    "id": "upr-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "upr"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "En quelle année l’UPR a-t-elle été fondée ?",
+      "choices": {
+        "A": "2007",
+        "B": "1999",
+        "C": "2017"
+      },
+      "correct": "A",
+      "explanation": "Elle a été créée en 2007."
+    }
+  },
+  {
+    "id": "upr-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "upr"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Comment l’UPR se définit-elle sur l’axe gauche-droite ?",
+      "choices": {
+        "A": "Ni gauche ni droite",
+        "B": "Gauche radicale"
+      },
+      "correct": "A",
+      "explanation": "Elle se dit indépendantiste."
+    }
+  },
+  {
+    "id": "resistons-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "resistons"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui dirige le mouvement Résistons ! ?",
+      "choices": {
+        "A": "Jean Lassalle",
+        "B": "François Bayrou"
+      },
+      "correct": "A",
+      "explanation": "Il a été candidat à la présidentielle en 2017 et en 2022."
+    }
+  },
+  {
+    "id": "resistons-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "resistons"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelles thématiques le mouvement met-il en avant ?",
+      "choices": {
+        "A": "La participation citoyenne, les territoires et la ruralité",
+        "B": "La planification centralisée"
+      },
+      "correct": "A",
+      "explanation": "Il défend aussi l’ancrage local."
+    }
+  },
+  {
+    "id": "resistons-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "resistons"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "À quelles présidentielles Jean Lassalle a-t-il été candidat ?",
+      "choices": {
+        "A": "2017 et 2022",
+        "B": "1995 et 2002"
+      },
+      "correct": "A",
+      "explanation": "Il a également été longtemps député."
+    }
+  },
+  {
+    "id": "resistons-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "resistons"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Dans quel département Jean Lassalle a-t-il été élu député ?",
+      "choices": {
+        "A": "Les Pyrénées-Atlantiques",
+        "B": "Le Nord"
+      },
+      "correct": "A",
+      "explanation": "Il a représenté ce territoire de montagne."
+    }
+  },
+  {
+    "id": "nouvelle-energie-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "nouvelle-energie"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui dirige Nouvelle Énergie ?",
+      "choices": {
+        "A": "David Lisnard",
+        "B": "Xavier Bertrand"
+      },
+      "correct": "A",
+      "explanation": "Il est aussi maire de Cannes."
+    }
+  },
+  {
+    "id": "nouvelle-energie-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "nouvelle-energie"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle ville David Lisnard dirige-t-il ?",
+      "choices": {
+        "A": "Cannes",
+        "B": "Nice"
+      },
+      "correct": "A",
+      "explanation": "Il en est maire depuis 2014."
+    }
+  },
+  {
+    "id": "nouvelle-energie-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "nouvelle-energie"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle orientation économique le mouvement défend-il ?",
+      "choices": {
+        "A": "Un projet libéral",
+        "B": "La planification économique"
+      },
+      "correct": "A",
+      "explanation": "Il prône une réforme des services publics."
+    }
+  },
+  {
+    "id": "nouvelle-energie-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "nouvelle-energie"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle réforme institutionnelle le mouvement défend-il ?",
+      "choices": {
+        "A": "Une décentralisation accrue",
+        "B": "Une centralisation accrue"
+      },
+      "correct": "A",
+      "explanation": "Les collectivités y tiennent une place importante."
+    }
+  },
+  {
+    "id": "nous-france-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "nous-france"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui dirige Nous France ?",
+      "choices": {
+        "A": "Xavier Bertrand",
+        "B": "David Lisnard"
+      },
+      "correct": "A",
+      "explanation": "Il préside aussi la région Hauts-de-France."
+    }
+  },
+  {
+    "id": "nous-france-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "nous-france"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle région Xavier Bertrand préside-t-il ?",
+      "choices": {
+        "A": "Les Hauts-de-France",
+        "B": "L’Occitanie"
+      },
+      "correct": "A",
+      "explanation": "Il en est président depuis 2016."
+    }
+  },
+  {
+    "id": "nous-france-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "nous-france"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle ligne le mouvement revendique-t-il ?",
+      "choices": {
+        "A": "Une droite sociale",
+        "B": "Une gauche radicale"
+      },
+      "correct": "A",
+      "explanation": "Il met l’accent sur le travail et les territoires."
+    }
+  },
+  {
+    "id": "nous-france-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "nous-france"
+    ],
+    "type": "quiz",
+    "verifiable": false,
+    "data": {
+      "prompt": "En quelle année Xavier Bertrand a-t-il quitté Les Républicains ?",
+      "choices": {
+        "A": "2017",
+        "B": "2022",
+        "C": "2012"
+      },
+      "correct": "A",
+      "explanation": "Il avait quitté le parti en 2017."
+    }
+  }
+]

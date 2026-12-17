@@ -1,0 +1,295 @@
+[
+  {
+    "id": "institutions-groups-001",
+    "mode": "structure_politique",
+    "tags": [
+      "assemblee",
+      "senat",
+      "executif",
+      "constitution"
+    ],
+    "type": "groups",
+    "verifiable": true,
+    "data": {
+      "title": "Qui fait quoi ?",
+      "instruction": "Range chaque élément dans la bonne catégorie.",
+      "groups": [
+        {
+          "id": "an",
+          "name": "Assemblée nationale",
+          "items": [
+            {
+              "id": "an1",
+              "label": "577 membres"
+            },
+            {
+              "id": "an2",
+              "label": "Palais Bourbon"
+            },
+            {
+              "id": "an3",
+              "label": "Peut voter une motion de censure"
+            },
+            {
+              "id": "an4",
+              "label": "A le dernier mot en cas de désaccord"
+            }
+          ]
+        },
+        {
+          "id": "se",
+          "name": "Sénat",
+          "items": [
+            {
+              "id": "se1",
+              "label": "348 membres"
+            },
+            {
+              "id": "se2",
+              "label": "Palais du Luxembourg"
+            },
+            {
+              "id": "se3",
+              "label": "Élu au suffrage indirect"
+            },
+            {
+              "id": "se4",
+              "label": "Représente les collectivités territoriales"
+            }
+          ]
+        },
+        {
+          "id": "cc",
+          "name": "Conseil constitutionnel",
+          "items": [
+            {
+              "id": "cc1",
+              "label": "9 membres nommés"
+            },
+            {
+              "id": "cc2",
+              "label": "Mandat de 9 ans non renouvelable"
+            },
+            {
+              "id": "cc3",
+              "label": "Contrôle la conformité des lois"
+            },
+            {
+              "id": "cc4",
+              "label": "Juge les QPC"
+            }
+          ]
+        },
+        {
+          "id": "pr",
+          "name": "Président de la République",
+          "items": [
+            {
+              "id": "pr1",
+              "label": "Palais de l’Élysée"
+            },
+            {
+              "id": "pr2",
+              "label": "Peut dissoudre l’Assemblée"
+            },
+            {
+              "id": "pr3",
+              "label": "Promulgue les lois"
+            },
+            {
+              "id": "pr4",
+              "label": "Chef des armées"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "pouvoirs-groups-001",
+    "mode": "structure_politique",
+    "tags": [
+      "republique",
+      "constitution"
+    ],
+    "type": "groups",
+    "verifiable": true,
+    "data": {
+      "title": "La séparation des pouvoirs",
+      "instruction": "Range chaque élément dans la bonne catégorie.",
+      "groups": [
+        {
+          "id": "leg",
+          "name": "Pouvoir législatif",
+          "items": [
+            {
+              "id": "leg1",
+              "label": "Vote la loi"
+            },
+            {
+              "id": "leg2",
+              "label": "Vote le budget"
+            },
+            {
+              "id": "leg3",
+              "label": "Contrôle le gouvernement"
+            }
+          ]
+        },
+        {
+          "id": "exe",
+          "name": "Pouvoir exécutif",
+          "items": [
+            {
+              "id": "exe1",
+              "label": "Applique les lois"
+            },
+            {
+              "id": "exe2",
+              "label": "Prend des décrets"
+            },
+            {
+              "id": "exe3",
+              "label": "Dirige l’administration"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "figures-groups-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "rn",
+      "lfi",
+      "ecologistes",
+      "reconquete"
+    ],
+    "type": "groups",
+    "verifiable": false,
+    "data": {
+      "title": "Qui est dans quel parti ?",
+      "instruction": "Regroupe les personnalités d’un même parti.",
+      "groups": [
+        {
+          "id": "rn",
+          "name": "Rassemblement national",
+          "items": [
+            {
+              "id": "rn1",
+              "label": "Jordan Bardella"
+            },
+            {
+              "id": "rn2",
+              "label": "Marine Le Pen"
+            }
+          ]
+        },
+        {
+          "id": "lfi",
+          "name": "La France insoumise",
+          "items": [
+            {
+              "id": "lfi1",
+              "label": "Jean-Luc Mélenchon"
+            },
+            {
+              "id": "lfi2",
+              "label": "Manuel Bompard"
+            }
+          ]
+        },
+        {
+          "id": "eco",
+          "name": "Les Écologistes",
+          "items": [
+            {
+              "id": "eco1",
+              "label": "Marine Tondelier"
+            },
+            {
+              "id": "eco2",
+              "label": "Sandrine Rousseau"
+            }
+          ]
+        },
+        {
+          "id": "rec",
+          "name": "Reconquête",
+          "items": [
+            {
+              "id": "rec1",
+              "label": "Éric Zemmour"
+            },
+            {
+              "id": "rec2",
+              "label": "Sarah Knafo"
+            }
+          ]
+        }
+      ],
+      "explanation": "Jordan Bardella préside le RN, Manuel Bompard coordonne LFI, Marine Tondelier dirige Les Écologistes et Sarah Knafo est vice-présidente de Reconquête."
+    }
+  },
+  {
+    "id": "anciens-noms-groups-001",
+    "mode": "partis_politiques",
+    "tags": [
+      "renaissance",
+      "ecologistes",
+      "lr"
+    ],
+    "type": "groups",
+    "verifiable": false,
+    "data": {
+      "title": "D’où viennent ces partis ?",
+      "instruction": "Range chaque ancien nom avec le parti actuel.",
+      "groups": [
+        {
+          "id": "re",
+          "name": "Renaissance",
+          "items": [
+            {
+              "id": "re1",
+              "label": "En Marche !"
+            },
+            {
+              "id": "re2",
+              "label": "La République en marche"
+            }
+          ]
+        },
+        {
+          "id": "eco",
+          "name": "Les Écologistes",
+          "items": [
+            {
+              "id": "eco1",
+              "label": "Les Verts"
+            },
+            {
+              "id": "eco2",
+              "label": "Europe Écologie Les Verts"
+            }
+          ]
+        },
+        {
+          "id": "lr",
+          "name": "Les Républicains",
+          "items": [
+            {
+              "id": "lr1",
+              "label": "UMP"
+            },
+            {
+              "id": "lr2",
+              "label": "RPR"
+            }
+          ]
+        }
+      ],
+      "explanation": "En Marche ! (2016) devient La République en marche en 2017, puis Renaissance en 2022. Les Verts (1984) deviennent EELV en 2010, puis Les Écologistes en 2023. Le RPR se fond dans l’UMP en 2002, renommée Les Républicains en 2015."
+    }
+  }
+]

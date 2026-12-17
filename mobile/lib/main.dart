@@ -6,9 +6,13 @@ import 'widgets/civic_components.dart';
 import 'screens/home_screen.dart';
 import 'screens/programs_screen.dart';
 import 'screens/profile_screen.dart';
+import 'game/screens/game_home_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  // Draw behind the Android system bars; each screen tints them through
+  // its SystemUiOverlayStyle.
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   runApp(const EdupoApp());
 }
 
@@ -19,21 +23,30 @@ class EdupoApp extends StatefulWidget {
 }
 
 class _EdupoAppState extends State<EdupoApp> {
+  static const _gameTab = 4;
   int _currentIndex = 0;
-  final List<Widget?> _pages = [const HomeScreen(), null, null, null];
+  final List<Widget?> _pages = [const HomeScreen(), null, null, null, null];
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'Édupo',
     debugShowCheckedModeBanner: false,
     theme: AppTheme.lightTheme,
     home: AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: SystemUiOverlayStyle.dark.copyWith(
+        systemNavigationBarColor: Colors.transparent,
+        systemNavigationBarIconBrightness: Brightness.dark,
+      ),
       child: Scaffold(
+        // Jeu tab only: its navy desk draws under the floating pill, and
+        // Flutter adds the bar height to MediaQuery.padding.bottom so the
+        // game keeps its content above it. Other tabs share the shell's
+        // paper colour, so no band shows there and they stay unchanged.
+        extendBody: _currentIndex == _gameTab,
         backgroundColor: Civic.paper,
         body: IndexedStack(
           index: _currentIndex,
           children: List.generate(
-            4,
+            5,
             (index) => TickerMode(
               enabled: index == _currentIndex,
               child: _pages[index] ?? const SizedBox.shrink(),
@@ -83,6 +96,12 @@ class _EdupoAppState extends State<EdupoApp> {
                           Icons.person_rounded,
                           Icons.person_outline_rounded,
                           'Compte',
+                        ),
+                        _nav(
+                          4,
+                          Icons.sports_esports_rounded,
+                          Icons.sports_esports_outlined,
+                          'Jeu',
                         ),
                       ],
                     ),
@@ -157,6 +176,7 @@ class _EdupoAppState extends State<EdupoApp> {
       subtitle: 'Organisation institutionnelle',
     ),
     3 => const ProfileScreen(embedded: true),
+    4 => const GameHomeScreen(),
     _ => const HomeScreen(),
   };
 
