@@ -1,5 +1,4 @@
-import '../mocks/parties_mock.dart';
-import '../mocks/topics_mock.dart';
+import 'game_snapshot.dart';
 import '../models/game.dart';
 import '../models/party.dart';
 import '../models/topic.dart';
@@ -7,13 +6,13 @@ import 'local_game_repository.dart';
 
 /// Single access point to game data. Widgets only talk to this class.
 ///
-/// [fetchGames] is the only method to implement: [LocalGameRepository] reads
-/// `assets/games/*.json`; an `ApiGameRepository` will replace it later
-/// without changing anything else (see lib/game/README.md).
+/// A running game keeps its own list even when a new edition arrives.
 abstract class GameRepository {
   const GameRepository();
 
   static GameRepository instance = const LocalGameRepository();
+
+  void prepare() {}
 
   /// Games of [mode] (`structure_politique` | `partis_politiques`) having at
   /// least one tag in [tags]. Unknown types are already dropped.
@@ -23,8 +22,8 @@ abstract class GameRepository {
   });
 
   /// Lists shown by the selection screens; their ids are the game tags.
-  Future<List<Topic>> getTopics() async => topicsMock;
-  Future<List<Party>> getParties() async => partiesMock;
+  Future<List<Topic>> getTopics() async => bundledTopics;
+  Future<List<Party>> getParties() async => bundledParties;
 }
 
 /// Filter shared by the repositories: same mode and at least one common tag.

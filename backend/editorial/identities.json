@@ -1,0 +1,106 @@
+{
+  "lfi": {
+    "position": "Gauche",
+    "color": "#D1271C"
+  },
+  "ps": {
+    "position": "Gauche",
+    "color": "#F70059"
+  },
+  "ecologistes": {
+    "position": "Gauche",
+    "color": "#4BB166"
+  },
+  "pcf": {
+    "position": "Gauche",
+    "color": "#EE1A26"
+  },
+  "place-publique": {
+    "position": "Centre gauche",
+    "color": "#FFF100"
+  },
+  "lutte-ouvriere": {
+    "position": "Extrême gauche",
+    "color": "#CC0000"
+  },
+  "npa-revolutionnaires": {
+    "position": "Extrême gauche",
+    "color": "#CD071E"
+  },
+  "npa-anticapitaliste": {
+    "position": "Extrême gauche",
+    "color": "#C0081F"
+  },
+  "debout": {
+    "position": "Gauche",
+    "color": "#FF4D56"
+  },
+  "apres": {
+    "position": "Gauche",
+    "color": "#8075D7"
+  },
+  "revolution-permanente": {
+    "position": "Extrême gauche",
+    "color": "#E21B29"
+  },
+  "renaissance": {
+    "position": "Centre",
+    "color": "#FFC400"
+  },
+  "horizons": {
+    "position": "Centre droit",
+    "color": "#48A9E6"
+  },
+  "modem": {
+    "position": "Centre",
+    "color": "#EF5327"
+  },
+  "udi": {
+    "position": "Centre droit",
+    "color": "#5F468F"
+  },
+  "lr": {
+    "position": "Droite",
+    "color": "#0047AF"
+  },
+  "rn": {
+    "position": "Extrême droite",
+    "color": "#1B4677"
+  },
+  "reconquete": {
+    "position": "Extrême droite",
+    "color": "#0B0B66"
+  },
+  "udr": {
+    "position": "Droite",
+    "color": "#09508D"
+  },
+  "dlf": {
+    "position": "Droite",
+    "color": "#0265AC"
+  },
+  "les-patriotes": {
+    "position": "Droite",
+    "color": "#E88A28"
+  },
+  "upr": {
+    "position": "Souverainiste",
+    "color": "#00737C"
+  },
+  "resistons": {
+    "position": "Centre",
+    "color": "#E73B3B"
+  },
+  "nouvelle-energie": {
+    "position": "Droite",
+    "color": "#FBAE51"
+  },
+  "france-humaniste": {
+    "position": "Gaulliste",
+    "color": "#2828EA"
+  },
+  "nous-france": {
+    "position": "Droite",
+    "color": "#193657"
+  }
+}

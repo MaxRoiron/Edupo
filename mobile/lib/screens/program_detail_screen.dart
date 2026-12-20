@@ -4,6 +4,7 @@ import '../theme/civic_theme.dart';
 import '../theme/political_identity.dart';
 import '../widgets/civic_components.dart';
 import '../widgets/political_components.dart';
+import '../widgets/representative_photo.dart';
 import 'politician_detail_screen.dart';
 import 'text_reader_screen.dart';
 
@@ -33,11 +34,22 @@ class _ProgramDetailScreenState extends State<ProgramDetailScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  PartyMark(party, size: 68),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      PartyMark(party, size: 68),
+                      if (party.representative case final name?)
+                        RepresentativePhoto(
+                          name,
+                          media: party.representativePortrait,
+                          color: party.identity.color,
+                        ),
+                    ],
+                  ),
                   const SizedBox(height: 20),
                   Text(party.name, style: Civic.heading(34)),
                   const SizedBox(height: 12),
-                  PoliticalPositionFlag(party.id),
+                  PoliticalPositionFlag(party.identity),
                   const SizedBox(height: 14),
                   Text(
                     party.description,
@@ -64,9 +76,17 @@ class _ProgramDetailScreenState extends State<ProgramDetailScreen> {
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          party.election2027.label,
+                          party.election2027.withdrawal?.outcome ??
+                              party.election2027.label,
                           style: Civic.heading(23, color: Civic.blue),
                         ),
+                        if (party.election2027.withdrawal
+                            case final withdrawal?) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            'Retrait de candidature le ${politicalDate(withdrawal.date)}',
+                          ),
+                        ],
                         const SizedBox(height: 12),
                         Text(
                           party.election2027.summary,
@@ -153,6 +173,7 @@ class _ProgramDetailScreenState extends State<ProgramDetailScreen> {
               itemBuilder: (context, index) => Padding(
                 padding: const EdgeInsets.only(bottom: 14),
                 child: ProposalCard(
+                  party: party,
                   proposal: proposals[index],
                   onTap: () => Navigator.push(
                     context,

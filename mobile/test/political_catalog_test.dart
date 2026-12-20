@@ -84,6 +84,48 @@ void main() {
     },
   );
 
+  test(
+    'les trois onglets sont disjoints et couvrent toutes les formations',
+    () {
+      final groups = CampaignSection.values.map(catalog.forSection).toList();
+      final ids = groups.expand((g) => g.parties.map((p) => p.id));
+      expect(ids, unorderedEquals(catalog.parties.map((p) => p.id)));
+      expect(
+        groups.first.parties.every((p) => p.election2027.isDeclared),
+        isTrue,
+      );
+      final retired = catalog.forSection(CampaignSection.withdrawals);
+      expect(
+        retired.parties.map((p) => p.id),
+        unorderedEquals(['debout', 'apres', 'ecologistes']),
+      );
+      expect(retired.additionalCandidates, isEmpty);
+      for (final p in retired.parties) {
+        final withdrawal = p.election2027.withdrawal!;
+        expect(p.representative, withdrawal.name);
+        expect(p.election2027.summary, contains(withdrawal.name));
+        expect(withdrawal.outcome, isNotEmpty);
+        expect(
+          DateTime.parse(
+            withdrawal.date,
+          ).isAfter(DateTime.parse(catalog.checkedAt)),
+          isFalse,
+        );
+      }
+      expect(
+        retired.parties
+            .singleWhere((p) => p.id == 'ecologistes')
+            .representative,
+        'Marine Tondelier',
+      );
+      expect(
+        groups.last.parties.map((p) => p.id),
+        contains('npa-anticapitaliste'),
+      );
+      expect(groups.first.additionalCandidates.single.name, 'Gilles Platret');
+    },
+  );
+
   test('tri neutre, recherche insensible aux accents et personnes', () {
     final names = catalog.parties
         .map((p) => normalizePoliticalSearch(p.name))
@@ -101,35 +143,53 @@ void main() {
     );
   });
 
-  test(
-    'tous les partis ont un repère et les portraits libres sont traçables',
-    () {
-      final names = {
-        for (final party in catalog.parties)
-          ...party.leadership.map((person) => person.name),
-        for (final party in catalog.parties)
-          ...party.election2027.people.map((person) => person.name),
-      };
-      expect(politicalIdentities.keys.toSet(), {
-        for (final party in catalog.parties) party.id,
-      });
+  test('chaque représentant a une photo locale et une source identifiable', () {
+    final names = {
+      ...catalog.additionalCandidates.map((person) => person.name),
+      for (final party in catalog.parties)
+        ...party.leadership.map((person) => person.name),
+      for (final party in catalog.parties)
+        ...party.election2027.people.map((person) => person.name),
+    };
+    expect(politicalIdentities.keys.toSet(), {
+      for (final party in catalog.parties) party.id,
+    });
+    expect(politicalPortraits.keys.toSet(), names);
+    for (final party in catalog.parties) {
       expect(
-        politicalPortraits.keys.toSet(),
-        names.difference({'Selma Labib'}),
+        politicalPortraits[party.representative],
+        isNotNull,
+        reason: party.id,
       );
-      for (final portrait in politicalPortraits.values) {
-        expect(
-          File(portrait.asset).existsSync(),
-          isTrue,
-          reason: portrait.asset,
-        );
-        expect(Uri.parse(portrait.sourceUrl).host, 'commons.wikimedia.org');
-        expect(portrait.author, isNotEmpty);
-        expect(portrait.license, isNotEmpty);
-        if (portrait.license != 'CC0' && portrait.license != 'Public domain') {
-          expect(Uri.parse(portrait.licenseUrl).scheme, 'https');
-        }
+    }
+    for (final portrait in politicalPortraits.values) {
+      expect(File(portrait.asset).existsSync(), isTrue, reason: portrait.asset);
+      if (portrait == politicalPortraits['Selma Labib']) {
+        expect(Uri.parse(portrait.sourceUrl).host, 'npa-revolutionnaires.org');
+        expect(portrait.licenseUrl, isEmpty);
+        expect(portrait.license, contains('à vérifier'));
+        continue;
       }
+      expect(Uri.parse(portrait.sourceUrl).host, 'commons.wikimedia.org');
+      expect(portrait.author, isNotEmpty);
+      expect(portrait.license, isNotEmpty);
+      if (portrait.license != 'CC0' && portrait.license != 'Public domain') {
+        expect(Uri.parse(portrait.licenseUrl).scheme, 'https');
+      }
+    }
+  });
+
+  test(
+    'Une vieille édition hors ligne ou distante ne masque pas les corrections',
+    () {
+      final previous = {...json}..remove('revision');
+      final invalid = {...json, 'checkedAt': '2026-12-20', 'parties': []};
+      final newer = {...json, 'checkedAt': '2026-12-20', 'revision': 1};
+      expect(
+        PoliticalRepository.newestEdition([invalid, previous, json]).raw,
+        same(json),
+      );
+      expect(PoliticalRepository.newestEdition([json, newer]).raw, same(newer));
     },
   );
 

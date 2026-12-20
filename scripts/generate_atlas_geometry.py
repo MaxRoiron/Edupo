@@ -157,10 +157,9 @@ def generate(country, features, rect, projection, height, positions):
     assert len(areas) == len(expected) and {a["id"] for a in areas} == expected
     data = dict(width=1000, height=height, areas=areas, insets=insets)
     content = json.dumps(data, separators=(",", ":"), allow_nan=False) + "\n"
-    for folder in ("front/src/app/structure-politique/atlas", "mobile/assets/data/atlas"):
-        target = ROOT / folder / f"{country}-map.json"
-        target.parent.mkdir(exist_ok=True, parents=True)
-        target.write_text(content, encoding="utf-8")
+    target = ROOT / "mobile/assets/data/atlas" / f"{country}-map.json"
+    target.parent.mkdir(exist_ok=True, parents=True)
+    target.write_text(content, encoding="utf-8")
 
 
 if __name__ == "__main__":

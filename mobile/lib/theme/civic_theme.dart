@@ -57,9 +57,5 @@ abstract final class Civic {
         borderSide: const BorderSide(color: blue, width: 1.5),
       ),
     ),
-    snackBarTheme: const SnackBarThemeData(
-      backgroundColor: ink,
-      behavior: SnackBarBehavior.floating,
-    ),
   );
 }

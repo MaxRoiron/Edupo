@@ -1,10 +1,36 @@
 from sqlmodel import Session, select
-from sqlalchemy import or_, func, text
+from sqlalchemy import case, or_, func, text
 from .text import clean_law_title, subject_title, relevance_score
 from datetime import datetime, timezone
 from fastapi import HTTPException, status
 from .model import Law, Vote
+from .sources import PARIS
 from .shemas import LawView, LawCreate, LawUpdate, VoteCreate, Voteview, VoteUpdate
+
+
+def public_laws(session: Session, laws) -> list[LawView]:
+    """Read ballot metadata in one query without fetching nominal vote lists."""
+    from .decisions import reading_label
+    from .model import LawScrutin
+    from .shemas import ReadingView
+
+    views = {law.id: LawView.model_validate(law, from_attributes=True) for law in laws}
+    if not views:
+        return []
+    payload = LawScrutin.payload
+    rows = session.exec(
+        select(LawScrutin.law_id, LawScrutin.uid, LawScrutin.vote_date,
+               LawScrutin.source_url, payload["titre"].as_string(),
+               payload["sort"]["code"].as_string())
+        .where(LawScrutin.law_id.in_(list(views)))
+        .order_by(LawScrutin.vote_date.desc(), payload["numero"].as_integer().desc())
+    )
+    for law_id, uid, day, url, title, result in rows:
+        views[law_id].readings.append(ReadingView(
+            scrutin_id=uid, date=day.date(), label=reading_label(title or ""),
+            result=result, source_url=url,
+        ))
+    return list(views.values())
 
 
 def read_all_law(
@@ -16,7 +42,16 @@ def read_all_law(
 ):
     statement = select(Law).where(Law.is_active == True)
     if group == "pending":
-        statement = statement.where(Law.status == "pending")
+        # Show the nearest confirmed appointments first. Expired appointments
+        # must not keep a text pinned if the next import is delayed.
+        upcoming = case(
+            (Law.scheduled_date >= datetime.now(PARIS).date(), Law.scheduled_date)
+        )
+        statement = statement.where(Law.status == "pending").order_by(
+            upcoming.asc().nulls_last()
+        )
+    elif group == "ordinances":
+        statement = statement.where(Law.status == "ordinance")
     elif group == "voted":
         statement = statement.where(
             Law.status.in_(["adopted", "rejected", "promulgated"])
@@ -53,14 +88,16 @@ def read_all_law(
 
 
 def read_law(session: Session, id_law: int):
-    law = session.exec(select(Law).where(Law.id == id_law)).first()
-    if law and law.merged_into_id:
-        return read_law(session, law.merged_into_id)
-    if not law:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Law not found"
-        )
-    return law
+    seen = set()
+    while id_law not in seen:
+        seen.add(id_law)
+        law = session.get(Law, id_law)
+        if law is None:
+            raise HTTPException(status_code=404, detail="Loi indisponible")
+        if law.merged_into_id is None:
+            return law
+        id_law = law.merged_into_id
+    raise HTTPException(status_code=409, detail="Références de dossier incohérentes")
 
 
 def add_law(session: Session, law: LawCreate):

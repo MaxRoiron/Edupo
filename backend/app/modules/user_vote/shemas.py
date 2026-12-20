@@ -38,3 +38,10 @@ class MyVoteItem(BaseModel):
     position: str
     voted_at: datetime | None
     assembly: AssemblyVoteSummary | None
+
+
+class VotePage(BaseModel):
+    items: list[MyVoteItem]
+    total: int
+    with_results: int
+    has_undated: bool

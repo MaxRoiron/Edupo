@@ -7,7 +7,10 @@ import bcrypt
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     """Vérifie si le mot de passe en clair correspond au hash en base."""
-    return bcrypt.checkpw(plain_password.encode('utf-8'), hashed_password.encode('utf-8'))
+    try:
+        return bcrypt.checkpw(plain_password.encode(), hashed_password.encode())
+    except ValueError:
+        return False
 
 def get_password_hash(password: str) -> str:
     """Génère un hash sécurisé à partir d'un mot de passe."""

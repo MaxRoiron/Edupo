@@ -1,0 +1,1338 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "checkedAt": "2026-12-19",
+  "countries": [
+    {
+      "code": "fr",
+      "name": "France",
+      "flag": "🇫🇷",
+      "system": "République · État unitaire décentralisé",
+      "subtitle": "La Ve République, en clair",
+      "headline": "Qui décide en France ?",
+      "keyIdea": "Le Président et le Gouvernement exercent l’exécutif. Le Parlement vote la loi et contrôle le Gouvernement. Le Conseil constitutionnel veille au respect de la Constitution.",
+      "electionIntro": "Les citoyens élisent directement le Président et les députés. Les sénateurs sont élus indirectement par un collège de grands électeurs. Le Gouvernement, lui, est nommé et n’est pas élu comme équipe.",
+      "elections": [
+        {
+          "title": "Président",
+          "subtitle": "Suffrage universel direct · scrutin majoritaire à deux tours",
+          "example": "Pour 2027, les dates annoncées sont le 18 avril et le 2 mai. Au 19 décembre 2026, une modification du calendrier reste en discussion."
+        },
+        {
+          "title": "Députés",
+          "subtitle": "Suffrage universel direct · circonscriptions",
+          "example": "Chaque circonscription élit un député."
+        },
+        {
+          "title": "Sénateurs",
+          "subtitle": "Suffrage universel indirect",
+          "example": "Les grands électeurs, en majorité des élus locaux, ont renouvelé 178 des 348 sièges le 27 septembre 2026."
+        },
+        {
+          "title": "Collectivités",
+          "subtitle": "Élections locales",
+          "example": "Les citoyens élisent notamment les conseils municipaux."
+        }
+      ],
+      "levels": [
+        {
+          "title": "National",
+          "subtitle": "État et institutions de la République",
+          "example": "Défense, justice, lois nationales"
+        },
+        {
+          "title": "Région",
+          "subtitle": "Conseil régional élu",
+          "example": "Transports régionaux et lycées"
+        },
+        {
+          "title": "Département",
+          "subtitle": "Conseil départemental élu",
+          "example": "Action sociale et collèges"
+        },
+        {
+          "title": "Commune",
+          "subtitle": "Conseil municipal et maire",
+          "example": "Écoles primaires et services de proximité"
+        }
+      ],
+      "institutions": [
+        {
+          "name": "Président de la République",
+          "role": "Chef de l’État",
+          "detail": "Élu au suffrage universel direct pour cinq ans, il nomme le Premier ministre, préside le Conseil des ministres et promulgue les lois. Il peut dissoudre l’Assemblée nationale dans les conditions prévues par la Constitution.",
+          "power": "Exécutif",
+          "example": "Après l’adoption d’une loi, le Président la promulgue."
+        },
+        {
+          "name": "Gouvernement",
+          "role": "Conduit la politique de la nation",
+          "detail": "Dirigé par le Premier ministre, il détermine et conduit la politique de la nation. Il prépare des projets de loi, dispose de l’administration et est responsable devant le Parlement.",
+          "power": "Exécutif",
+          "example": "Un ministre peut présenter un projet de loi."
+        },
+        {
+          "name": "Parlement",
+          "role": "Assemblée nationale + Sénat",
+          "detail": "Les deux assemblées examinent et votent les lois. Elles contrôlent aussi l’action du Gouvernement. Les députés sont élus directement ; les sénateurs sont élus indirectement. En cas de désaccord persistant sur une loi ordinaire, l’Assemblée nationale peut avoir le dernier mot.",
+          "power": "Législatif",
+          "example": "Députés et sénateurs discutent et modifient un texte."
+        },
+        {
+          "name": "Conseil constitutionnel",
+          "role": "Gardien de la Constitution",
+          "detail": "Il contrôle notamment la conformité des lois à la Constitution lorsqu’il est saisi. Il veille également à la régularité des élections nationales et des référendums.",
+          "power": "Contrôle",
+          "example": "Une disposition contraire à la Constitution peut être censurée."
+        },
+        {
+          "name": "Justice",
+          "role": "Applique le droit aux litiges",
+          "detail": "Les juridictions tranchent les litiges et sanctionnent les infractions. L’autorité judiciaire est indépendante dans l’exercice de ses fonctions.",
+          "power": "Judiciaire",
+          "example": "Un tribunal applique la loi dans une affaire concrète."
+        }
+      ],
+      "lawSteps": [
+        {
+          "title": "Une idée devient un texte",
+          "summary": "Projet du Gouvernement ou proposition parlementaire",
+          "detail": "Un projet de loi vient du Gouvernement ; une proposition de loi vient d’un député ou d’un sénateur. Le texte est déposé devant une assemblée."
+        },
+        {
+          "title": "Examen et débats",
+          "summary": "Commission, amendements puis séance publique",
+          "detail": "Après le travail en commission, les parlementaires débattent du texte et de ses amendements. En séance, le vote sur le texte est la règle. Le recours à l’article 49.3 à l’Assemblée nationale constitue une exception."
+        },
+        {
+          "title": "La navette",
+          "summary": "Assemblée nationale ↔ Sénat",
+          "detail": "Le texte passe d’une assemblée à l’autre jusqu’à l’adoption des mêmes termes. Une commission mixte paritaire peut chercher un compromis. Selon la procédure, l’Assemblée nationale peut avoir le dernier mot."
+        },
+        {
+          "title": "Contrôle et promulgation",
+          "summary": "Constitution puis publication",
+          "detail": "Le Conseil constitutionnel peut être saisi avant la promulgation. Le Président promulgue ensuite la loi, qui est publiée au Journal officiel."
+        }
+      ],
+      "terms": [
+        {
+          "word": "Exécutif",
+          "definition": "Institutions chargées de conduire la politique publique et de faire appliquer les lois."
+        },
+        {
+          "word": "Législatif",
+          "definition": "Pouvoir d’élaborer et de voter les lois, exercé par le Parlement."
+        },
+        {
+          "word": "Amendement",
+          "definition": "Modification proposée à un texte pendant son examen."
+        },
+        {
+          "word": "Article 49.3",
+          "definition": "Le Premier ministre engage la responsabilité du Gouvernement sur un texte. Si aucune motion de censure n’est adoptée, le texte est considéré comme adopté par l’Assemblée. Le 18 décembre 2026, ce fut le cas pour les budgets de l’État et de la Sécurité sociale pour 2027."
+        },
+        {
+          "word": "Navette",
+          "definition": "Allers-retours d’un texte entre les deux assemblées."
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "Qui vote les lois en France ?",
+          "answers": [
+            "Le Conseil constitutionnel",
+            "Le Parlement",
+            "Le Président seul"
+          ],
+          "correct": 1,
+          "explanation": "L’Assemblée nationale et le Sénat forment le Parlement. Ils examinent et votent les lois.",
+          "sourceLabel": "Vie publique · Le Parlement",
+          "sourceUrl": "https://www.vie-publique.fr/fiches/19485-comment-definir-le-parlement"
+        },
+        {
+          "question": "Qui nomme le Premier ministre ?",
+          "answers": [
+            "Le Président de la République",
+            "Le Sénat",
+            "Les maires"
+          ],
+          "correct": 0,
+          "explanation": "La Constitution confie au Président de la République la nomination du Premier ministre.",
+          "sourceLabel": "Élysée · Les institutions",
+          "sourceUrl": "https://www.elysee.fr/la-presidence/les-institutions-de-la-cinquieme-republique"
+        },
+        {
+          "question": "Comment les sénateurs sont-ils élus ?",
+          "answers": [
+            "Par tirage au sort",
+            "Directement par tous les électeurs",
+            "Indirectement par des grands électeurs"
+          ],
+          "correct": 2,
+          "explanation": "Les sénateurs sont élus au suffrage universel indirect par un collège de grands électeurs.",
+          "sourceLabel": "Élysée · Les institutions",
+          "sourceUrl": "https://www.elysee.fr/la-presidence/les-institutions-de-la-cinquieme-republique"
+        },
+        {
+          "question": "Que désigne la « navette » ?",
+          "answers": [
+            "Les allers-retours d’un texte entre l’Assemblée et le Sénat",
+            "La campagne électorale",
+            "Le contrôle des tribunaux"
+          ],
+          "correct": 0,
+          "explanation": "Les deux assemblées se transmettent le texte jusqu’à l’adoption d’une version commune ou la fin de la procédure.",
+          "sourceLabel": "Assemblée nationale · Procédure législative",
+          "sourceUrl": "https://www.assemblee-nationale.fr/dyn/synthese/fonctionnement-assemblee-nationale/travail-legislatif/la-procedure-legislative"
+        },
+        {
+          "question": "Qui peut vérifier une loi avant sa promulgation ?",
+          "answers": [
+            "Le conseil municipal",
+            "Le Conseil constitutionnel",
+            "La région"
+          ],
+          "correct": 1,
+          "explanation": "Le Conseil constitutionnel peut être saisi pour contrôler la conformité du texte à la Constitution.",
+          "sourceLabel": "Assemblée nationale · Procédure législative",
+          "sourceUrl": "https://www.assemblee-nationale.fr/dyn/synthese/fonctionnement-assemblee-nationale/travail-legislatif/la-procedure-legislative"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l’Intérieur · Présidentielle 2027",
+          "url": "https://www.elections.interieur.gouv.fr/scrutins/lelection-presidentielle"
+        },
+        {
+          "label": "Sénat · Renouvellement de septembre 2026",
+          "url": "https://www.senat.fr/connaitre-le-senat/renouvellement-des-instances-du-senat-2026.html"
+        },
+        {
+          "label": "Assemblée nationale · Budget de l’État 2027",
+          "url": "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-du-plf-2027-apres-le-rejet-de-deux-motions-de-censure-deposees-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-en-lec"
+        },
+        {
+          "label": "Assemblée nationale · Budget de la Sécurité sociale 2027",
+          "url": "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-du-plfss-2027-apres-le-rejet-de-deux-motions-de-censure-deposees-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-en-l"
+        },
+        {
+          "label": "Élysée · Les institutions",
+          "url": "https://www.elysee.fr/la-presidence/les-institutions-de-la-cinquieme-republique"
+        },
+        {
+          "label": "Vie publique · Définir le Parlement",
+          "url": "https://www.vie-publique.fr/fiches/19485-comment-definir-le-parlement"
+        },
+        {
+          "label": "Assemblée nationale · Procédure législative",
+          "url": "https://www.assemblee-nationale.fr/dyn/synthese/fonctionnement-assemblee-nationale/travail-legislatif/la-procedure-legislative"
+        }
+      ],
+      "territories": [
+        {
+          "id": "01",
+          "name": "Guadeloupe",
+          "capital": "Basse-Terre",
+          "leader": "Ary Chalus",
+          "role": "Président du conseil régional",
+          "assembly": "Conseil régional (41 sièges)",
+          "structure": "Les électeurs choisissent les conseillers régionaux, qui élisent leur président et votent le budget. La Région finance notamment les lycées et la formation professionnelle. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
+          "fact": "La Région et le Département couvrent le même archipel. Chacun dispose de son propre conseil élu.",
+          "source": "https://regions-france.org/la-region-guadeloupe/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "02",
+          "name": "Martinique",
+          "capital": "Fort-de-France",
+          "leader": "Serge Letchimy",
+          "role": "Président du Conseil exécutif de Martinique",
+          "assembly": "Assemblée de Martinique (51 sièges)",
+          "structure": "La Collectivité territoriale de Martinique exerce les compétences du département et de la région. L’Assemblée, présidée par Lucien Saliber, vote les décisions et élit le Conseil exécutif chargé de les appliquer.",
+          "fact": "Le Conseil exécutif compte neuf membres, président compris. Ses membres ne siègent pas en même temps à l’Assemblée.",
+          "source": "https://mandature21-28.collectivitedemartinique.mq/les-elus-en-parlent/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "03",
+          "name": "Guyane",
+          "capital": "Cayenne",
+          "leader": "Jean-Paul Fereira",
+          "role": "Président de l’Assemblée de Guyane",
+          "assembly": "Assemblée de Guyane (55 sièges)",
+          "structure": "La Collectivité territoriale de Guyane gère à la fois les missions départementales et régionales, des collèges aux lycées. L’Assemblée élit son président, qui dirige aussi l’exécutif.",
+          "fact": "Le 26 octobre 2026, les conseillers ont élu Jean-Paul Fereira en cours de mandat, sans renouveler toute l’Assemblée.",
+          "source": "https://www.ctguyane.fr/lassemblee/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "04",
+          "name": "La Réunion",
+          "capital": "Saint-Denis",
+          "leader": "Huguette Bello",
+          "role": "Présidente du conseil régional",
+          "assembly": "Conseil régional (45 sièges)",
+          "structure": "Le conseil régional élit sa présidente et vote le budget. Il décide notamment des investissements dans les lycées et les transports régionaux. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
+          "fact": "Sur la même île, un conseil départemental élu séparément gère notamment les collèges et l’aide sociale.",
+          "source": "https://regions-france.org/la-region-reunion/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "06",
+          "name": "Mayotte",
+          "capital": "Mamoudzou",
+          "leader": "Ben Issa Ousseni",
+          "role": "Président de l’Assemblée de Mayotte",
+          "assembly": "Assemblée de Mayotte (26 sièges)",
+          "structure": "Le Département-Région de Mayotte réunit les compétences départementales et régionales dans une seule collectivité. L’Assemblée vote le budget et élit le président qui l’exécute.",
+          "fact": "Les 26 élus du mandat en cours ont été choisis par binômes, une femme et un homme dans chacun des 13 cantons.",
+          "source": "https://www.mayotte.fr/index.php/le-departement/elus-et-gouvernance/les-elus",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "11",
+          "name": "Île-de-France",
+          "capital": "Paris",
+          "leader": "Valérie Pécresse",
+          "role": "Présidente du conseil régional",
+          "assembly": "Conseil régional (209 sièges)",
+          "structure": "Les Franciliens élisent les conseillers régionaux. Ceux-ci choisissent la présidente, votent le budget et décident notamment des travaux dans les lycées. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
+          "fact": "La présidente de Région préside aussi Île-de-France Mobilités, qui organise les transports publics franciliens.",
+          "source": "https://regions-france.org/la-region-ile-de-france/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "24",
+          "name": "Centre-Val de Loire",
+          "capital": "Orléans",
+          "leader": "François Bonneau",
+          "role": "Président du conseil régional",
+          "assembly": "Conseil régional (77 sièges)",
+          "structure": "Les conseillers régionaux élus au suffrage universel choisissent leur président. Ils votent le budget des lycées, des transports régionaux et de la formation professionnelle. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
+          "fact": "En 2015, la région Centre a pris le nom de Centre-Val de Loire sans changer de périmètre. Elle réunit toujours six départements.",
+          "source": "https://regions-france.org/la-region-centre-val-de-loire/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "27",
+          "name": "Bourgogne-Franche-Comté",
+          "capital": "Dijon",
+          "leader": "Jérôme Durain",
+          "role": "Président du conseil régional",
+          "assembly": "Conseil régional (100 sièges)",
+          "structure": "Le conseil régional élit son président et vote le budget. Le président met en œuvre ses décisions, par exemple pour rénover les lycées. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
+          "fact": "La Région possède deux sièges administratifs, à Dijon et à Besançon. Dijon accueille aussi la préfecture de région.",
+          "source": "https://regions-france.org/la-region-bourgogne-franche-comte/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "28",
+          "name": "Normandie",
+          "capital": "Rouen",
+          "leader": "Hervé Morin",
+          "role": "Président du conseil régional",
+          "assembly": "Conseil régional (102 sièges)",
+          "structure": "Les électeurs des cinq départements choisissent les conseillers régionaux. Ces derniers élisent le président et votent les dépenses régionales, notamment pour les trains et les lycées. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
+          "fact": "La préfecture de région est à Rouen et le conseil régional a son siège à Caen.",
+          "source": "https://regions-france.org/la-region-normandie/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "32",
+          "name": "Hauts-de-France",
+          "capital": "Lille",
+          "leader": "Xavier Bertrand",
+          "role": "Président du conseil régional",
+          "assembly": "Conseil régional (170 sièges)",
+          "structure": "Le conseil régional élit son président, adopte le budget et fixe les priorités de la Région en matière de formation professionnelle et de développement économique. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
+          "fact": "Depuis 2016, un même conseil régional représente les habitants du Nord-Pas-de-Calais et de la Picardie.",
+          "source": "https://regions-france.org/la-region-hauts-de-france/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "44",
+          "name": "Grand Est",
+          "capital": "Strasbourg",
+          "leader": "Franck Leroy",
+          "role": "Président du conseil régional",
+          "assembly": "Conseil régional (169 sièges)",
+          "structure": "Les conseillers régionaux élisent le président, qui prépare et applique leurs décisions. Le conseil vote notamment les crédits pour les transports et les lycées. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
+          "fact": "La Collectivité européenne d’Alsace exerce les compétences départementales du Bas-Rhin et du Haut-Rhin. Les Alsaciens élisent aussi des représentants au conseil régional du Grand Est.",
+          "source": "https://regions-france.org/la-region-grand-est-test/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "52",
+          "name": "Pays de la Loire",
+          "capital": "Nantes",
+          "leader": "Christelle Morançais",
+          "role": "Présidente du conseil régional",
+          "assembly": "Conseil régional (93 sièges)",
+          "structure": "Le conseil régional choisit sa présidente et vote le budget. Entre les séances plénières, la commission permanente décide des dossiers que le conseil lui délègue. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
+          "fact": "Quatorze vice-présidents épaulent la présidente dans la conduite des politiques régionales.",
+          "source": "https://www.paysdelaloire.fr/mon-conseil-regional/linstitution/lassemblee-regionale",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "53",
+          "name": "Bretagne",
+          "capital": "Rennes",
+          "leader": "Loïg Chesnais-Girard",
+          "role": "Président du conseil régional",
+          "assembly": "Conseil régional (83 sièges)",
+          "structure": "Les conseillers régionaux choisissent leur président et votent le budget. La Région organise notamment les transports interurbains et finance les lycées. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
+          "fact": "La Bretagne administrative comprend les Côtes-d’Armor, le Finistère, l’Ille-et-Vilaine et le Morbihan. La Loire-Atlantique relève des Pays de la Loire.",
+          "source": "https://regions-france.org/la-region-bretagne/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "75",
+          "name": "Nouvelle-Aquitaine",
+          "capital": "Bordeaux",
+          "leader": "Alain Rousset",
+          "role": "Président du conseil régional",
+          "assembly": "Conseil régional (183 sièges)",
+          "structure": "Les électeurs des douze départements élisent un conseil régional commun. Il choisit son président et décide notamment des aides régionales aux entreprises. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
+          "fact": "Depuis 2016, la Région rassemble les anciennes régions Aquitaine, Limousin et Poitou-Charentes.",
+          "source": "https://regions-france.org/la-region-nouvelle-aquitaine/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "76",
+          "name": "Occitanie",
+          "capital": "Toulouse",
+          "leader": "Carole Delga",
+          "role": "Présidente du conseil régional",
+          "assembly": "Conseil régional (158 sièges)",
+          "structure": "Le conseil régional élit sa présidente et vote les dépenses régionales. La présidente pilote leur mise en œuvre, par exemple pour les transports et les lycées. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
+          "fact": "Depuis la fusion du Languedoc-Roussillon et de Midi-Pyrénées, la Région dispose de deux hôtels de région, à Toulouse et à Montpellier.",
+          "source": "https://regions-france.org/la-region-occitanie/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "84",
+          "name": "Auvergne-Rhône-Alpes",
+          "capital": "Lyon",
+          "leader": "Fabrice Pannekoucke",
+          "role": "Président du conseil régional",
+          "assembly": "Conseil régional (204 sièges)",
+          "structure": "Les conseillers régionaux élisent leur président et votent le budget. Ils définissent notamment les priorités de la Région pour les trains régionaux et la formation professionnelle. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
+          "fact": "Pour les élections régionales, la métropole de Lyon et le département du Rhône disposent chacun de leur propre section sur les listes de candidats.",
+          "source": "https://regions-france.org/la-region-auvergne-rhone-alpes/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "93",
+          "name": "Provence-Alpes-Côte d’Azur",
+          "capital": "Marseille",
+          "leader": "François de Canson",
+          "role": "Président du conseil régional",
+          "assembly": "Conseil régional (123 sièges)",
+          "structure": "Les électeurs choisissent les conseillers régionaux. Le conseil élit son président, vote le budget et décide notamment des investissements dans les lycées. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
+          "fact": "Le 12 octobre 2026, les conseillers régionaux ont élu François de Canson à la présidence de la Région, à la suite de Renaud Muselier.",
+          "source": "https://www.maregionsud.fr/ma-region/president-et-elus",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "94",
+          "name": "Corse",
+          "capital": "Ajaccio",
+          "leader": "Gilles Giovannangeli",
+          "role": "Président du Conseil exécutif de Corse",
+          "assembly": "Assemblée de Corse (63 sièges)",
+          "structure": "L’Assemblée de Corse, présidée par Marie-Antoinette Maupertuis, vote le budget et élit le Conseil exécutif. Ce dernier applique les décisions de l’Assemblée.",
+          "fact": "En 2018, la Collectivité de Corse a remplacé la collectivité territoriale de Corse et les deux conseils départementaux de Corse-du-Sud et de Haute-Corse.",
+          "source": "https://www.isula.corsica/U-Presidente-di-u-Cunsigliu-esecutivu-di-Corsica_a6.html",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "code": "us",
+      "name": "États-Unis",
+      "flag": "🇺🇸",
+      "system": "République fédérale · régime présidentiel",
+      "subtitle": "Le système fédéral, en clair",
+      "headline": "Qui décide aux États-Unis ?",
+      "keyIdea": "Trois branches fédérales se partagent le pouvoir : le Congrès écrit les lois, le Président dirige l’exécutif et les tribunaux fédéraux interprètent le droit. Les États disposent aussi de leurs propres pouvoirs.",
+      "electionIntro": "Le Président est choisi par un processus de collège électoral. Les citoyens élisent directement les membres de la Chambre et les sénateurs. Le 3 novembre 2026, les élections de mi-mandat ont porté sur toute la Chambre et environ un tiers du Sénat. Les nouveaux mandats débutent le 3 janvier 2027.",
+      "elections": [
+        {
+          "title": "Président",
+          "subtitle": "Vote populaire par État → grands électeurs",
+          "example": "Les grands électeurs votent ensuite pour le Président."
+        },
+        {
+          "title": "Chambre",
+          "subtitle": "Élection directe tous les deux ans",
+          "example": "Les électeurs choisissent leur représentant de circonscription."
+        },
+        {
+          "title": "Sénat",
+          "subtitle": "Élection directe · mandats de six ans",
+          "example": "Chaque État élit deux sénateurs ; les sièges sont renouvelés par tiers."
+        },
+        {
+          "title": "États et villes",
+          "subtitle": "Élections selon les règles locales",
+          "example": "Gouverneurs, assemblées et élus locaux sont choisis à leur échelle."
+        }
+      ],
+      "levels": [
+        {
+          "title": "Fédéral",
+          "subtitle": "Institutions des États-Unis",
+          "example": "Défense, monnaie, lois fédérales"
+        },
+        {
+          "title": "État",
+          "subtitle": "Gouverneur, législature, tribunaux",
+          "example": "Éducation et nombreuses règles locales"
+        },
+        {
+          "title": "Comté",
+          "subtitle": "Administration locale selon l’État",
+          "example": "Services publics et élections locales"
+        },
+        {
+          "title": "Ville",
+          "subtitle": "Maire ou conseil municipal",
+          "example": "Services urbains et aménagement"
+        }
+      ],
+      "institutions": [
+        {
+          "name": "Président",
+          "role": "Chef de l’État et de l’exécutif fédéral",
+          "detail": "Le Président dirige l’exécutif fédéral, commande les forces armées et peut signer ou opposer son veto à une loi du Congrès. Son élection passe par le collège électoral : le vote populaire désigne des grands électeurs selon les règles des États.",
+          "power": "Exécutif",
+          "example": "Le Président peut opposer son veto à un projet de loi."
+        },
+        {
+          "name": "Congrès",
+          "role": "Chambre des représentants + Sénat",
+          "detail": "Les deux chambres discutent et votent les lois fédérales. La Chambre représente les habitants des circonscriptions ; chaque État dispose de deux sénateurs. Le Sénat confirme aussi certaines nominations présidentielles.",
+          "power": "Législatif",
+          "example": "Les deux chambres doivent adopter le même texte."
+        },
+        {
+          "name": "Cour suprême et tribunaux fédéraux",
+          "role": "Interprètent le droit",
+          "detail": "Les tribunaux fédéraux tranchent les affaires relevant de leur compétence. La Cour suprême est la plus haute juridiction fédérale ; elle peut écarter une loi jugée contraire à la Constitution.",
+          "power": "Judiciaire",
+          "example": "La Cour suprême peut examiner une question constitutionnelle."
+        },
+        {
+          "name": "États fédérés",
+          "role": "Leur propre gouvernement",
+          "detail": "Chaque État a un gouverneur, une assemblée législative et des tribunaux. Il agit dans les domaines que la Constitution ne réserve pas à l’Union fédérale, sous réserve du droit fédéral applicable.",
+          "power": "Fédéralisme",
+          "example": "Les règles scolaires et électorales varient selon les États."
+        }
+      ],
+      "lawSteps": [
+        {
+          "title": "Une proposition",
+          "summary": "Un membre du Congrès présente un bill",
+          "detail": "Une idée peut venir d’un élu, de citoyens ou d’un groupe. Un membre de la Chambre ou du Sénat dépose le projet de loi."
+        },
+        {
+          "title": "Commission et première chambre",
+          "summary": "Étude, modifications, vote",
+          "detail": "Une commission examine le texte. La chambre où il a été déposé en débat et vote."
+        },
+        {
+          "title": "Deuxième chambre",
+          "summary": "Même texte dans les deux chambres",
+          "detail": "L’autre chambre suit son propre examen. Les différences entre les versions doivent être résolues, puis les deux chambres votent un texte identique."
+        },
+        {
+          "title": "Décision présidentielle",
+          "summary": "Signature ou veto",
+          "detail": "Le Président peut signer la loi ou opposer son veto. Le Congrès peut généralement surmonter le veto par un vote des deux tiers dans chaque chambre."
+        }
+      ],
+      "terms": [
+        {
+          "word": "Fédéralisme",
+          "definition": "Partage constitutionnel de compétences entre l’Union et les États."
+        },
+        {
+          "word": "Checks and balances",
+          "definition": "Mécanismes par lesquels les branches fédérales se contrôlent mutuellement."
+        },
+        {
+          "word": "Veto",
+          "definition": "Refus présidentiel d’approuver un projet de loi, que le Congrès peut généralement surmonter."
+        },
+        {
+          "word": "Collège électoral",
+          "definition": "Processus par lequel des grands électeurs choisissent le Président et le Vice-président."
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "Quelles institutions forment le Congrès ?",
+          "answers": [
+            "La Cour suprême et le Sénat",
+            "Le Président et le Cabinet",
+            "La Chambre des représentants et le Sénat"
+          ],
+          "correct": 2,
+          "explanation": "Le Congrès comprend deux chambres : la Chambre des représentants et le Sénat.",
+          "sourceLabel": "USAGov · Branches du gouvernement",
+          "sourceUrl": "https://www.usa.gov/branches-of-government"
+        },
+        {
+          "question": "Quelle branche interprète les lois fédérales ?",
+          "answers": [
+            "La branche judiciaire",
+            "La branche exécutive",
+            "Les gouverneurs seuls"
+          ],
+          "correct": 0,
+          "explanation": "La Cour suprême et les autres tribunaux fédéraux forment la branche judiciaire.",
+          "sourceLabel": "USAGov · Branches du gouvernement",
+          "sourceUrl": "https://www.usa.gov/branches-of-government"
+        },
+        {
+          "question": "Que peut faire le Président face à un texte adopté par le Congrès ?",
+          "answers": [
+            "Le modifier seul",
+            "Le signer ou opposer son veto",
+            "Dissoudre le Congrès"
+          ],
+          "correct": 1,
+          "explanation": "Le Président peut signer le texte ou opposer son veto. Le Congrès peut généralement surmonter ce veto.",
+          "sourceLabel": "USAGov · Comment naît une loi",
+          "sourceUrl": "https://www.usa.gov/how-laws-are-made"
+        },
+        {
+          "question": "Quel processus choisit le Président des États-Unis ?",
+          "answers": [
+            "Un vote du Sénat seul",
+            "Un tirage au sort",
+            "Le collège électoral"
+          ],
+          "correct": 2,
+          "explanation": "Le vote populaire dans les États sert à désigner des grands électeurs, qui votent ensuite pour le Président.",
+          "sourceLabel": "USAGov · Collège électoral",
+          "sourceUrl": "https://www.usa.gov/electoral-college"
+        },
+        {
+          "question": "Qui doit adopter le même texte avant qu’il soit présenté au Président ?",
+          "answers": [
+            "Les deux chambres du Congrès",
+            "La Cour suprême et le Cabinet",
+            "Tous les gouverneurs"
+          ],
+          "correct": 0,
+          "explanation": "La Chambre des représentants et le Sénat résolvent leurs différences et adoptent la même version du projet.",
+          "sourceLabel": "USAGov · Comment naît une loi",
+          "sourceUrl": "https://www.usa.gov/how-laws-are-made"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Commission électorale fédérale · Scrutin de novembre 2026",
+          "url": "https://www.fec.gov/introduction-campaign-finance/election-results-and-voting-information/"
+        },
+        {
+          "label": "Archives nationales · XXᵉ amendement",
+          "url": "https://www.archives.gov/founding-docs/amendments-11-27"
+        },
+        {
+          "label": "Denver · Organisation de la ville et du comté",
+          "url": "https://denvergov.org/Government/Legislation-and-Transparency/How-City-Government-Works"
+        },
+        {
+          "label": "USAGov · Branches du gouvernement",
+          "url": "https://www.usa.gov/branches-of-government"
+        },
+        {
+          "label": "USAGov · Comment naît une loi",
+          "url": "https://www.usa.gov/how-laws-are-made"
+        },
+        {
+          "label": "USAGov · Collège électoral",
+          "url": "https://www.usa.gov/electoral-college"
+        },
+        {
+          "label": "USAGov · Élections du Congrès",
+          "url": "https://www.usa.gov/midterm-elections"
+        }
+      ],
+      "territories": [
+        {
+          "id": "AL",
+          "name": "Alabama",
+          "capital": "Montgomery",
+          "leader": "Kay Ivey",
+          "role": "Gouverneure",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Elle veille à l’application des lois et propose un budget aux élus de la législature.",
+          "fact": "Les 35 sénateurs et les 105 représentants sont élus pour quatre ans.",
+          "source": "https://www.nga.org/governors/alabama/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "AK",
+          "name": "Alaska",
+          "capital": "Juneau",
+          "leader": "Jonathan Kreiss-Tomkins",
+          "role": "Gouverneur",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
+          "fact": "Jonathan Kreiss-Tomkins est entré en fonction le 7 décembre 2026. Le changement de gouverneur a donc eu lieu avant le début des nouveaux mandats au Congrès fédéral.",
+          "source": "https://www.nga.org/governors/Alaska/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "AZ",
+          "name": "Arizona",
+          "capital": "Phoenix",
+          "leader": "Katie Hobbs",
+          "role": "Gouverneure",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
+          "fact": "Les 30 sénateurs et les 60 représentants sont élus pour deux ans.",
+          "source": "https://www.nga.org/governors/arizona/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "AR",
+          "name": "Arkansas",
+          "capital": "Little Rock",
+          "leader": "Sarah Huckabee Sanders",
+          "role": "Gouverneure",
+          "assembly": "Assemblée générale (Sénat et Chambre des représentants)",
+          "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Elle présente un projet de budget que les deux chambres examinent et votent.",
+          "fact": "Le Sénat compte 35 sièges et la chambre basse en compte 100. Les citoyens peuvent proposer une loi par pétition. Si les conditions requises sont réunies, les électeurs se prononcent directement sur le texte.",
+          "source": "https://www.nga.org/governors/arkansas/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "CA",
+          "name": "Californie",
+          "capital": "Sacramento",
+          "leader": "Gavin Newsom",
+          "role": "Gouverneur",
+          "assembly": "Législature (Sénat et Assemblée)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il veille à l’application des lois et propose un budget aux élus de la législature.",
+          "fact": "Le Sénat compte 40 sièges et la chambre basse en compte 80. Depuis 1911, les citoyens peuvent recueillir des signatures pour soumettre directement au vote une loi ou une modification de la Constitution de l’État.",
+          "source": "https://www.nga.org/governors/california/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "CO",
+          "name": "Colorado",
+          "capital": "Denver",
+          "leader": "Jared Polis",
+          "role": "Gouverneur",
+          "assembly": "Assemblée générale (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
+          "fact": "Le Sénat compte 35 sièges et la chambre basse en compte 65. La Constitution de l’État limite la session ordinaire de l’Assemblée générale à 120 jours par an.",
+          "source": "https://www.nga.org/governors/colorado/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "CT",
+          "name": "Connecticut",
+          "capital": "Hartford",
+          "leader": "Ned Lamont",
+          "role": "Gouverneur",
+          "assembly": "Assemblée générale (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
+          "fact": "Les 36 sénateurs et les 151 représentants sont élus pour deux ans.",
+          "source": "https://www.nga.org/governors/connecticut/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "DE",
+          "name": "Delaware",
+          "capital": "Dover",
+          "leader": "Matt Meyer",
+          "role": "Gouverneur",
+          "assembly": "Assemblée générale (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il présente un projet de budget que les deux chambres examinent et votent.",
+          "fact": "En 2026, le scrutin portait sur 11 des 21 sièges du Sénat et sur la totalité des 41 sièges de la chambre basse.",
+          "source": "https://www.nga.org/governors/delaware/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "FL",
+          "name": "Floride",
+          "capital": "Tallahassee",
+          "leader": "Ron DeSantis",
+          "role": "Gouverneur",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il veille à l’application des lois et propose un budget aux élus de la législature.",
+          "fact": "Le Sénat compte 40 sièges et la chambre basse en compte 120. Une pétition citoyenne peut soumettre aux électeurs un amendement à la Constitution de Floride. Cette procédure ne permet pas de proposer une loi ordinaire.",
+          "source": "https://www.nga.org/governors/florida/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "GA",
+          "name": "Géorgie",
+          "capital": "Atlanta",
+          "leader": "Brian Kemp",
+          "role": "Gouverneur",
+          "assembly": "Assemblée générale (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
+          "fact": "Les 56 sénateurs et les 180 représentants sont élus pour deux ans.",
+          "source": "https://www.nga.org/governors/georgia/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "HI",
+          "name": "Hawaï",
+          "capital": "Honolulu",
+          "leader": "Josh Green",
+          "role": "Gouverneur",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
+          "fact": "Le Sénat compte 25 sièges et la chambre basse en compte 51. La durée normale d’une session ordinaire se compte en jours de séance. Elle est limitée à 60, hors prolongation.",
+          "source": "https://www.nga.org/governors/hawaii/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "ID",
+          "name": "Idaho",
+          "capital": "Boise",
+          "leader": "Brad Little",
+          "role": "Gouverneur",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il présente un projet de budget que les deux chambres examinent et votent.",
+          "fact": "Les 35 sénateurs et les 70 représentants sont élus pour deux ans.",
+          "source": "https://www.nga.org/governors/idaho/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "IL",
+          "name": "Illinois",
+          "capital": "Springfield",
+          "leader": "JB Pritzker",
+          "role": "Gouverneur",
+          "assembly": "Assemblée générale (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il veille à l’application des lois et propose un budget aux élus de la législature.",
+          "fact": "En 2026, le scrutin portait sur 39 des 59 sièges du Sénat et sur la totalité des 118 sièges de la chambre basse.",
+          "source": "https://www.nga.org/governors/illinois/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "IN",
+          "name": "Indiana",
+          "capital": "Indianapolis",
+          "leader": "Mike Braun",
+          "role": "Gouverneur",
+          "assembly": "Assemblée générale (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
+          "fact": "En 2026, le scrutin portait sur 25 des 50 sièges du Sénat et sur la totalité des 100 sièges de la chambre basse.",
+          "source": "https://www.nga.org/governors/indiana/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "IA",
+          "name": "Iowa",
+          "capital": "Des Moines",
+          "leader": "Kim Reynolds",
+          "role": "Gouverneure",
+          "assembly": "Assemblée générale (Sénat et Chambre des représentants)",
+          "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
+          "fact": "En 2026, le scrutin portait sur 25 des 50 sièges du Sénat et sur la totalité des 100 sièges de la chambre basse.",
+          "source": "https://www.nga.org/governors/iowa/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "KS",
+          "name": "Kansas",
+          "capital": "Topeka",
+          "leader": "Laura Kelly",
+          "role": "Gouverneure",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Elle présente un projet de budget que les deux chambres examinent et votent.",
+          "fact": "En 2026, les électeurs renouvelaient les 125 sièges de la chambre basse. Les 40 sièges du Sénat étaient hors scrutin.",
+          "source": "https://www.nga.org/governors/kansas/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "KY",
+          "name": "Kentucky",
+          "capital": "Frankfort",
+          "leader": "Andy Beshear",
+          "role": "Gouverneur",
+          "assembly": "Assemblée générale (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il veille à l’application des lois et propose un budget aux élus de la législature.",
+          "fact": "En 2026, le scrutin portait sur 19 des 38 sièges du Sénat et sur la totalité des 100 sièges de la chambre basse.",
+          "source": "https://www.nga.org/governors/kentucky/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "LA",
+          "name": "Louisiane",
+          "capital": "Baton Rouge",
+          "leader": "Jeff Landry",
+          "role": "Gouverneur",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
+          "fact": "Les 39 sénateurs et les 105 représentants sont élus pour quatre ans.",
+          "source": "https://www.nga.org/governors/louisiana/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "ME",
+          "name": "Maine",
+          "capital": "Augusta",
+          "leader": "Janet Mills",
+          "role": "Gouverneure",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
+          "fact": "Les 35 sénateurs et les 151 représentants sont élus pour deux ans.",
+          "source": "https://www.nga.org/governors/maine/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "MD",
+          "name": "Maryland",
+          "capital": "Annapolis",
+          "leader": "Wes Moore",
+          "role": "Gouverneur",
+          "assembly": "Assemblée générale (Sénat et Chambre des délégués)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il présente un projet de budget que les deux chambres examinent et votent.",
+          "fact": "Les 47 sénateurs et les 141 délégués sont élus pour quatre ans.",
+          "source": "https://www.nga.org/governors/maryland/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "MA",
+          "name": "Massachusetts",
+          "capital": "Boston",
+          "leader": "Maura Healey",
+          "role": "Gouverneure",
+          "assembly": "General Court (Sénat et Chambre des représentants)",
+          "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Elle veille à l’application des lois et propose un budget aux élus de la législature.",
+          "fact": "Les 40 sénateurs et les 160 représentants sont élus pour deux ans.",
+          "source": "https://www.nga.org/governors/massachusetts/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "MI",
+          "name": "Michigan",
+          "capital": "Lansing",
+          "leader": "Gretchen Whitmer",
+          "role": "Gouverneure",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Elle peut signer les textes votés par les deux chambres ou y opposer son veto.",
+          "fact": "Les 38 sénateurs sont élus pour quatre ans et les 110 représentants pour deux ans.",
+          "source": "https://www.nga.org/governors/michigan/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "MN",
+          "name": "Minnesota",
+          "capital": "Saint Paul",
+          "leader": "Tim Walz",
+          "role": "Gouverneur",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
+          "fact": "Les 134 représentants sont élus pour deux ans. Les 67 sénateurs suivent un cycle de dix ans. Un mandat de deux ans permet de redécouper les circonscriptions après le recensement, puis viennent deux mandats de quatre ans.",
+          "source": "https://www.nga.org/governors/minnesota/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "MS",
+          "name": "Mississippi",
+          "capital": "Jackson",
+          "leader": "Tate Reeves",
+          "role": "Gouverneur",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il présente un projet de budget que les deux chambres examinent et votent.",
+          "fact": "Les 52 sénateurs et les 122 représentants sont élus pour quatre ans.",
+          "source": "https://www.nga.org/governors/mississippi/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "MO",
+          "name": "Missouri",
+          "capital": "Jefferson City",
+          "leader": "Mike Kehoe",
+          "role": "Gouverneur",
+          "assembly": "Assemblée générale (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il veille à l’application des lois et propose un budget aux élus de la législature.",
+          "fact": "Le Sénat compte 34 sièges et la chambre basse en compte 163. Depuis 1908, l’initiative populaire permet aux citoyens de proposer directement aux électeurs une loi ou un amendement constitutionnel.",
+          "source": "https://www.nga.org/governors/missouri/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "MT",
+          "name": "Montana",
+          "capital": "Helena",
+          "leader": "Greg Gianforte",
+          "role": "Gouverneur",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
+          "fact": "Le Sénat compte 50 sièges et la chambre basse en compte 100. La législature se réunit en session ordinaire tous les deux ans. Elle dispose de 90 jours de séance au maximum.",
+          "source": "https://www.nga.org/governors/montana/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "NE",
+          "name": "Nebraska",
+          "capital": "Lincoln",
+          "leader": "Jim Pillen",
+          "role": "Gouverneur",
+          "assembly": "Législature à chambre unique",
+          "structure": "Le gouverneur dirige l’exécutif pour quatre ans. Les 49 sénateurs, élus pour quatre ans, votent les lois et le budget dans une seule chambre.",
+          "fact": "Le Nebraska est le seul État américain à chambre unique. Les bulletins de vote pour cette élection ne mentionnent pas les partis des candidats.",
+          "source": "https://www.nga.org/governors/nebraska/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "NV",
+          "name": "Nevada",
+          "capital": "Carson City",
+          "leader": "Joe Lombardo",
+          "role": "Gouverneur",
+          "assembly": "Législature (Sénat et Assemblée)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il présente un projet de budget que les deux chambres examinent et votent.",
+          "fact": "Le Sénat compte 21 sièges et la chambre basse en compte 42. La session ordinaire a lieu tous les deux ans et dure au maximum 120 jours calendaires.",
+          "source": "https://www.nga.org/governors/nevada/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "NH",
+          "name": "New Hampshire",
+          "capital": "Concord",
+          "leader": "Kelly Ayotte",
+          "role": "Gouverneure",
+          "assembly": "General Court (Sénat et Chambre des représentants)",
+          "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de deux ans. Elle veille à l’application des lois et propose un budget aux élus de la législature.",
+          "fact": "Le New Hampshire compte 24 sénateurs et 400 représentants. Sa Chambre des représentants est la plus nombreuse des 50 États.",
+          "source": "https://www.nga.org/governors/new-hampshire/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "NJ",
+          "name": "New Jersey",
+          "capital": "Trenton",
+          "leader": "Mikie Sherrill",
+          "role": "Gouverneure",
+          "assembly": "Législature (Sénat et Assemblée générale)",
+          "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Elle peut signer les textes votés par les deux chambres ou y opposer son veto.",
+          "fact": "Les élections législatives de l’État ont lieu les années impaires. Le Sénat compte 40 sièges et la chambre basse en compte 80.",
+          "source": "https://www.nga.org/governors/new-jersey/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "NM",
+          "name": "Nouveau-Mexique",
+          "capital": "Santa Fe",
+          "leader": "Michelle Lujan Grisham",
+          "role": "Gouverneure",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
+          "fact": "Le Sénat compte 42 sièges et la Chambre des représentants en compte 70. La session ordinaire dure au maximum 60 jours les années impaires et 30 jours les années paires.",
+          "source": "https://www.nga.org/governors/new-mexico/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "NY",
+          "name": "New York",
+          "capital": "Albany",
+          "leader": "Kathy Hochul",
+          "role": "Gouverneure",
+          "assembly": "Législature (Sénat et Assemblée)",
+          "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Elle présente un projet de budget que les deux chambres examinent et votent.",
+          "fact": "Les 63 sénateurs et les 150 membres de l’Assemblée sont élus pour deux ans. Tous les vingt ans, les électeurs décident s’il faut convoquer une convention pour réviser la Constitution de l’État.",
+          "source": "https://www.nga.org/governors/new-york/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "NC",
+          "name": "Caroline du Nord",
+          "capital": "Raleigh",
+          "leader": "Josh Stein",
+          "role": "Gouverneur",
+          "assembly": "Assemblée générale (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il veille à l’application des lois et propose un budget aux élus de la législature.",
+          "fact": "Les 50 sénateurs et les 120 représentants sont élus pour deux ans.",
+          "source": "https://www.nga.org/governors/north-carolina/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "ND",
+          "name": "Dakota du Nord",
+          "capital": "Bismarck",
+          "leader": "Kelly Armstrong",
+          "role": "Gouverneur",
+          "assembly": "Assemblée législative (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
+          "fact": "Les 47 sénateurs et les 94 représentants sont élus pour quatre ans. En 2026, 24 sièges du Sénat et 48 de la Chambre étaient à pourvoir.",
+          "source": "https://www.nga.org/governors/north-dakota/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "OH",
+          "name": "Ohio",
+          "capital": "Columbus",
+          "leader": "Mike DeWine",
+          "role": "Gouverneur",
+          "assembly": "Assemblée générale (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
+          "fact": "Le Sénat compte 33 sièges et la chambre basse en compte 99. Une initiative citoyenne visant une loi ordinaire passe d’abord devant l’Assemblée générale. Une proposition de révision constitutionnelle peut aller directement au vote populaire.",
+          "source": "https://www.nga.org/governors/ohio/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "OK",
+          "name": "Oklahoma",
+          "capital": "Oklahoma City",
+          "leader": "Kevin Stitt",
+          "role": "Gouverneur",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il présente un projet de budget que les deux chambres examinent et votent.",
+          "fact": "Le Sénat compte 48 sièges et la chambre basse en compte 101. Les électeurs peuvent demander par pétition un référendum pour rejeter une loi adoptée par la législature.",
+          "source": "https://www.nga.org/governors/oklahoma/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "OR",
+          "name": "Oregon",
+          "capital": "Salem",
+          "leader": "Tina Kotek",
+          "role": "Gouverneure",
+          "assembly": "Assemblée législative (Sénat et Chambre des représentants)",
+          "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Elle veille à l’application des lois et propose un budget aux élus de la législature.",
+          "fact": "Le Sénat compte 30 sièges et la chambre basse en compte 60. La durée prévue pour la session ordinaire varie selon l’année, avec un maximum de 160 jours les années impaires et de 35 jours les années paires, hors prolongation.",
+          "source": "https://www.nga.org/governors/oregon/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "PA",
+          "name": "Pennsylvanie",
+          "capital": "Harrisburg",
+          "leader": "Josh Shapiro",
+          "role": "Gouverneur",
+          "assembly": "Assemblée générale (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
+          "fact": "En 2026, le scrutin portait sur 25 des 50 sièges du Sénat et sur la totalité des 203 sièges de la chambre basse.",
+          "source": "https://www.nga.org/governors/pennsylvania/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "RI",
+          "name": "Rhode Island",
+          "capital": "Providence",
+          "leader": "Dan McKee",
+          "role": "Gouverneur",
+          "assembly": "Assemblée générale (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
+          "fact": "Les 38 sénateurs et les 75 représentants sont élus pour deux ans.",
+          "source": "https://www.nga.org/governors/rhode-island/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "SC",
+          "name": "Caroline du Sud",
+          "capital": "Columbia",
+          "leader": "Henry McMaster",
+          "role": "Gouverneur",
+          "assembly": "Assemblée générale (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il présente un projet de budget que les deux chambres examinent et votent.",
+          "fact": "En 2026, les électeurs renouvelaient les 124 sièges de la chambre basse. Les 46 sièges du Sénat étaient hors scrutin.",
+          "source": "https://www.nga.org/governors/south-carolina/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "SD",
+          "name": "Dakota du Sud",
+          "capital": "Pierre",
+          "leader": "Larry Rhoden",
+          "role": "Gouverneur",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il veille à l’application des lois et propose un budget aux élus de la législature.",
+          "fact": "Les 35 sénateurs et les 70 représentants sont élus pour deux ans.",
+          "source": "https://www.nga.org/governors/south-dakota/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "TN",
+          "name": "Tennessee",
+          "capital": "Nashville",
+          "leader": "Bill Lee",
+          "role": "Gouverneur",
+          "assembly": "Assemblée générale (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
+          "fact": "En 2026, le scrutin portait sur 17 des 33 sièges du Sénat et sur la totalité des 99 sièges de la chambre basse.",
+          "source": "https://www.nga.org/governors/tennessee/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "TX",
+          "name": "Texas",
+          "capital": "Austin",
+          "leader": "Greg Abbott",
+          "role": "Gouverneur",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
+          "fact": "Le Sénat compte 31 sièges et la chambre basse en compte 150. La législature se réunit en session ordinaire tous les deux ans, pour 140 jours au maximum.",
+          "source": "https://www.nga.org/governors/texas/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "UT",
+          "name": "Utah",
+          "capital": "Salt Lake City",
+          "leader": "Spencer Cox",
+          "role": "Gouverneur",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il présente un projet de budget que les deux chambres examinent et votent.",
+          "fact": "Le Sénat compte 29 sièges et la chambre basse en compte 75. L’initiative citoyenne permet de proposer une loi ordinaire. Elle ne permet pas de modifier directement la Constitution de l’État.",
+          "source": "https://www.nga.org/governors/utah/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "VT",
+          "name": "Vermont",
+          "capital": "Montpelier",
+          "leader": "Phil Scott",
+          "role": "Gouverneur",
+          "assembly": "Assemblée générale (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de deux ans. Il veille à l’application des lois et propose un budget aux élus de la législature.",
+          "fact": "Les 30 sénateurs et les 150 représentants sont élus pour deux ans, comme le gouverneur.",
+          "source": "https://www.nga.org/governors/vermont/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "VA",
+          "name": "Virginie",
+          "capital": "Richmond",
+          "leader": "Abigail Spanberger",
+          "role": "Gouverneure",
+          "assembly": "Assemblée générale (Sénat et Chambre des délégués)",
+          "structure": "La gouverneure dirige l’exécutif pour quatre ans. La Constitution de l’État lui interdit d’enchaîner deux mandats consécutifs.",
+          "fact": "Les élections législatives de l’État ont lieu les années impaires. Le Sénat compte 40 sièges et la chambre basse en compte 100.",
+          "source": "https://www.nga.org/governors/virginia/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "WA",
+          "name": "Washington",
+          "capital": "Olympia",
+          "leader": "Bob Ferguson",
+          "role": "Gouverneur",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
+          "fact": "Le Sénat compte 49 sièges et la chambre basse en compte 98. Les citoyens peuvent soumettre une proposition de loi aux électeurs par pétition ou la présenter d’abord à la législature.",
+          "source": "https://www.nga.org/governors/washington/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "WV",
+          "name": "Virginie-Occidentale",
+          "capital": "Charleston",
+          "leader": "Patrick Morrisey",
+          "role": "Gouverneur",
+          "assembly": "Législature (Sénat et Chambre des délégués)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il présente un projet de budget que les deux chambres examinent et votent.",
+          "fact": "En 2026, le scrutin portait sur 17 des 34 sièges du Sénat et sur la totalité des 100 sièges de la chambre basse.",
+          "source": "https://www.nga.org/governors/west-virginia/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "WI",
+          "name": "Wisconsin",
+          "capital": "Madison",
+          "leader": "Tony Evers",
+          "role": "Gouverneur",
+          "assembly": "Législature (Sénat et Assemblée)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il veille à l’application des lois et propose un budget aux élus de la législature.",
+          "fact": "En 2026, le scrutin portait sur 17 des 33 sièges du Sénat et sur la totalité des 99 sièges de la chambre basse.",
+          "source": "https://www.nga.org/governors/wisconsin/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        },
+        {
+          "id": "WY",
+          "name": "Wyoming",
+          "capital": "Cheyenne",
+          "leader": "Mark Gordon",
+          "role": "Gouverneur",
+          "assembly": "Législature (Sénat et Chambre des représentants)",
+          "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
+          "fact": "Le Sénat compte 31 sièges et la chambre basse en compte 62. Après le dépôt d’une initiative populaire, une session législative doit se tenir et s’achever avant que les électeurs puissent voter sur le texte.",
+          "source": "https://www.nga.org/governors/wyoming/",
+          "verified": "2026-12-17",
+          "leaderVerified": "2026-12-19"
+        }
+      ]
+    }
+  ]
+}

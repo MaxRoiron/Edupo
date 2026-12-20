@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/political_party.dart';
-import '../models/political_portraits.dart';
+import '../widgets/representative_photo.dart';
 import 'compare_programs_screen.dart';
 import '../repositories/political_repository.dart';
 import '../theme/civic_theme.dart';
@@ -17,24 +17,50 @@ class ProgramsScreen extends StatefulWidget {
   State<ProgramsScreen> createState() => _ProgramsScreenState();
 }
 
-class _ProgramsScreenState extends State<ProgramsScreen> {
+class _ProgramsScreenState extends State<ProgramsScreen>
+    with WidgetsBindingObserver {
   late Future<PoliticalCatalog> _catalog;
   final _search = TextEditingController();
   final _introKey = GlobalKey();
   final _scroll = ScrollController();
-  bool _measures = false, _declared = false;
+  bool _measures = false;
+  CampaignSection _section = CampaignSection.running;
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _load();
   }
 
   void _load() {
-    _catalog = (widget.repository ?? PoliticalRepository.instance).load();
+    final repository = widget.repository ?? PoliticalRepository.instance;
+    _catalog = repository.load();
+    if (widget.repository == null) _refresh();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _refresh();
+  }
+
+  Future<void> _refresh() async {
+    try {
+      final next = await (widget.repository ?? PoliticalRepository.instance)
+          .refresh();
+      if (mounted) setState(() => _catalog = Future.value(next));
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () => _catalog = (widget.repository ?? PoliticalRepository.instance)
+              .load(),
+        );
+      }
+    }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _search.dispose();
     _scroll.dispose();
     super.dispose();
@@ -145,7 +171,13 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
       children: [
         const PoliticalLabel('HORS DES FICHES PARTIS'),
         const SizedBox(height: 12),
-        Text(candidate.name, style: Civic.heading(22)),
+        Row(
+          children: [
+            Expanded(child: Text(candidate.name, style: Civic.heading(22))),
+            const SizedBox(width: 10),
+            RepresentativePhoto(candidate.name, media: candidate.portrait),
+          ],
+        ),
         const SizedBox(height: 8),
         Text(
           candidate.affiliation,
@@ -192,15 +224,10 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
 
   Widget _content(PoliticalCatalog catalog) {
     final query = normalizePoliticalSearch(_search.text.trim());
-    final parties = catalog.parties
-        .where(
-          (p) => (!_declared || p.election2027.isDeclared) && p.matches(query),
-        )
-        .toList();
+    final selection = catalog.forSection(_section);
+    final parties = selection.parties.where((p) => p.matches(query)).toList();
     final measures = <({PoliticalParty party, PoliticalProposal proposal})>[
-      for (final party in catalog.parties.where(
-        (p) => !_declared || p.election2027.isDeclared,
-      ))
+      for (final party in selection.parties)
         for (final proposal in party.proposals)
           if (normalizePoliticalSearch(
             '${party.name} ${party.abbreviation} ${party.leadership.map((p) => p.name).join(' ')} ${party.election2027.people.map((p) => p.name).join(' ')} ${proposal.theme} ${proposal.title} ${proposal.summary} ${proposal.detail} ${proposal.context}',
@@ -211,8 +238,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
         <
           ({IndependentCandidacy candidate, List<PoliticalProposal> proposals})
         >[];
-    for (final candidate in catalog.additionalCandidates) {
-      if (_declared && candidate.status != 'declared') continue;
+    for (final candidate in selection.additionalCandidates) {
       final byName = normalizePoliticalSearch(
         '${candidate.name} ${candidate.affiliation}',
       ).contains(query);
@@ -225,7 +251,12 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                 ).contains(query),
           )
           .toList();
-      if (matched.isNotEmpty || (!_measures && byName)) {
+      if (matched.isNotEmpty ||
+          (!_measures &&
+              (byName ||
+                  normalizePoliticalSearch(
+                    candidate.summary,
+                  ).contains(query)))) {
         others.add((candidate: candidate, proposals: matched));
       }
     }
@@ -253,6 +284,14 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                     const CivicWordmark(),
                     const Spacer(),
                     IconButton(
+                      tooltip: 'Actualiser les partis',
+                      onPressed: _refresh,
+                      icon: const Icon(
+                        Icons.refresh_rounded,
+                        color: Civic.blue,
+                      ),
+                    ),
+                    IconButton(
                       tooltip: 'Comprendre ce dossier',
                       onPressed: () => _method(catalog),
                       icon: const Icon(
@@ -275,19 +314,55 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                     height: 1.55,
                   ),
                 ),
-                if (catalog.parties.length >= 2 &&
-                    catalog.parties.any((p) => p.proposals.isNotEmpty))
-                  TextButton.icon(
-                    icon: const Icon(Icons.compare_arrows_rounded),
-                    label: const Text('Comparer deux partis'),
+                if (selection.parties.length >= 2 &&
+                    selection.parties.any((p) => p.proposals.isNotEmpty)) ...[
+                  const SizedBox(height: 20),
+                  FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: Civic.blue,
+                      foregroundColor: Colors.white,
+                      minimumSize: const Size.fromHeight(64),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                    ),
                     onPressed: () => Navigator.push(
                       context,
                       CivicPageRoute(
                         context: context,
-                        builder: (_) => CompareProgramsScreen(catalog: catalog),
+                        builder: (_) =>
+                            CompareProgramsScreen(catalog: selection),
                       ),
                     ),
+                    child: Row(
+                      children: [
+                        const DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: Color(0x2EFFFFFF),
+                            borderRadius: BorderRadius.all(Radius.circular(12)),
+                          ),
+                          child: Padding(
+                            padding: EdgeInsets.all(7),
+                            child: Icon(Icons.compare_arrows_rounded, size: 26),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            'Comparer deux partis',
+                            style: Civic.heading(17, color: Colors.white),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        const Icon(Icons.arrow_forward_rounded, size: 22),
+                      ],
+                    ),
                   ),
+                ],
                 const SizedBox(height: 12),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -347,50 +422,55 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
-                        _mode(
-                          'Partis',
-                          !_measures,
-                          () => _changeFilters(() => _measures = false),
+                  _sectionTabs(),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      _mode(
+                        'Partis',
+                        !_measures,
+                        () => _changeFilters(() => _measures = false),
+                      ),
+                      _mode(
+                        'Mesures',
+                        _measures,
+                        () => _changeFilters(() => _measures = true),
+                      ),
+                      Text(
+                        '$total $unit${total > 1 ? 's' : ''}',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Civic.muted,
                         ),
-                        const SizedBox(width: 8),
-                        _mode(
-                          'Mesures',
-                          _measures,
-                          () => _changeFilters(() => _measures = true),
-                        ),
-                        const SizedBox(width: 12),
-                        FilterChip(
-                          label: const Text('Candidatures déclarées'),
-                          selected: _declared,
-                          onSelected: (value) =>
-                              _changeFilters(() => _declared = value),
-                          selectedColor: Civic.pale,
-                          labelStyle: const TextStyle(
-                            fontSize: 12,
-                            color: Civic.blue,
-                          ),
-                          side: const BorderSide(color: Civic.line),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      '$total $unit${total > 1 ? 's' : ''}${others.isEmpty ? '' : ' · ${others.length} candidature${others.length > 1 ? 's' : ''} hors parti'}',
-                      style: const TextStyle(fontSize: 12, color: Civic.muted),
-                    ),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
           ),
         ),
+        if (_section != CampaignSection.running &&
+            (count > 0 || others.isNotEmpty))
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(22, 8, 22, 10),
+              child: Text(
+                _section == CampaignSection.withdrawals
+                    ? _measures
+                          ? 'Mesures documentées avant le retrait ou portées par le parti.'
+                          : 'Candidatures retirées · Les partis peuvent poursuivre leur activité ou soutenir une autre candidature.'
+                    : 'Soutiens, candidatures conditionnelles et partis sans candidature confirmée.',
+                style: const TextStyle(
+                  color: Civic.muted,
+                  fontSize: 13,
+                  height: 1.45,
+                ),
+              ),
+            ),
+          ),
         if (count == 0 && others.isEmpty)
           SliverToBoxAdapter(
             child: Padding(
@@ -414,7 +494,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                     TextButton(
                       onPressed: () => _changeFilters(() {
                         _search.clear();
-                        _declared = false;
+                        _measures = false;
                       }),
                       child: const Text('Réinitialiser les filtres'),
                     ),
@@ -482,28 +562,194 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
     );
   }
 
+  Widget _sectionTabs() {
+    final large = MediaQuery.textScalerOf(context).scale(13) > 17;
+    final tabs = [
+      for (final section in CampaignSection.values)
+        Semantics(
+          button: true,
+          selected: _section == section,
+          label: section == CampaignSection.withdrawals
+              ? 'Candidatures retirées'
+              : section.label,
+          child: Material(
+            color: _section == section ? Civic.blue : Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: () {
+                if (_section == section) return;
+                FocusScope.of(context).unfocus();
+                _changeFilters(() {
+                  _section = section;
+                  _search.clear();
+                  _measures = false;
+                });
+              },
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 8,
+                  ),
+                  child: Center(
+                    child: ExcludeSemantics(
+                      child: Text(
+                        section.label,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: _section == section ? Colors.white : Civic.ink,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+    ];
+    if (large) {
+      return SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(spacing: 6, children: tabs),
+      );
+    }
+    return Row(
+      spacing: 6,
+      children: [for (final tab in tabs) Expanded(child: tab)],
+    );
+  }
+
   Widget _mode(String label, bool selected, VoidCallback onTap) =>
       PoliticalChoiceChip(label: label, selected: selected, onSelected: onTap);
 
+  Widget _partyOverview(PoliticalParty party, PoliticalIdentity identity) {
+    final election = party.election2027;
+    final representative = party.representative;
+    final largeText = MediaQuery.textScalerOf(context).scale(14) > 20;
+    final compactPhoto = MediaQuery.sizeOf(context).width < 360 || largeText;
+    final details = [
+      const SizedBox(height: 9),
+      Wrap(
+        spacing: 7,
+        runSpacing: 5,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          PoliticalPositionFlag(party.identity),
+          Text(
+            election.withdrawal?.outcome ?? election.label,
+            style: TextStyle(
+              color: identity.ink,
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+      if (representative != null) ...[
+        const SizedBox(height: 7),
+        Text(
+          representative,
+          style: const TextStyle(
+            color: Civic.ink,
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+            height: 1.35,
+          ),
+        ),
+      ],
+      const SizedBox(height: 3),
+      Text(
+        '${party.proposals.length} proposition${party.proposals.length > 1 ? 's' : ''}',
+        style: TextStyle(
+          color: identity.ink,
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    ];
+    final title = Text(
+      party.name,
+      maxLines: largeText ? null : 2,
+      overflow: largeText ? null : TextOverflow.ellipsis,
+      style: Civic.heading(17),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      PartyMark(party, size: 43),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              party.abbreviation,
+                              style: TextStyle(
+                                color: identity.ink,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            if (!largeText) ...[
+                              const SizedBox(height: 2),
+                              title,
+                            ],
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (largeText) ...[
+                    const SizedBox(height: 6),
+                    title,
+                  ] else
+                    ...details,
+                ],
+              ),
+            ),
+            if (representative != null) ...[
+              const SizedBox(width: 12),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: compactPhoto ? 72 : 91,
+                  maxHeight: compactPhoto ? 80 : 101,
+                ),
+                child: RepresentativePhoto(
+                  representative,
+                  media: party.representativePortrait,
+                  color: identity.color,
+                ),
+              ),
+            ],
+          ],
+        ),
+        if (largeText) ...details,
+      ],
+    );
+  }
+
   Widget _partyCard(PoliticalParty party) {
-    final identity = politicalIdentity(party.id);
-    final smallText = MediaQuery.textScalerOf(context).scale(14) <= 20;
-    final candidatePortraits = <String, PoliticalPortrait>{};
-    if (party.election2027.isDeclared) {
-      for (final person in party.election2027.people) {
-        final portrait = politicalPortraits[person.name];
-        if (portrait != null) candidatePortraits[person.name] = portrait;
-      }
-    }
-    final featured = party.election2027.people.isNotEmpty
-        ? party.election2027.people.map((person) => person.name).join(' · ')
-        : party.election2027.summary;
+    final identity = party.identity;
+    final election = party.election2027;
+    final withdrawal = election.withdrawal;
     return Material(
       key: ValueKey('party-card-${party.id}'),
       color: identity.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: BorderSide(color: identity.border),
+        side: BorderSide(color: identity.border, width: 1.25),
       ),
       clipBehavior: Clip.antiAlias,
       child: CivicPress(
@@ -518,92 +764,38 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Container(height: 4, color: identity.color),
+            Container(height: 6, color: identity.color),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 13, 16, 14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      PartyMark(party, size: 43),
-                      const SizedBox(width: 11),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              party.abbreviation,
-                              style: TextStyle(
-                                color: identity.color,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                            if (smallText) ...[
-                              const SizedBox(height: 2),
-                              Text(
-                                party.name,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: Civic.heading(17),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                      if (candidatePortraits.isNotEmpty) ...[
-                        const SizedBox(width: 8),
-                        _candidatePhoto(candidatePortraits, identity.color),
-                      ] else ...[
-                        const SizedBox(width: 4),
-                        Icon(
-                          Icons.arrow_outward_rounded,
-                          color: identity.color,
-                          size: 19,
-                        ),
-                      ],
-                    ],
-                  ),
-                  if (!smallText) ...[
-                    const SizedBox(height: 8),
-                    Text(party.name, style: Civic.heading(18)),
-                  ],
-                  const SizedBox(height: 11),
-                  Wrap(
-                    spacing: 7,
-                    runSpacing: 7,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      PoliticalPositionFlag(party.id),
+                  _partyOverview(party, identity),
+                  if (withdrawal != null ||
+                      _section != CampaignSection.running) ...[
+                    const SizedBox(height: 10),
+                    if (withdrawal != null)
                       Text(
-                        party.election2027.label,
+                        'Retrait du ${politicalDate(withdrawal.date)}',
                         style: const TextStyle(
+                          fontSize: 12,
                           color: Civic.muted,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
                         ),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 9),
-                  Text(
-                    featured,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Civic.ink,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      height: 1.35,
+                    const SizedBox(height: 8),
+                    Text(
+                      election.summary,
+                      style: const TextStyle(
+                        color: Civic.ink,
+                        height: 1.5,
+                        fontSize: 13,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 5),
-                  Text(
-                    '${party.proposals.length} propositions documentées',
-                    style: const TextStyle(color: Civic.muted, fontSize: 11),
-                  ),
+                    if (withdrawal != null)
+                      SourcesButton(
+                        sources: party.sourcesFor(election.sourceIds),
+                      ),
+                  ],
                 ],
               ),
             ),
@@ -612,116 +804,6 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
       ),
     );
   }
-
-  Widget _candidatePhoto(
-    Map<String, PoliticalPortrait> portraits,
-    Color color,
-  ) {
-    final entries = portraits.entries.toList(growable: false);
-    return Semantics(
-      label: entries.length == 1
-          ? 'Photo de ${entries.first.key}. Afficher le crédit photo.'
-          : 'Photos de ${entries.map((entry) => entry.key).join(' et ')}. Afficher les crédits photo.',
-      button: true,
-      child: Material(
-        color: Color.lerp(Colors.white, color, .15),
-        borderRadius: BorderRadius.circular(15),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => _photoCredits(portraits),
-          child: SizedBox(
-            key: const ValueKey('candidate-portrait'),
-            width: 91,
-            height: 101,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                if (entries.length == 1)
-                  _portraitImage(entries.first.value)
-                else
-                  Row(
-                    children: entries
-                        .take(2)
-                        .map(
-                          (entry) =>
-                              Expanded(child: _portraitImage(entry.value)),
-                        )
-                        .toList(),
-                  ),
-                Positioned(
-                  right: 5,
-                  bottom: 5,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: .94),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Padding(
-                      padding: EdgeInsets.all(5),
-                      child: Icon(
-                        Icons.info_outline_rounded,
-                        size: 15,
-                        color: Civic.ink,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _portraitImage(PoliticalPortrait portrait) => Image.asset(
-    portrait.asset,
-    fit: BoxFit.cover,
-    alignment: Alignment.topCenter,
-    cacheWidth: 240,
-    errorBuilder: (context, error, stackTrace) => const ColoredBox(
-      color: Civic.pale,
-      child: Center(
-        child: Icon(Icons.person_outline_rounded, color: Civic.blue),
-      ),
-    ),
-  );
-
-  void _photoCredits(Map<String, PoliticalPortrait> portraits) =>
-      showModalBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        useSafeArea: true,
-        showDragHandle: true,
-        backgroundColor: Civic.paper,
-        builder: (context) => SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
-            child: ListView(
-              shrinkWrap: true,
-              children: [
-                Text('Crédits photo', style: Civic.heading(23)),
-                const SizedBox(height: 14),
-                for (final entry in portraits.entries) ...[
-                  Text(entry.key, style: Civic.heading(16)),
-                  const SizedBox(height: 3),
-                  Text(
-                    '${entry.value.author} · ${entry.value.license}',
-                    style: const TextStyle(color: Civic.muted),
-                  ),
-                  TextButton.icon(
-                    onPressed: () =>
-                        openPoliticalSource(context, entry.value.sourceUrl),
-                    icon: const Icon(Icons.open_in_new_rounded, size: 16),
-                    label: const Text('Voir la source et la licence'),
-                  ),
-                  const SizedBox(height: 6),
-                ],
-              ],
-            ),
-          ),
-        ),
-      );
 
   void _method(PoliticalCatalog catalog) => showModalBottomSheet<void>(
     context: context,

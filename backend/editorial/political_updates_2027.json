@@ -1,0 +1,427 @@
+{
+  "checkedAt": "2026-12-19",
+  "withdrawals": {
+    "debout": {
+      "name": "François Ruffin",
+      "date": "2026-11-21",
+      "outcome": "Retrait sans ralliement",
+      "summary": "François Ruffin espérait réunir la gauche dans une primaire commune. Faute d’accord pour l’organiser, il a estimé que sa campagne était dans une impasse. Lors de son retrait, il n’a appelé à soutenir aucun autre candidat.",
+      "source": {
+        "id": "debout-motif",
+        "title": "François Ruffin se retire de la présidentielle sans soutenir un autre candidat",
+        "publisher": "LCP",
+        "url": "https://lcp.fr/actualites/francois-ruffin-se-retire-de-la-presidentielle-2027-sans-soutenir-aucun-des-candidats-de",
+        "publishedAt": "2026-11-21"
+      }
+    },
+    "apres": {
+      "name": "Clémentine Autain",
+      "date": "2026-07-11",
+      "outcome": "Retrait puis soutien",
+      "summary": "Clémentine Autain a renoncé à se présenter pour éviter une candidature de plus à gauche après la restriction de la primaire du PS. Le 17 décembre 2026, L’Après a annoncé que 67,2 % des votants avaient choisi de soutenir Jean-Luc Mélenchon, avec une participation de 63,3 %.",
+      "unknowns": [
+        "La composition complète de la direction collective reste à vérifier."
+      ],
+      "source": {
+        "id": "apres-soutien",
+        "title": "Les adhérents de L’Après se prononcent pour le soutien à Jean-Luc Mélenchon",
+        "publisher": "Le Monde",
+        "url": "https://www.lemonde.fr/politique/live/2026/12/17/en-direct-presidentielle-2027-le-point-sur-l-actualite-politique-en-fin-de-journee_6821351_823448.html",
+        "publishedAt": "2026-12-17"
+      }
+    },
+    "ecologistes": {
+      "name": "Marine Tondelier",
+      "date": "2026-11-30",
+      "outcome": "Accord de coalition",
+      "summary": "Marine Tondelier a retiré sa candidature pour porter des priorités écologistes communes avec La France insoumise autour de Jean-Luc Mélenchon. Le 13 décembre 2026, les adhérents écologistes ont approuvé cet accord de coalition à 67 %.",
+      "source": {
+        "id": "eco-retrait",
+        "title": "Marine Tondelier retire sa candidature et annonce un accord avec La France insoumise",
+        "publisher": "LCP",
+        "url": "https://lcp.fr/actualites/presidentielle-2027-marine-tondelier-annonce-un-accord-avec-lfi-pour-faire-gagner-jean",
+        "publishedAt": "2026-11-30"
+      }
+    }
+  },
+  "portraits": [
+    {
+      "name": "Gilles Platret",
+      "asset": "assets/images/politicians/gilles-platret.jpg",
+      "author": "Jérémy Viger",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:GPlatret.jpg"
+    },
+    {
+      "name": "Selma Labib",
+      "asset": "assets/images/politicians/selma-labib.webp",
+      "author": "Photographe non indiqué · NPA Révolutionnaires",
+      "legacyVersion": "4960322c47ebbe97",
+      "license": "Réutilisation à vérifier avant diffusion",
+      "licenseUrl": "",
+      "sourceUrl": "https://npa-revolutionnaires.org/europeennes2024/nos-candidats/1-selma-labib"
+    }
+  ],
+  "sources": {
+    "cazeneuve": {
+      "id": "actu-cazeneuve",
+      "title": "Bernard Cazeneuve apporte son soutien à Raphaël Glucksmann",
+      "publisher": "Le Monde",
+      "url": "https://www.lemonde.fr/politique/video/2026/12/18/je-suis-la-pour-vous-aider-bernard-cazeneuve-annonce-son-soutien-a-raphael-glucksmann_6822831_823448.html",
+      "publishedAt": "2026-12-18"
+    },
+    "coalition": {
+      "id": "actu-coalition",
+      "title": "Soutien des adhérents de L’Après à Jean-Luc Mélenchon",
+      "publisher": "Le Monde",
+      "url": "https://www.lemonde.fr/politique/live/2026/12/17/en-direct-presidentielle-2027-le-point-sur-l-actualite-politique-en-fin-de-journee_6821351_823448.html",
+      "publishedAt": "2026-12-17"
+    },
+    "cassation": {
+      "id": "actu-cassation",
+      "title": "Assistants parlementaires du FN, calendrier des pourvois",
+      "publisher": "Cour de cassation",
+      "url": "https://www.courdecassation.fr/toutes-les-actualites/2026/12/16/communique-affaire-dite-des-assistants-parlementaires-du-front",
+      "publishedAt": "2026-12-16"
+    },
+    "primaire": {
+      "id": "actu-primaire",
+      "title": "Gabriel Attal maintient sa candidature et écarte la primaire",
+      "publisher": "LCP",
+      "url": "https://lcp.fr/actualites/presidentielle-gabriel-attal-prend-acte-que-la-primaire-n-aura-pas-lieu-et-maintient-sa",
+      "publishedAt": "2026-12-14"
+    },
+    "pcf": {
+      "id": "actu-pcf",
+      "title": "Fabien Roussel sur les salaires, les prix et l’emploi",
+      "publisher": "PCF de la Marne",
+      "url": "https://marne.pcf.fr/videos/vie-chere-salaires-emploi-fabien-roussel-face-aux-grandes-gueules-sur-rmc/",
+      "publishedAt": "2026-12-01"
+    },
+    "hor": {
+      "id": "actu-hor",
+      "title": "Programme santé, mise à jour du 30 novembre 2026",
+      "publisher": "Avec Édouard 2027",
+      "url": "https://www.edouardphilippe.fr/programme/sante",
+      "publishedAt": null
+    },
+    "lo": {
+      "id": "actu-lo",
+      "title": "Annonce d’une réunion publique de Nathalie Arthaud dans l’Ain",
+      "publisher": "Lutte ouvrière",
+      "url": "https://journal.lutte-ouvriere.org/portail/revue-de-presse/election-presidentielle-2027-nathalie-arthaud-reunion-publique-bourg-en-bresse-210338.html",
+      "publishedAt": "2026-12-02"
+    },
+    "npar": {
+      "id": "actu-npar",
+      "title": "Lancement de la campagne parisienne de Selma Labib",
+      "publisher": "NPA Révolutionnaires",
+      "url": "https://www.npa-revolutionnaires.org/articles/compte-rendu-du-meeting-du-28-novembre-de-lancement-de-notre-campagne-pour-la-presidentielle-a-paris",
+      "publishedAt": "2026-12-12"
+    },
+    "npaa": {
+      "id": "actu-npaa",
+      "title": "Tribune pour une campagne commune autour de Jean-Luc Mélenchon",
+      "publisher": "NPA – L’Anticapitaliste",
+      "url": "https://npa-lanticapitaliste.org/index.php/agir/politique/une-campagne-unitaire-de-soutien-la-candidature-de-jean-luc-melenchon-cest-possible",
+      "publishedAt": "2026-12-15"
+    },
+    "rp": {
+      "id": "actu-rp",
+      "title": "Création d’un comité de campagne pour les métiers des médias",
+      "publisher": "Révolution permanente",
+      "url": "https://www.revolutionpermanente.fr/Anasse-2027-RP-lance-un-comite-medias-pour-faire-entendre-une-candidature-ouvriere-et",
+      "publishedAt": null
+    },
+    "modem": {
+      "id": "actu-modem",
+      "title": "François Bayrou écarte sa propre candidature",
+      "publisher": "Le Monde",
+      "url": "https://www.lemonde.fr/politique/article/2026/06/11/presidentielle-2027-face-aux-candidatures-d-edouard-philippe-et-de-gabriel-attal-la-macronie-a-l-heure-des-doutes_6700674_823448.html",
+      "publishedAt": "2026-06-11"
+    },
+    "udi": {
+      "id": "actu-udi",
+      "title": "Proposition de modification du calendrier par Hervé Marseille",
+      "publisher": "UDI",
+      "url": "https://parti-udi.fr/actualites/presidentielle-votons-les-dimanches-11-et-25-avril",
+      "publishedAt": "2026-11-27"
+    },
+    "udr": {
+      "id": "actu-udr",
+      "title": "Éric Ciotti annonce son soutien à Marine Le Pen à Levens",
+      "publisher": "Nice Premium",
+      "url": "https://www.nicepremium.fr/actualites/eric-ciotti-officialise-son-soutien-a-marine-le-pen-lors-de-sa-rentree-politique-a-levens/",
+      "publishedAt": "2026-09-05"
+    },
+    "rec": {
+      "id": "actu-rec",
+      "title": "Confirmation de la candidature d’Éric Zemmour",
+      "publisher": "Le Monde",
+      "url": "https://www.lemonde.fr/politique/article/2026/11/10/eric-zemmour-confirme-sa-candidature-a-l-election-presidentielle_6808904_823448.html",
+      "publishedAt": "2026-11-10"
+    },
+    "dlf": {
+      "id": "actu-dlf",
+      "title": "Annonce de la présentation du projet économique de novembre",
+      "publisher": "Debout la France",
+      "url": "https://www.debout-la-france.fr/evenement/conference-de-presse-sur-le-projet-economique-le-12-11-2026/",
+      "publishedAt": null
+    },
+    "upr": {
+      "id": "actu-upr",
+      "title": "État de publication des programmes présidentiels",
+      "publisher": "UPR",
+      "url": "https://upr.fr/notre-programme",
+      "publishedAt": null
+    },
+    "calendar": {
+      "id": "actu-calendar",
+      "title": "Dates annoncées de la présidentielle de 2027",
+      "publisher": "Ministère de l’Intérieur",
+      "url": "https://www.elections.interieur.gouv.fr/scrutins/lelection-presidentielle",
+      "publishedAt": null
+    },
+    "discussion": {
+      "id": "actu-discussion",
+      "title": "Consultation des partis sur les dates de la présidentielle",
+      "publisher": "Le Monde",
+      "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/15/presidentielle-2027-emmanuel-macron-encore-un-peu-plus-sous-pression-pour-avancer-la-date-de-l-election_6821918_6205049.html",
+      "publishedAt": "2026-12-15"
+    },
+    "nouvelle-energie": {
+      "id": "actu-nouvelle-energie",
+      "title": "David Lisnard précise son projet sur RTL",
+      "publisher": "Nouvelle Énergie",
+      "url": "https://www.unenouvelleenergie.fr/sur-rtl-david-lisnard-precise-son-projet-liberer-le-travail-sauver-notre-modele-social-et-restaurer-lautorite/",
+      "publishedAt": "2026-12-18"
+    },
+    "france-humaniste": {
+      "id": "actu-france-humaniste",
+      "title": "Projet France 2027, volet justice sociale",
+      "publisher": "La France humaniste",
+      "url": "https://lafrancehumaniste.fr/programme/justice-sociale.html",
+      "publishedAt": null
+    },
+    "les-patriotes": {
+      "id": "actu-les-patriotes",
+      "title": "Projet pour la France, version 2026",
+      "publisher": "Les Patriotes",
+      "url": "https://les-patriotes.fr/projetpourlafrance/",
+      "publishedAt": null
+    },
+    "resistons": {
+      "id": "actu-resistons",
+      "title": "Panorama des candidatures et intentions pour 2027",
+      "publisher": "TF1 Info",
+      "url": "https://www.tf1info.fr/politique/election-presidentielle-2027-liste-des-candidats-deja-declares-2447104.html",
+      "publishedAt": null
+    },
+    "nous-france": {
+      "id": "actu-nous-france",
+      "title": "Entretien de Xavier Bertrand à La Voix du Nord",
+      "publisher": "Nous France",
+      "url": "https://www.nousfrance.fr/2026/12/etre-le-candidat-de-plus-aujourdhui-ce-serait-une-erreur-pourquoi-xavier-bertrand-attend-son-heure-pour-se-declarer-a-la-presidentielle-la-voix-du-nord/",
+      "publishedAt": null
+    }
+  },
+  "electionNotice": "Le ministère de l’Intérieur annonce les 18 avril et 2 mai 2027. Une modification du calendrier reste en discussion au 19 décembre. Le Conseil constitutionnel arrêtera la liste officielle des candidats après vérification des conditions, dont les 500 présentations d’élus.",
+  "campaigns": {
+    "lfi": {
+      "source": "coalition",
+      "summary": "Jean-Luc Mélenchon est candidat. Les Écologistes ont approuvé un accord avec LFI le 13 décembre 2026. Les adhérents de L’Après ont à leur tour annoncé leur soutien le 17 décembre."
+    },
+    "ps": {
+      "source": "cazeneuve",
+      "summary": "Raphaël Glucksmann, désigné le 11 octobre 2026 et soutenu par le PS et Place publique, a lancé sa campagne le 6 décembre. Bernard Cazeneuve lui a apporté son soutien le 18 décembre, tout en conservant ses propres positions.",
+      "notes": [
+        "Olivier Faure dirige le PS. Raphaël Glucksmann porte la candidature soutenue par le parti.",
+        "Les fiches distinguent le Projet socialiste 2026 et les annonces de campagne."
+      ]
+    },
+    "place-publique": {
+      "source": "cazeneuve",
+      "summary": "Raphaël Glucksmann, désigné le 11 octobre 2026 et soutenu par le PS et Place publique, a lancé sa campagne le 6 décembre. Bernard Cazeneuve lui a apporté son soutien le 18 décembre, tout en conservant ses propres positions."
+    },
+    "pcf": {
+      "source": "pcf",
+      "summary": "Les adhérents du PCF ont choisi Fabien Roussel le 6 septembre 2026. En décembre, il a précisé ses propositions sur les salaires et les factures d’énergie.",
+      "unknowns": [
+        "Ces mesures ne constituent pas un programme complet et chiffré."
+      ],
+      "proposals": [
+        {
+          "id": "pcf-salaires",
+          "theme": "Travail",
+          "title": "Indexer les salaires sur les prix",
+          "summary": "Faire évoluer les salaires avec le coût de la vie.",
+          "detail": "Fabien Roussel propose aussi de revaloriser les pensions. Cette intervention ne précise pas à quelle fréquence les salaires seraient ajustés.",
+          "context": "Entretien de campagne sur RMC, repris par le PCF le 1er décembre 2026."
+        },
+        {
+          "id": "pcf-factures",
+          "theme": "Énergie",
+          "title": "Réduire les factures de gaz et d’électricité",
+          "summary": "Le candidat propose une baisse de 30 %.",
+          "detail": "Le chiffre correspond à un objectif de campagne. Le montant de la baisse par ménage et son financement restent à préciser.",
+          "context": "Entretien de campagne sur RMC du 1er décembre 2026."
+        }
+      ],
+      "notes": [
+        "Les positions du PCF sur l’énergie et le climat sont complétées par les annonces de campagne de Fabien Roussel en décembre 2026."
+      ]
+    },
+    "horizons": {
+      "source": "hor",
+      "summary": "Édouard Philippe est candidat pour Horizons. Son programme de campagne comporte notamment un volet sur l’accès aux soins, mis à jour le 30 novembre 2026.",
+      "unknowns": [
+        "Les propositions de campagne peuvent encore évoluer."
+      ],
+      "proposals": [
+        {
+          "id": "hor-soins",
+          "theme": "Santé",
+          "title": "Organiser des consultations dans les zones sous-dotées",
+          "summary": "Chaque médecin consacrerait au moins une semaine par an à un secteur qui manque de soignants.",
+          "detail": "Les consultations ou gardes auraient lieu près du lieu d’exercice du médecin. Le candidat envisage aussi de réguler les installations en cas d’échec des négociations avec la profession.",
+          "context": "Programme présidentiel 2027, volet santé du 30 novembre 2026."
+        }
+      ],
+      "notes": [
+        "Christophe Béchu assure la direction du mouvement depuis le 1er octobre 2026 en tant que secrétaire général. Édouard Philippe mène la campagne présidentielle."
+      ]
+    },
+    "lutte-ouvriere": {
+      "source": "lo",
+      "summary": "Nathalie Arthaud porte la candidature de Lutte ouvrière. Le parti a notamment annoncé une réunion publique pour le 11 décembre 2026 à Bourg-en-Bresse."
+    },
+    "npa-revolutionnaires": {
+      "source": "npar",
+      "summary": "Le NPA Révolutionnaires présente Selma Labib. Elle est intervenue avec Gaël Quirante au meeting de lancement de la campagne à Paris le 28 novembre 2026."
+    },
+    "npa-anticapitaliste": {
+      "source": "npaa",
+      "summary": "Le NPA – L’Anticapitaliste soutient la candidature de Jean-Luc Mélenchon. Le 15 décembre 2026, il a publié une tribune appelant à une campagne commune.",
+      "notes": [
+        "Les propositions du NPA ne sont pas nécessairement reprises dans le programme du candidat soutenu."
+      ]
+    },
+    "revolution-permanente": {
+      "source": "rp",
+      "summary": "Anasse Kazib mène la campagne de Révolution permanente. En décembre, le mouvement a annoncé un comité de campagne destiné aux professionnels des médias."
+    },
+    "renaissance": {
+      "source": "primaire",
+      "summary": "Gabriel Attal a présenté 74 engagements le 2 décembre 2026. Le 14 décembre, il a maintenu sa candidature en estimant que la primaire de la droite et du centre ne se tiendrait pas."
+    },
+    "lr": {
+      "source": "primaire",
+      "summary": "Désigné par les adhérents LR, Bruno Retailleau a proposé une primaire les 31 janvier et 7 février 2027. Ces dates ne sont pas confirmées. Le 14 décembre, Gabriel Attal a dit ne plus croire à cette primaire."
+    },
+    "modem": {
+      "source": "modem",
+      "summary": "François Bayrou a écarté sa propre candidature en juin 2026 et défend une désignation commune au centre. Les sources consultées ne permettent pas d’attribuer au MoDem un soutien définitif.",
+      "notes": [
+        "Les priorités du parti et ses propositions budgétaires pour 2026 sont présentées avec leurs dates."
+      ]
+    },
+    "udi": {
+      "source": "udi",
+      "summary": "L’UDI souhaite rassembler le centre et la droite. Le 27 novembre, son président Hervé Marseille a proposé d’avancer les deux tours aux 11 et 25 avril. Cette proposition ne fixe pas le calendrier officiel."
+    },
+    "rn": {
+      "source": "cassation",
+      "summary": "Marine Le Pen a annoncé sa candidature. Le 16 décembre 2026, la Cour de cassation a décidé de ne pas transmettre les questions prioritaires de constitutionnalité au Conseil constitutionnel. L’examen des pourvois est prévu le 4 mars 2027. La candidature reste soumise à la vérification des conditions d’éligibilité."
+    },
+    "udr": {
+      "source": "udr",
+      "summary": "Éric Ciotti, président de l’UDR, a annoncé le 5 septembre 2026 à Levens son soutien à Marine Le Pen. Il ne s’agit pas du retrait d’une candidature personnelle.",
+      "status": "support",
+      "people": [
+        {
+          "name": "Marine Le Pen",
+          "status": "Candidate soutenue par Éric Ciotti",
+          "sourceIds": [
+            "actu-udr"
+          ]
+        }
+      ]
+    },
+    "reconquete": {
+      "source": "rec",
+      "summary": "Éric Zemmour a confirmé le 10 novembre 2026 sa candidature à la présidentielle. Sarah Knafo figure dans la direction de Reconquête."
+    },
+    "dlf": {
+      "source": "dlf",
+      "summary": "Nicolas Dupont-Aignan est candidat pour Debout la France. Son parti a annoncé pour le 12 novembre 2026 la présentation de son projet économique et financier."
+    },
+    "upr": {
+      "source": "upr",
+      "summary": "François Asselineau a lancé sa campagne le 21 mars 2026. Au 19 décembre, l’UPR présente son programme 2027 comme étant en préparation. Les programmes précédents restent accessibles en archives.",
+      "notes": [
+        "Les archives de 2022 permettent de consulter les positions défendues lors de la campagne précédente."
+      ]
+    },
+    "nouvelle-energie": {
+      "source": "nouvelle-energie",
+      "summary": "Après son premier meeting de campagne à Lyon, David Lisnard a précisé ses propositions sur les salaires, les retraites et le système de santé le 15 décembre 2026.",
+      "proposals": [
+        {
+          "id": "ne-retraites",
+          "theme": "Retraites",
+          "title": "Ajouter une part de capitalisation aux retraites",
+          "summary": "Une partie de la retraite serait financée par une épargne accumulée au fil de la carrière.",
+          "detail": "David Lisnard défend un complément au système actuel. Les modalités de transition et la répartition des cotisations restent à préciser dans cet entretien.",
+          "context": "Entretien sur RTL le 15 décembre 2026, publié par Nouvelle Énergie le 18 décembre."
+        },
+        {
+          "id": "ne-cotisations",
+          "theme": "Travail",
+          "title": "Baisser les cotisations pour augmenter le salaire net",
+          "summary": "Le candidat veut réduire l’écart entre la rémunération brute et la somme reçue par le salarié.",
+          "detail": "L’effet sur chaque fiche de paie dépendrait notamment des cotisations concernées et des taux retenus.",
+          "context": "Entretien sur RTL du 15 décembre 2026."
+        }
+      ]
+    },
+    "france-humaniste": {
+      "source": "france-humaniste",
+      "summary": "Dominique de Villepin a annoncé sa candidature le 20 novembre 2026. Le Projet France 2027 comprend notamment un volet de vingt propositions sur le travail, les solidarités et la santé.",
+      "proposals": [
+        {
+          "id": "lfh-equipes",
+          "theme": "Santé",
+          "title": "Développer les équipes mobiles de santé",
+          "summary": "Faciliter l’accès aux consultations en rapprochant les soignants des patients.",
+          "detail": "Dominique de Villepin propose d’associer des équipes qui se déplacent à un réseau plus dense de maisons de santé.",
+          "context": "Projet France 2027, justice sociale, axe 4."
+        },
+        {
+          "id": "lfh-smic",
+          "theme": "Travail",
+          "title": "Confier la revalorisation annuelle du SMIC aux partenaires sociaux",
+          "summary": "Donner aux organisations syndicales et patronales la responsabilité de cette décision annuelle.",
+          "detail": "Le projet prévoit aussi une négociation avant les grandes réformes sociales. La mesure ne définit pas à elle seule le montant futur du salaire minimum.",
+          "context": "Projet France 2027, justice sociale, démocratie sociale."
+        }
+      ]
+    },
+    "les-patriotes": {
+      "source": "les-patriotes",
+      "summary": "Florian Philippot a annoncé sa candidature en mai 2026 tout en évoquant la possibilité de se retirer pour un autre candidat souverainiste. Le mouvement présente la deuxième version de son projet de 2026 pour préparer 2027.",
+      "proposals": []
+    },
+    "resistons": {
+      "source": "resistons",
+      "summary": "Après deux candidatures en 2017 et 2022, Jean Lassalle a lancé une collecte à l’été 2026 pour financer une troisième campagne. La fiche distingue cette démarche d’une candidature officiellement validée.",
+      "proposals": []
+    },
+    "nous-france": {
+      "source": "nous-france",
+      "summary": "Dans un entretien du 7 décembre 2026, Xavier Bertrand dit vouloir se déclarer en janvier 2027. Cette intention reste distincte de la candidature de Bruno Retailleau, désigné par Les Républicains.",
+      "proposals": []
+    }
+  },
+  "revision": 3
+}

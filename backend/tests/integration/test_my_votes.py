@@ -25,6 +25,7 @@ def test_my_votes_requires_login_and_never_exposes_another_users_choice(
     session.add(law)
     session.commit()
     session.refresh(law)
+    assert auth_user.put("/me/consents/opinions", json={"granted": True, "version": "2026-12-18"}).status_code == 200
     assert auth_user.put(
         f"/law/{law.id}/my-vote", json={"position": "pour"}
     ).status_code == 200
@@ -70,6 +71,21 @@ def test_my_votes_requires_login_and_never_exposes_another_users_choice(
         }
     ]
 
+    page = auth_user.get("/me/votes?overview=true&limit=1&offset=1")
+    assert page.json() == {"items": [], "total": 1, "with_results": 1, "has_undated": False}
+    stamp = mine.json()[0]["voted_at"]
+    if "+" not in stamp and not stamp.endswith("Z"):
+        stamp += "Z"
+    for key, count in [("since", 1), ("until", 0)]:
+        result = auth_user.get("/me/votes", params={"overview": True, key: stamp})
+        assert result.json()["total"] == len(result.json()["items"]) == count
+    assert auth_user.get("/me/votes", params={"since": stamp, "until": stamp}).status_code == 422
+    law.stage = "adoption_49_3"
+    session.add(law)
+    session.commit()
+    historic = auth_user.get("/me/votes?overview=true").json()
+    assert historic["with_results"] == 0 and historic["items"][0]["assembly"] is None
+
     other = User(
         username="other",
         email="other@test.com",
@@ -83,5 +99,6 @@ def test_my_votes_requires_login_and_never_exposes_another_users_choice(
         {"user_id": other.id}
     )
     assert client.get("/me/votes").json() == []
+    assert client.get("/me/votes?overview=true").json()["total"] == 0
     client.headers.clear()
     assert client.get("/me/votes").status_code == 401

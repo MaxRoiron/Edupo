@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../models/law.dart';
 import 'api_config.dart';
 import 'api_service.dart';
+import 'public_cache.dart';
 
 /// Small public-data cache: instant tab revisits, always revalidated online.
 class LawFeedCache {
@@ -47,22 +48,30 @@ class LawFeedController extends ChangeNotifier {
   String query = '';
   bool loading = true;
   bool loadingMore = false;
-  bool syncing = false;
+
   bool hasMore = false;
   bool updatesAvailable = false;
+  bool partialFeed = false;
   String? error;
-  String? syncWarning;
-  int _version = 0;
-  bool _disposed = false;
-  Future<void>? _latestLoad;
-  Future<void>? _synchronization;
 
-  Future<void> refresh({bool sync = false, bool preservePosition = false}) {
+  int _version = 0;
+  // The API offset counts raw rows, including texts moved between sections.
+  int _nextOffset = 0;
+  bool _disposed = false;
+  DateTime? _lastRead;
+
+  Future<void> resume() async {
+    if (loading || loadingMore) return;
+    if (_lastRead != null &&
+        DateTime.now().difference(_lastRead!) < const Duration(minutes: 1)) {
+      return;
+    }
+    await refresh(preservePosition: true);
+  }
+
+  Future<void> refresh({bool preservePosition = false}) {
     if (!preservePosition) updatesAvailable = false;
-    final load = _load(preservePosition: preservePosition);
-    _latestLoad = load;
-    if (sync) unawaited(synchronize());
-    return load;
+    return _load(preservePosition: preservePosition);
   }
 
   Future<void> select({String? group, String? query}) {
@@ -74,15 +83,34 @@ class LawFeedController extends ChangeNotifier {
     this.group = nextGroup;
     this.query = nextQuery;
     laws = _cache.read(this.group, this.query) ?? const [];
-    hasMore = laws.length == pageSize;
+    _nextOffset = 0;
+    hasMore = false;
     return refresh();
   }
 
   Future<void> loadMore() {
     if (loading || loadingMore || !hasMore) return Future.value();
-    final load = _load(more: true);
-    _latestLoad = load;
-    return load;
+    return _load(more: true);
+  }
+
+  Future<void> _restore(PublicCache file, int version) async {
+    final data = await file.read();
+    if (_disposed ||
+        version != _version ||
+        !loading ||
+        laws.isNotEmpty ||
+        data is! List) {
+      return;
+    }
+    try {
+      laws = data
+          .map((item) => Law.fromJson(Map<String, dynamic>.from(item)))
+          .where((law) => group != 'pending' || law.isPending)
+          .toList();
+      notifyListeners();
+    } catch (_) {
+      // Discard an incompatible snapshot.
+    }
   }
 
   static Object _snapshot(Law law) => (
@@ -90,10 +118,15 @@ class LawFeedController extends ChangeNotifier {
     law.title,
     law.description,
     law.status,
+    law.stage,
+    law.stageDate,
+    law.scheduledEvent,
+    law.scheduledDate,
     law.category,
     law.voteDate,
     law.publishedAt,
     law.scrutinId,
+    law.readings.join(),
     law.sourceUrl,
     law.officialTitle,
     law.descriptionSourceUrl,
@@ -103,7 +136,7 @@ class LawFeedController extends ChangeNotifier {
     final version = ++_version;
     final requestedGroup = group;
     final requestedQuery = query;
-    final offset = more ? laws.length : 0;
+    final offset = more ? _nextOffset : 0;
     if (!more && laws.isEmpty) {
       laws = _cache.read(group, query) ?? const [];
     }
@@ -111,6 +144,14 @@ class LawFeedController extends ChangeNotifier {
     loading = !more;
     loadingMore = more;
     notifyListeners();
+    final disk = switch (group) {
+      'voted' => PublicCache.voted,
+      'ordinances' => PublicCache.ordinances,
+      _ => PublicCache.pending,
+    };
+    if (!more && query.isEmpty && laws.isEmpty) {
+      unawaited(_restore(disk, version));
+    }
     try {
       final response = await ApiService.getAllLaws(
         group: requestedGroup,
@@ -120,12 +161,15 @@ class LawFeedController extends ChangeNotifier {
       );
       if (_disposed || version != _version) return;
       if (!response.success) {
-        error = response.message;
+        error = laws.isEmpty
+            ? response.message
+            : 'Actualisation impossible. Les textes affichés peuvent être anciens.';
         return;
       }
-      final items = (response.data!['list'] as List)
-          .map((item) => Law.fromJson(Map<String, dynamic>.from(item)))
-          .toList(growable: false);
+      final raw = (response.data!['list'] as List).cast<Map<String, dynamic>>();
+      partialFeed = response.partialFeed || (more && partialFeed);
+      final rows = raw;
+      final items = rows.map(Law.fromJson).toList(growable: false);
       if (more) {
         final ids = laws.map((law) => law.id).toSet();
         laws = List.unmodifiable([
@@ -133,22 +177,29 @@ class LawFeedController extends ChangeNotifier {
           ...items.where((law) => ids.add(law.id)),
         ]);
       } else {
+        _lastRead = DateTime.now();
         _cache.write(requestedGroup, requestedQuery, items);
+        if (requestedQuery.isEmpty) {
+          unawaited(disk.write(rows));
+        }
         // Resuming the app must read the database even when the server's
         // scraper cache is fresh. Do not replace a list being browsed.
         if (preservePosition &&
-            (laws.length > pageSize || !_canApplyUpdate())) {
-          if (!listEquals(
-            laws.take(pageSize).map(_snapshot).toList(),
-            items.map(_snapshot).toList(),
-          )) {
+            (_nextOffset > pageSize || !_canApplyUpdate())) {
+          if (laws.length < items.length ||
+              (_nextOffset <= pageSize && laws.length != items.length) ||
+              !listEquals(
+                laws.take(items.length).map(_snapshot).toList(),
+                items.map(_snapshot).toList(),
+              )) {
             updatesAvailable = true;
           }
           return;
         }
         laws = List.unmodifiable(items);
       }
-      hasMore = items.length == pageSize;
+      _nextOffset = offset + raw.length;
+      hasMore = raw.length == pageSize;
     } catch (_) {
       if (!_disposed && version == _version) {
         error = 'Les données reçues sont invalides. Réessayez.';
@@ -156,42 +207,6 @@ class LawFeedController extends ChangeNotifier {
     } finally {
       if (!_disposed && version == _version) {
         loading = loadingMore = false;
-        notifyListeners();
-      }
-    }
-  }
-
-  Future<void> synchronize() =>
-      _synchronization ??= _synchronize().whenComplete(() {
-        _synchronization = null;
-      });
-
-  Future<void> _synchronize() async {
-    syncing = true;
-    notifyListeners();
-    try {
-      final update = await ApiService.synchronizeLaws();
-      if (_disposed) return;
-      syncWarning = update.success ? null : update.message;
-      final status = update.data?['status'];
-      final changed =
-          (update.success || status == 'partial') &&
-          status != 'disabled' &&
-          update.data?['not_modified'] != true &&
-          (status != 'cached' || laws.isEmpty);
-      if (changed) {
-        // Do not reuse an HTTP read that started before the import committed.
-        await _latestLoad;
-        if (_disposed) return;
-        if (laws.length <= pageSize && _canApplyUpdate()) {
-          await refresh();
-        } else {
-          updatesAvailable = true;
-        }
-      }
-    } finally {
-      if (!_disposed) {
-        syncing = false;
         notifyListeners();
       }
     }

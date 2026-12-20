@@ -15,7 +15,8 @@ from app.core.config import settings
 from app.core.database import engine
 from .model import LawSyncState
 from .repository import persist_records
-from .sources import merge_rss, parse_dossiers, parse_rss, parse_scrutins
+from .decisions import complete_decisions
+from .sources import PARIS, apply_agenda, merge_rss, parse_dossiers, parse_rss, parse_scrutins
 from .scraper import source_urls
 
 
@@ -23,9 +24,11 @@ def reprocess_committed_cache(refresh_rss: bool = False) -> dict:
     folder = Path(settings.LAW_SOURCE_CACHE_DIR)
     with Session(engine) as session:
         contents = {}
-        for name in ("dossiers", "scrutins", "rss"):
+        for name in ("dossiers", "scrutins", "rss", "agenda"):
             path = folder / f"{settings.LAW_LEGISLATURE}-{name}"
             state = session.get(LawSyncState, name)
+            if name == "agenda" and state is None:
+                continue
             if not path.exists() or state is None:
                 raise RuntimeError(f"Snapshot officiel non disponible : {name}")
             content = path.read_bytes()
@@ -50,6 +53,7 @@ def reprocess_committed_cache(refresh_rss: bool = False) -> dict:
         parse_scrutins(
             contents["scrutins"], records, references, settings.LAW_LEGISLATURE
         )
+        complete_decisions(records, folder, offline=True)
         rss = parse_rss(contents["rss"])
         links = {}
         for entry in rss:
@@ -58,6 +62,8 @@ def reprocess_committed_cache(refresh_rss: bool = False) -> dict:
             )
             links[entry.key] = set(path.read_text().splitlines()) if path.exists() else set()
         merge_rss(records, rss, links)
+        if "agenda" in contents:
+            apply_agenda(contents["agenda"], records, datetime.now(PARIS).date())
         result = persist_records(session, records, datetime.now(timezone.utc))
         if rss_response is not None:
             state = session.get(LawSyncState, "rss")

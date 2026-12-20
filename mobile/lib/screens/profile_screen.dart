@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../widgets/civic_alert.dart';
 import '../services/api_service.dart';
+import 'privacy_screen.dart';
 import '../services/auth_service.dart';
 import '../theme/civic_theme.dart';
 import '../widgets/civic_components.dart';
@@ -8,6 +10,7 @@ import 'account_edit_screen.dart';
 import 'login_screen.dart';
 import 'register_screen.dart';
 import 'admin_users_screen.dart';
+import 'political_watch_screen.dart';
 import 'my_votes_screen.dart';
 import 'saved_laws_screen.dart';
 
@@ -126,32 +129,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
     );
     if (saved == true && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Informations enregistrées.')),
-      );
+      CivicAlert.success(context, 'Informations enregistrées.');
       unawaited(_load());
     }
   }
 
   Future<void> _logout() async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text('À bientôt.', style: Civic.heading(25)),
-        content: const Text('Voulez-vous vous déconnecter de votre compte ?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Annuler'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Se déconnecter'),
-          ),
-        ],
-      ),
+    final confirmed = await CivicAlert.show(
+      context,
+      title: 'À bientôt.',
+      message: 'Voulez-vous vous déconnecter de votre compte ?',
+      icon: Icons.logout_rounded,
+      action: 'Se déconnecter',
     );
-    if (confirmed != true || !mounted) return;
+    if (!confirmed || !mounted) return;
     setState(() => _loggingOut = true);
     await AuthService.deleteToken();
     if (!mounted) return;
@@ -305,6 +296,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
       ),
     ),
+    const LegalLink(),
   ];
 
   List<Widget> _profile() {
@@ -458,6 +450,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
       const SizedBox(height: 28),
       if (_user!['role'] == 'admin') ...[
         CivicButton(
+          label: 'Veille politique',
+          secondary: true,
+          icon: Icons.newspaper_rounded,
+          onPressed: () => Navigator.of(context).push(
+            CivicPageRoute(
+              context: context,
+              builder: (_) => const PoliticalWatchScreen(),
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        CivicButton(
           label: 'Administration',
           secondary: true,
           icon: Icons.admin_panel_settings_outlined,
@@ -467,6 +471,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         const SizedBox(height: 12),
       ],
+      CivicButton(
+        label: 'Mes données et confidentialité',
+        secondary: true,
+        icon: Icons.privacy_tip_outlined,
+        onPressed: () => Navigator.of(context).push(
+          CivicPageRoute(
+            context: context,
+            builder: (_) => PrivacyScreen(admin: _user?['role'] == 'admin'),
+          ),
+        ),
+      ),
+      const SizedBox(height: 12),
       CivicButton(
         label: 'Se déconnecter',
         secondary: true,

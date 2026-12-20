@@ -296,7 +296,7 @@
         "B": "577"
       },
       "correct": "A",
-      "explanation": "Le Sénat compte 348 sénateurs, contre 577 députés à l’Assemblée."
+      "explanation": "Le Sénat compte 348 sièges. Le 27 septembre 2026, les grands électeurs en ont renouvelé 178."
     }
   },
   {
@@ -558,7 +558,7 @@
         "B": "L’article 16"
       },
       "correct": "A",
-      "explanation": "Le texte est considéré comme adopté si aucune motion de censure n’est votée.",
+      "explanation": "Le 18 décembre 2026, après le rejet des motions de censure, les budgets de l’État et de la Sécurité sociale pour 2027 ont été adoptés sans vote direct sur les textes.",
       "source": "Constitution du 4 octobre 1958, art. 49"
     }
   },

@@ -77,7 +77,7 @@ class PoliticianDetailScreen extends StatelessWidget {
   );
 
   Widget _person(BuildContext context, PoliticalPerson person) {
-    final portrait = politicalPortraits[person.name];
+    final portrait = person.portrait ?? politicalPortraits[person.name];
     final largeText = MediaQuery.textScalerOf(context).scale(14) > 20;
     return PoliticalPanel(
       child: Column(
@@ -154,65 +154,68 @@ class PoliticianDetailScreen extends StatelessWidget {
         ),
         child: portrait == null
             ? fallback()
-            : Image.asset(
-                portrait.asset,
+            : Image(
+                image: ResizeImage(portrait.image, width: 240),
                 key: ValueKey('portrait-image-${person.name}'),
                 fit: BoxFit.cover,
-                cacheWidth: 240,
+
                 errorBuilder: (context, error, stackTrace) => fallback(),
               ),
       ),
     );
   }
 
-  void _photoCredit(
-    BuildContext context,
-    PoliticalPortrait portrait,
-  ) => showModalBottomSheet<void>(
-    context: context,
-    useSafeArea: true,
-    showDragHandle: true,
-    backgroundColor: Civic.paper,
-    builder: (context) => Padding(
-      padding: const EdgeInsets.fromLTRB(22, 4, 22, 26),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+  void _photoCredit(BuildContext context, PoliticalPortrait portrait) =>
+      showModalBottomSheet<void>(
+        context: context,
+        useSafeArea: true,
+        showDragHandle: true,
+        backgroundColor: Civic.paper,
+        builder: (context) => Padding(
+          padding: const EdgeInsets.fromLTRB(22, 4, 22, 26),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: Text('Crédit photo', style: Civic.heading(24))),
-              IconButton(
-                tooltip: 'Fermer le crédit photo',
-                onPressed: () => Navigator.pop(context),
-                icon: const Icon(Icons.close_rounded),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text('Crédit photo', style: Civic.heading(24)),
+                  ),
+                  IconButton(
+                    tooltip: 'Fermer le crédit photo',
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+                ],
               ),
+              const SizedBox(height: 14),
+              Text('Auteur : ${portrait.author}'),
+              const SizedBox(height: 7),
+              Text('Licence : ${portrait.license}'),
+              const SizedBox(height: 7),
+              Text(
+                Uri.parse(portrait.sourceUrl).host == 'commons.wikimedia.org'
+                    ? 'Image Wikimedia Commons recadrée à l’affichage.'
+                    : 'Portrait publié par le parti et recadré à l’affichage.',
+                style: const TextStyle(color: Civic.muted, fontSize: 12),
+              ),
+              const SizedBox(height: 12),
+              TextButton.icon(
+                onPressed: () =>
+                    openPoliticalSource(context, portrait.sourceUrl),
+                icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                label: const Text('Voir la photo et sa source'),
+              ),
+              if (portrait.licenseUrl.isNotEmpty)
+                TextButton.icon(
+                  onPressed: () =>
+                      openPoliticalSource(context, portrait.licenseUrl),
+                  icon: const Icon(Icons.article_outlined, size: 18),
+                  label: const Text('Lire la licence'),
+                ),
             ],
           ),
-          const SizedBox(height: 14),
-          Text('Auteur : ${portrait.author}'),
-          const SizedBox(height: 7),
-          Text('Licence : ${portrait.license}'),
-          const SizedBox(height: 7),
-          const Text(
-            'Miniature Wikimedia Commons ; affichage recadré dans la fiche.',
-            style: TextStyle(color: Civic.muted, fontSize: 12),
-          ),
-          const SizedBox(height: 12),
-          TextButton.icon(
-            onPressed: () => openPoliticalSource(context, portrait.sourceUrl),
-            icon: const Icon(Icons.open_in_new_rounded, size: 18),
-            label: const Text('Voir la photo et sa source'),
-          ),
-          if (portrait.licenseUrl.isNotEmpty)
-            TextButton.icon(
-              onPressed: () =>
-                  openPoliticalSource(context, portrait.licenseUrl),
-              icon: const Icon(Icons.article_outlined, size: 18),
-              label: const Text('Lire la licence'),
-            ),
-        ],
-      ),
-    ),
-  );
+        ),
+      );
 }

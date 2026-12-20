@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import '../widgets/civic_alert.dart';
 
 import '../models/law.dart';
 import '../services/api_service.dart';
+import 'sign_in_prompt.dart';
 import '../theme/civic_theme.dart';
 import '../widgets/civic_components.dart';
 import 'law_detail_screen.dart';
@@ -26,18 +28,27 @@ class _SavedLawsScreenState extends State<SavedLawsScreen> {
     _load();
   }
 
-  Future<void> _load() async {
+  bool _hasMore = false;
+  Future<void> _load({bool more = false}) async {
     final request = ++_request;
     setState(() {
       _loading = true;
       _error = null;
     });
-    final response = await ApiService.getSavedLaws(collection: _collection);
+    final response = await ApiService.getSavedLaws(
+      collection: _collection,
+      offset: more ? _laws.length : 0,
+    );
     if (!mounted || request != _request) return;
+    if (handlePrivateAccess(context, response)) return;
     setState(() {
       _loading = false;
       if (response.success) {
-        _laws = List<Map<String, dynamic>>.from(response.data?['list'] ?? []);
+        final page = List<Map<String, dynamic>>.from(
+          response.data?['list'] ?? [],
+        );
+        _hasMore = page.length == ApiService.pageSize;
+        _laws = more ? [..._laws, ...page] : page;
       } else {
         _error =
             response.message ?? 'Impossible de charger vos lois enregistrées.';
@@ -55,9 +66,7 @@ class _SavedLawsScreenState extends State<SavedLawsScreen> {
     final response = await ApiService.getLaw(item['law_id'].toString());
     if (!mounted) return;
     if (!response.success || response.data == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Cette fiche n’est pas disponible.')),
-      );
+      await CivicAlert.error(context, 'Cette fiche n’est pas disponible.');
       return;
     }
     await Navigator.of(context).push(
@@ -76,11 +85,13 @@ class _SavedLawsScreenState extends State<SavedLawsScreen> {
       archived: _collection == 'archives' ? false : null,
     );
     if (!mounted) return;
+    if (handlePrivateAccess(context, response)) return;
     if (response.success) {
       _load();
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(response.message ?? 'Modification impossible.')),
+      await CivicAlert.error(
+        context,
+        response.message ?? 'Modification impossible.',
       );
     }
   }
@@ -181,6 +192,11 @@ class _SavedLawsScreenState extends State<SavedLawsScreen> {
                             _empty()
                           else
                             ..._laws.map(_lawCard),
+                          if (_hasMore && !_loading && _error == null)
+                            TextButton(
+                              onPressed: () => _load(more: true),
+                              child: const Text('Afficher la suite'),
+                            ),
                         ],
                       ),
                     ),

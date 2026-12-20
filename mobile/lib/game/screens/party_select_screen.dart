@@ -35,7 +35,7 @@ class PartySelectScreen extends StatelessWidget {
           Flexible(
             child: Builder(
               builder: (context) => Text(
-                identity.position,
+                p.orientation ?? identity.position,
                 style: GameTheme.body(
                   13,
                   color: GameCardColors.of(context).muted,

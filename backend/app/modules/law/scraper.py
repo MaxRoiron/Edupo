@@ -16,6 +16,8 @@ from app.core.config import settings
 from app.core.database import engine
 from .model import Law, LawSyncState
 from .sources import (
+    PARIS,
+    apply_agenda,
     OfficialLinks,
     parse_dossiers,
     parse_scrutins,
@@ -26,6 +28,7 @@ from .sources import (
 from .text import clean_law_title  # compatibility for existing callers
 
 from .repository import persist_records
+from .decisions import complete_decisions
 
 logger = logging.getLogger(__name__)
 SYNC_LOCK = 0x45445550
@@ -33,7 +36,7 @@ SYNC_LOCK = 0x45445550
 PROCESSOR_VERSION = hashlib.sha256(
     b"".join(
         Path(__file__).with_name(name).read_bytes()
-        for name in ("text.py", "sources.py", "repository.py")
+        for name in ("text.py", "sources.py", "repository.py", "decisions.py", "scraper.py")
     )
 ).hexdigest()
 _task: asyncio.Task | None = None
@@ -43,6 +46,7 @@ def source_urls() -> dict[str, str]:
     base = f"https://data.assemblee-nationale.fr/static/openData/repository/{settings.LAW_LEGISLATURE}"
     return {
         "rss": "https://www.vie-publique.fr/lois-feeds.xml",
+        "agenda": base + "/vp/reunions/Agenda.json.zip",
         "dossiers": base + "/loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip",
         "scrutins": base + "/loi/scrutins/Scrutins.json.zip",
         "organes": base
@@ -64,7 +68,9 @@ def _download(name: str, url: str, state: dict) -> tuple[bytes, dict]:
     headers = {"User-Agent": "Edupo/1.0 (education citoyenne; official open data)"}
     # A slow trickle of bytes can otherwise evade httpx's per-read timeout and
     # hold the shared synchronization lock indefinitely.
-    deadline = time.monotonic() + max(90, settings.LAW_SYNC_TIMEOUT_SECONDS * 3)
+    # The roll-call archive contains every ballot and can take minutes.
+    minimum = 240 if name == "scrutins" else 90
+    deadline = time.monotonic() + max(minimum, settings.LAW_SYNC_TIMEOUT_SECONDS * 3)
     if committed_cache:
         if state.get("etag"):
             headers["If-None-Match"] = state["etag"]
@@ -75,7 +81,8 @@ def _download(name: str, url: str, state: dict) -> tuple[bytes, dict]:
             raise RuntimeError(f"{name}: téléchargement officiel trop lent")
         try:
             with httpx.Client(
-                timeout=settings.LAW_SYNC_TIMEOUT_SECONDS, follow_redirects=True
+                timeout=max(60, settings.LAW_SYNC_TIMEOUT_SECONDS) if name == "scrutins" else settings.LAW_SYNC_TIMEOUT_SECONDS,
+                follow_redirects=True
             ) as client:
                 with client.stream("GET", url, headers=headers) as response:
                     if response.status_code == 304:
@@ -145,6 +152,7 @@ def _rss_links(entry) -> tuple[str, set[str]]:
 
 def _sync_once(force: bool = False) -> dict:
     now = datetime.now(timezone.utc)
+    today = now.astimezone(PARIS).date()
     with engine.connect() as connection:
         postgres = connection.dialect.name == "postgresql"
         if (
@@ -224,6 +232,9 @@ def _sync_once(force: bool = False) -> dict:
                     and last.last_success_at
                     and last.error is None
                     and last.etag == PROCESSOR_VERSION
+                    # Calendar dates can expire even when the files do not change.
+                    and ("agenda" not in states or
+                         last.last_success_at.replace(tzinfo=timezone.utc).astimezone(PARIS).date() == today)
                     and all(
                         metadata.get("not_modified")
                         for metadata in response_headers.values()
@@ -264,14 +275,32 @@ def _sync_once(force: bool = False) -> dict:
                 records = {}
                 if "dossiers" in contents and "scrutins" in contents:
                     records, references = parse_dossiers(
-                        contents["dossiers"], settings.LAW_LEGISLATURE
+                        contents["dossiers"], settings.LAW_LEGISLATURE, today=today
                     )
+                    if not records:
+                        raise ValueError("Archive sans dossier législatif")
                     parse_scrutins(
                         contents["scrutins"],
                         records,
                         references,
                         settings.LAW_LEGISLATURE,
                     )
+                    if not any(r.scrutins for r in records.values()) and session.exec(
+                        select(Law.id).where(Law.source == "assemblee", Law.scrutin_id.is_not(None))
+                    ).first():
+                        raise ValueError("Archive sans scrutin législatif exploitable")
+                    missing = complete_decisions(records, Path(settings.LAW_SOURCE_CACHE_DIR))
+                    if missing:
+                        errors["decisions"] = f"{missing} décision(s) 49.3 à confirmer"
+                    elif "decisions" in states:
+                        response_headers["decisions"] = {}
+                    if "agenda" in contents:
+                        try:
+                            apply_agenda(contents["agenda"], records, today)
+                        except Exception:
+                            logger.exception("Agenda illisible")
+                            errors["agenda"] = "Agenda illisible, dates à confirmer"
+                            response_headers.pop("agenda", None)
                 if "rss" in contents:
                     rss = parse_rss(contents["rss"])
                     with ThreadPoolExecutor(max_workers=4) as executor:
@@ -377,12 +406,32 @@ async def synchronize_laws(force: bool = False) -> dict:
 
 
 async def periodic_law_scraper() -> None:
-    while True:
-        await synchronize_laws()
-        from .enrichment import backfill_official_motives
+    from . import refresh
+    from .enrichment import backfill_official_motives
 
-        await asyncio.to_thread(backfill_official_motives, 100)
-        await asyncio.sleep(settings.LAW_SYNC_INTERVAL_SECONDS)
+    due = 0.0
+    recover = True
+    while True:
+        stamp = None
+        try:
+            if settings.LAW_SYNC_DEDICATED:
+                stamp = await asyncio.to_thread(refresh.claim, recover)
+                recover = False
+            if stamp is not None or time.monotonic() >= due:
+                report = await synchronize_laws(force=stamp is not None)
+                if stamp is not None:
+                    await asyncio.to_thread(refresh.finish, stamp, report["status"])
+                    stamp = None
+                delay = settings.LAW_SYNC_INTERVAL_SECONDS
+                if report["status"] in {"failed", "partial"} or report.get("message"):
+                    delay = min(delay, max(900, settings.LAW_SYNC_COOLDOWN_SECONDS))
+                due = time.monotonic() + delay
+                await asyncio.to_thread(backfill_official_motives, 100)
+        except Exception:
+            logger.exception("Synchronisation interrompue, nouvel essai au prochain cycle")
+            recover = recover or stamp is not None
+            due = time.monotonic() + min(settings.LAW_SYNC_INTERVAL_SECONDS, 900)
+        await asyncio.sleep(max(1, min(30, due - time.monotonic())))
 
 
 async def scrape_and_sync_laws() -> dict:

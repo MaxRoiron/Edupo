@@ -5,7 +5,7 @@ from sqlmodel import Session
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 
-oauth2_sheme = OAuth2PasswordBearer(tokenUrl="/user/login")
+oauth2_sheme = OAuth2PasswordBearer(tokenUrl="/login")
 
 def get_current_user(token: str = Depends(oauth2_sheme), session: Session = Depends(get_session)) -> User:
     payload = decode_access_token(token=token)
@@ -13,5 +13,5 @@ def get_current_user(token: str = Depends(oauth2_sheme), session: Session = Depe
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
     user = get_user_by_id(session=session, id=payload.get("user_id"))
     if user is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found")
     return user

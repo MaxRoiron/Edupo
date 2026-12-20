@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-14",
-  "scope": "Panorama documentaire de formations françaises actives dans la préparation de 2027, incluant des candidatures annoncées, des soutiens et des partis sans candidat propre vérifié. Les formations sont classées par ordre alphabétique, sans classement de préférence. Le dossier ne constitue pas la liste officielle ni exhaustive des candidats. Édition du 14 décembre 2026. Chaque source indique sa date de vérification.",
-  "electionNotice": "Candidature annoncée ne signifie pas candidature validée. Le Conseil constitutionnel arrêtera la liste officielle après contrôle des conditions, dont au moins 500 présentations d’élus. Ce dossier ne constitue pas cette liste.",
+  "revision": 3,
+  "checkedAt": "2026-12-19",
+  "scope": "Panorama documentaire de formations françaises actives dans la préparation de 2027, incluant des candidatures annoncées, des soutiens et des partis sans candidat propre vérifié. Les formations sont classées par ordre alphabétique, sans classement de préférence. Le dossier ne constitue pas la liste officielle ni exhaustive des candidats. Chaque source indique sa date de vérification.",
+  "electionNotice": "Le ministère de l’Intérieur annonce les 18 avril et 2 mai 2027. Une modification du calendrier reste en discussion au 19 décembre. Le Conseil constitutionnel arrêtera la liste officielle des candidats après vérification des conditions, dont les 500 présentations d’élus.",
   "sources": [
     {
       "id": "rules-interior",
@@ -43,6 +44,22 @@
       "url": "https://cnccfp.fr/wp-content/uploads/2026/04/Guide-a-lusage-des-candidats-a-lelection-du-President-de-la-Republique.pdf",
       "publishedAt": "2026-03-26",
       "checkedAt": "2026-10-20"
+    },
+    {
+      "id": "actu-calendar",
+      "title": "Dates annoncées de la présidentielle de 2027",
+      "publisher": "Ministère de l’Intérieur",
+      "url": "https://www.elections.interieur.gouv.fr/scrutins/lelection-presidentielle",
+      "publishedAt": null,
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "actu-discussion",
+      "title": "Consultation des partis sur les dates de la présidentielle",
+      "publisher": "Le Monde",
+      "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/15/presidentielle-2027-emmanuel-macron-encore-un-peu-plus-sous-pression-pour-avancer-la-date-de-l-election_6821918_6205049.html",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-19"
     }
   ],
   "parties": [
@@ -58,19 +75,37 @@
           "role": "Coordinateur du mouvement",
           "sourceIds": [
             "lfi-organisation"
-          ]
+          ],
+          "personId": "manuel-bompard",
+          "portrait": {
+            "file": "manuel-bompard.jpg",
+            "version": "5f00d042856d9877",
+            "author": "SachaLintignat",
+            "license": "CC0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manuel_Bompard_Manifestation_Liban_(cropped).jpg"
+          }
         },
         {
           "name": "Jean-Luc Mélenchon",
           "role": "Fondateur et candidat à la présidentielle ; fonction distincte de la coordination du mouvement",
           "sourceIds": [
             "lfi-candidature"
-          ]
+          ],
+          "personId": "jean-luc-melenchon",
+          "portrait": {
+            "file": "jean-luc-melenchon.jpg",
+            "version": "c0a9cf3831770797",
+            "author": "jlm2017.fr",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg"
+          }
         }
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Jean-Luc Mélenchon est candidat pour LFI. Le 13 décembre, Les Écologistes ont confirmé leur soutien. L’accord de coalition fixe onze priorités communes.",
+        "summary": "Jean-Luc Mélenchon est candidat. Les Écologistes ont approuvé un accord avec LFI le 13 décembre 2026. Les adhérents de L’Après ont à leur tour annoncé leur soutien le 17 décembre.",
         "people": [
           {
             "name": "Jean-Luc Mélenchon",
@@ -78,7 +113,16 @@
             "sourceIds": [
               "lfi-candidature",
               "lfi-declaration-presse"
-            ]
+            ],
+            "personId": "jean-luc-melenchon",
+            "portrait": {
+              "file": "jean-luc-melenchon.jpg",
+              "version": "c0a9cf3831770797",
+              "author": "jlm2017.fr",
+              "license": "CC BY 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg"
+            }
           }
         ],
         "sourceIds": [
@@ -87,7 +131,8 @@
           "coalition-consultation",
           "lfi-edition",
           "coalition-resultat",
-          "coalition-priorites"
+          "coalition-priorites",
+          "actu-coalition"
         ]
       },
       "proposals": [
@@ -267,6 +312,14 @@
           "url": "https://www.lesecologistes.fr/posts/548xK1CZVif6lgjPDXeTBP/les-ecologistes-approuvent-l-accord-de-coalition-avec-la-france-insoumise",
           "publishedAt": "2026-12-13",
           "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "actu-coalition",
+          "title": "Soutien des adhérents de L’Après à Jean-Luc Mélenchon",
+          "publisher": "Le Monde",
+          "url": "https://www.lemonde.fr/politique/live/2026/12/17/en-direct-presidentielle-2027-le-point-sur-l-actualite-politique-en-fin-de-journee_6821351_823448.html",
+          "publishedAt": "2026-12-17",
+          "checkedAt": "2026-12-19"
         }
       ],
       "notes": [
@@ -274,7 +327,11 @@
         "Le PDF budgétaire indique expressément qu’il n’est pas le chiffrage complet du programme pluriannuel.",
         "Les anciens montants de SMIC des programmes 2022/2024 ne remplacent pas le montant annoncé dans le document d’octobre 2026."
       ],
-      "unknowns": []
+      "unknowns": [],
+      "identity": {
+        "position": "Gauche",
+        "color": "#D1271C"
+      }
     },
     {
       "id": "ps",
@@ -288,25 +345,44 @@
           "role": "Premier secrétaire",
           "sourceIds": [
             "ps-direction"
-          ]
+          ],
+          "personId": "olivier-faure",
+          "portrait": {
+            "file": "olivier-faure.png",
+            "version": "0d3934f43fe5e799",
+            "author": "KimiRaikkonen3",
+            "license": "Public domain",
+            "licenseUrl": "",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:OF_MATIGNON_-_MAXIME_CLAM_(cropped).png"
+          }
         }
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Raphaël Glucksmann, désigné lors de la primaire du 11 octobre et soutenu par le PS et Place publique, a lancé sa campagne à Paris le 6 décembre.",
+        "summary": "Raphaël Glucksmann, désigné le 11 octobre 2026 et soutenu par le PS et Place publique, a lancé sa campagne le 6 décembre. Bernard Cazeneuve lui a apporté son soutien le 18 décembre, tout en conservant ses propres positions.",
         "people": [
           {
             "name": "Raphaël Glucksmann",
             "status": "Candidat désigné à la primaire, soutenu par le PS et Place publique",
             "sourceIds": [
               "ps-primaire"
-            ]
+            ],
+            "personId": "raphael-glucksmann",
+            "portrait": {
+              "file": "raphael-glucksmann.jpg",
+              "version": "b23547dbc45207a4",
+              "author": "Harald Krichel",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rapha%C3%ABl_Glucksmann-1040795_(cropped).jpg"
+            }
           }
         ],
         "sourceIds": [
           "ps-primaire",
           "pp-resultat",
-          "discours-paris-dec"
+          "discours-paris-dec",
+          "actu-cazeneuve"
         ]
       },
       "proposals": [
@@ -422,15 +498,27 @@
           "url": "https://lcp.fr/actualites/presidentielle-2027-raphael-glucksmann-promet-la-proportionnelle-avant-de-dissoudre-l",
           "publishedAt": "2026-12-07",
           "checkedAt": "2026-12-12"
+        },
+        {
+          "id": "actu-cazeneuve",
+          "title": "Bernard Cazeneuve apporte son soutien à Raphaël Glucksmann",
+          "publisher": "Le Monde",
+          "url": "https://www.lemonde.fr/politique/video/2026/12/18/je-suis-la-pour-vous-aider-bernard-cazeneuve-annonce-son-soutien-a-raphael-glucksmann_6822831_823448.html",
+          "publishedAt": "2026-12-18",
+          "checkedAt": "2026-12-19"
         }
       ],
       "notes": [
-        "Olivier Faure dirige le PS ; il ne faut pas le présenter comme le candidat retenu après le 11 octobre.",
-        "Les mesures ci-dessus sont celles du Projet socialiste 2026, pas un programme final commun PS–Place publique vérifié."
+        "Olivier Faure dirige le PS. Raphaël Glucksmann porte la candidature soutenue par le parti.",
+        "Les fiches distinguent le Projet socialiste 2026 et les annonces de campagne."
       ],
       "unknowns": [
         "Arbitrages programmatiques définitifs de la campagne commune non établis par les sources consultées."
-      ]
+      ],
+      "identity": {
+        "position": "Gauche",
+        "color": "#F70059"
+      }
     },
     {
       "id": "ecologistes",
@@ -444,19 +532,37 @@
           "role": "Secrétaire nationale, réélue en avril 2025",
           "sourceIds": [
             "eco-direction"
-          ]
+          ],
+          "personId": "marine-tondelier",
+          "portrait": {
+            "file": "marine-tondelier.jpg",
+            "version": "46c465f345e023e8",
+            "author": "Selbymay",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Huma2023MarineTondelier_(cropped).jpg"
+          }
         }
       ],
       "election2027": {
         "status": "support",
-        "summary": "Les Écologistes soutiennent Jean-Luc Mélenchon. Le 13 décembre, les adhérents ont approuvé la coalition avec LFI par 67 % des suffrages exprimés, avec 75 % de participation.",
+        "summary": "Marine Tondelier a retiré sa candidature pour porter des priorités écologistes communes avec La France insoumise autour de Jean-Luc Mélenchon. Le 13 décembre 2026, les adhérents écologistes ont approuvé cet accord de coalition à 67 %.",
         "people": [
           {
             "name": "Jean-Luc Mélenchon",
             "status": "Candidat soutenu par Les Écologistes",
             "sourceIds": [
               "coalition-resultat"
-            ]
+            ],
+            "personId": "jean-luc-melenchon",
+            "portrait": {
+              "file": "jean-luc-melenchon.jpg",
+              "version": "c0a9cf3831770797",
+              "author": "jlm2017.fr",
+              "license": "CC BY 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg"
+            }
           }
         ],
         "sourceIds": [
@@ -464,8 +570,14 @@
           "eco-actualite-octobre",
           "coalition-consultation",
           "coalition-resultat",
-          "coalition-priorites"
-        ]
+          "coalition-priorites",
+          "eco-retrait"
+        ],
+        "withdrawal": {
+          "name": "Marine Tondelier",
+          "date": "2026-11-30",
+          "outcome": "Accord de coalition"
+        }
       },
       "proposals": [
         {
@@ -609,12 +721,24 @@
           "url": "https://www.lesecologistes.fr/posts/548xK1CZVif6lgjPDXeTBP/les-ecologistes-approuvent-l-accord-de-coalition-avec-la-france-insoumise",
           "publishedAt": "2026-12-13",
           "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eco-retrait",
+          "title": "Marine Tondelier retire sa candidature et annonce un accord avec La France insoumise",
+          "publisher": "LCP",
+          "url": "https://lcp.fr/actualites/presidentielle-2027-marine-tondelier-annonce-un-accord-avec-lfi-pour-faire-gagner-jean",
+          "publishedAt": "2026-11-30",
+          "checkedAt": "2026-12-19"
         }
       ],
       "notes": [
         "Le vote écarte la candidature autonome de Marine Tondelier. Les mesures du projet écologiste présentées ici ne figurent pas nécessairement parmi les onze priorités communes."
       ],
-      "unknowns": []
+      "unknowns": [],
+      "identity": {
+        "position": "Gauche",
+        "color": "#4BB166"
+      }
     },
     {
       "id": "pcf",
@@ -628,23 +752,42 @@
           "role": "Secrétaire national, réélu au congrès de juillet 2026",
           "sourceIds": [
             "pcf-direction"
-          ]
+          ],
+          "personId": "fabien-roussel",
+          "portrait": {
+            "file": "fabien-roussel.jpg",
+            "version": "fe2a705e1f4b2370",
+            "author": "Zouhair NAKARA",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roussel_Fabien_1.jpg"
+          }
         }
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Les adhérents du PCF ont désigné Fabien Roussel le 6 septembre 2026.",
+        "summary": "Les adhérents du PCF ont choisi Fabien Roussel le 6 septembre 2026. En décembre, il a précisé ses propositions sur les salaires et les factures d’énergie.",
         "people": [
           {
             "name": "Fabien Roussel",
             "status": "Candidat désigné par les adhérents",
             "sourceIds": [
               "pcf-candidature"
-            ]
+            ],
+            "personId": "fabien-roussel",
+            "portrait": {
+              "file": "fabien-roussel.jpg",
+              "version": "fe2a705e1f4b2370",
+              "author": "Zouhair NAKARA",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roussel_Fabien_1.jpg"
+            }
           }
         ],
         "sourceIds": [
-          "pcf-candidature"
+          "pcf-candidature",
+          "actu-pcf"
         ]
       },
       "proposals": [
@@ -690,6 +833,28 @@
           "context": "Propositions économiques pour le budget 2026, octobre 2025.",
           "sourceIds": [
             "pcf-budget2026"
+          ]
+        },
+        {
+          "id": "pcf-salaires",
+          "theme": "Travail",
+          "title": "Indexer les salaires sur les prix",
+          "summary": "Faire évoluer les salaires avec le coût de la vie.",
+          "detail": "Fabien Roussel propose aussi de revaloriser les pensions. Cette intervention ne précise pas à quelle fréquence les salaires seraient ajustés.",
+          "context": "Entretien de campagne sur RMC, repris par le PCF le 1er décembre 2026.",
+          "sourceIds": [
+            "actu-pcf"
+          ]
+        },
+        {
+          "id": "pcf-factures",
+          "theme": "Énergie",
+          "title": "Réduire les factures de gaz et d’électricité",
+          "summary": "Le candidat propose une baisse de 30 %.",
+          "detail": "Le chiffre correspond à un objectif de campagne. Le montant de la baisse par ménage et son financement restent à préciser.",
+          "context": "Entretien de campagne sur RMC du 1er décembre 2026.",
+          "sourceIds": [
+            "actu-pcf"
           ]
         }
       ],
@@ -741,14 +906,26 @@
           "url": "https://po.pcf.fr/wp-content/uploads/sites/40/2025/10/Commissioneconomiquebudget2026.pdf",
           "publishedAt": null,
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "actu-pcf",
+          "title": "Fabien Roussel sur les salaires, les prix et l’emploi",
+          "publisher": "PCF de la Marne",
+          "url": "https://marne.pcf.fr/videos/vie-chere-salaires-emploi-fabien-roussel-face-aux-grandes-gueules-sur-rmc/",
+          "publishedAt": "2026-12-01",
+          "checkedAt": "2026-12-19"
         }
       ],
       "notes": [
-        "Ces mesures proviennent de positions et documents du PCF antérieurs au 20 octobre ; elles ne sont pas présentées comme le programme présidentiel final de 2027."
+        "Les positions du PCF sur l’énergie et le climat sont complétées par les annonces de campagne de Fabien Roussel en décembre 2026."
       ],
       "unknowns": [
-        "Programme final complet de la campagne Roussel 2027 non vérifié ; site de campagne non accessible lors de cette recherche."
-      ]
+        "Ces mesures ne constituent pas un programme complet et chiffré."
+      ],
+      "identity": {
+        "position": "Gauche",
+        "color": "#EE1A26"
+      }
     },
     {
       "id": "place-publique",
@@ -762,19 +939,37 @@
           "role": "Co-président",
           "sourceIds": [
             "pp-direction"
-          ]
+          ],
+          "personId": "raphael-glucksmann",
+          "portrait": {
+            "file": "raphael-glucksmann.jpg",
+            "version": "b23547dbc45207a4",
+            "author": "Harald Krichel",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rapha%C3%ABl_Glucksmann-1040795_(cropped).jpg"
+          }
         },
         {
           "name": "Aurore Lalucq",
           "role": "Co-présidente",
           "sourceIds": [
             "pp-direction"
-          ]
+          ],
+          "personId": "aurore-lalucq",
+          "portrait": {
+            "file": "aurore-lalucq.jpg",
+            "version": "ad5f53a02cbada5a",
+            "author": "Marion Germa",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meeting_Benoit_Hamon_280816_-_Aurore_Lalucq_(cropped).jpg"
+          }
         }
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Raphaël Glucksmann, désigné lors de la primaire du 11 octobre et soutenu par le PS et Place publique, a lancé sa campagne à Paris le 6 décembre.",
+        "summary": "Raphaël Glucksmann, désigné le 11 octobre 2026 et soutenu par le PS et Place publique, a lancé sa campagne le 6 décembre. Bernard Cazeneuve lui a apporté son soutien le 18 décembre, tout en conservant ses propres positions.",
         "people": [
           {
             "name": "Raphaël Glucksmann",
@@ -782,13 +977,23 @@
             "sourceIds": [
               "pp-resultat",
               "pp-primaire-presse"
-            ]
+            ],
+            "personId": "raphael-glucksmann",
+            "portrait": {
+              "file": "raphael-glucksmann.jpg",
+              "version": "b23547dbc45207a4",
+              "author": "Harald Krichel",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rapha%C3%ABl_Glucksmann-1040795_(cropped).jpg"
+            }
           }
         ],
         "sourceIds": [
           "pp-resultat",
           "pp-primaire-presse",
-          "discours-paris-dec"
+          "discours-paris-dec",
+          "actu-cazeneuve"
         ]
       },
       "proposals": [
@@ -904,6 +1109,14 @@
           "url": "https://lcp.fr/actualites/presidentielle-2027-raphael-glucksmann-promet-la-proportionnelle-avant-de-dissoudre-l",
           "publishedAt": "2026-12-07",
           "checkedAt": "2026-12-12"
+        },
+        {
+          "id": "actu-cazeneuve",
+          "title": "Bernard Cazeneuve apporte son soutien à Raphaël Glucksmann",
+          "publisher": "Le Monde",
+          "url": "https://www.lemonde.fr/politique/video/2026/12/18/je-suis-la-pour-vous-aider-bernard-cazeneuve-annonce-son-soutien-a-raphael-glucksmann_6822831_823448.html",
+          "publishedAt": "2026-12-18",
+          "checkedAt": "2026-12-19"
         }
       ],
       "notes": [
@@ -912,7 +1125,11 @@
       ],
       "unknowns": [
         "Évolutions postérieures de la campagne et arbitrages définitifs avec le PS à suivre."
-      ]
+      ],
+      "identity": {
+        "position": "Centre gauche",
+        "color": "#FFF100"
+      }
     },
     {
       "id": "lutte-ouvriere",
@@ -926,12 +1143,21 @@
           "role": "Porte-parole ; ne pas assimiler ce rôle à une présidence du parti",
           "sourceIds": [
             "lo-porte-parole"
-          ]
+          ],
+          "personId": "nathalie-arthaud",
+          "portrait": {
+            "file": "nathalie-arthaud.jpg",
+            "version": "fcb90b4c061737b0",
+            "author": "Kokluts",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024.jpg"
+          }
         }
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Nathalie Arthaud porte la candidature de Lutte ouvrière en 2027.",
+        "summary": "Nathalie Arthaud porte la candidature de Lutte ouvrière. Le parti a notamment annoncé une réunion publique pour le 11 décembre 2026 à Bourg-en-Bresse.",
         "people": [
           {
             "name": "Nathalie Arthaud",
@@ -939,12 +1165,22 @@
             "sourceIds": [
               "lo-candidature",
               "lo-brochure2027"
-            ]
+            ],
+            "personId": "nathalie-arthaud",
+            "portrait": {
+              "file": "nathalie-arthaud.jpg",
+              "version": "fcb90b4c061737b0",
+              "author": "Kokluts",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024.jpg"
+            }
           }
         ],
         "sourceIds": [
           "lo-candidature",
-          "lo-brochure2027"
+          "lo-brochure2027",
+          "actu-lo"
         ]
       },
       "proposals": [
@@ -1017,6 +1253,14 @@
           "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure_caravane_2026-01_-_couleur.pdf",
           "publishedAt": null,
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "actu-lo",
+          "title": "Annonce d’une réunion publique de Nathalie Arthaud dans l’Ain",
+          "publisher": "Lutte ouvrière",
+          "url": "https://journal.lutte-ouvriere.org/portail/revue-de-presse/election-presidentielle-2027-nathalie-arthaud-reunion-publique-bourg-en-bresse-210338.html",
+          "publishedAt": "2026-12-02",
+          "checkedAt": "2026-12-19"
         }
       ],
       "notes": [
@@ -1024,7 +1268,11 @@
       ],
       "unknowns": [
         "Validation légale de la candidature non encore acquise."
-      ]
+      ],
+      "identity": {
+        "position": "Extrême gauche",
+        "color": "#CC0000"
+      }
     },
     {
       "id": "npa-revolutionnaires",
@@ -1039,30 +1287,58 @@
           "sourceIds": [
             "npar-candidature",
             "npar-porte-parole"
-          ]
+          ],
+          "personId": "selma-labib",
+          "portrait": {
+            "file": "selma-labib.webp",
+            "version": "4960322c47ebbe97",
+            "author": "Photographe non indiqué · NPA Révolutionnaires",
+            "license": "Réutilisation à vérifier avant diffusion",
+            "licenseUrl": "",
+            "sourceUrl": "https://npa-revolutionnaires.org/europeennes2024/nos-candidats/1-selma-labib"
+          }
         },
         {
           "name": "Gaël Quirante",
           "role": "Porte-parole national de campagne, en soutien à Selma Labib",
           "sourceIds": [
             "npar-frontieres"
-          ]
+          ],
+          "personId": "gael-quirante",
+          "portrait": {
+            "file": "gael-quirante.jpg",
+            "version": "18549f2a812df8f2",
+            "author": "Auteur non indiqué",
+            "license": "CC0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gael_Quirante_meeting-291125.jpg"
+          }
         }
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Le NPA-R présente Selma Labib, soutenue par Gaël Quirante, selon son communiqué du 17 juin 2026.",
+        "summary": "Le NPA Révolutionnaires présente Selma Labib. Elle est intervenue avec Gaël Quirante au meeting de lancement de la campagne à Paris le 28 novembre 2026.",
         "people": [
           {
             "name": "Selma Labib",
             "status": "Candidate désignée",
             "sourceIds": [
               "npar-candidature"
-            ]
+            ],
+            "personId": "selma-labib",
+            "portrait": {
+              "file": "selma-labib.webp",
+              "version": "4960322c47ebbe97",
+              "author": "Photographe non indiqué · NPA Révolutionnaires",
+              "license": "Réutilisation à vérifier avant diffusion",
+              "licenseUrl": "",
+              "sourceUrl": "https://npa-revolutionnaires.org/europeennes2024/nos-candidats/1-selma-labib"
+            }
           }
         ],
         "sourceIds": [
-          "npar-candidature"
+          "npar-candidature",
+          "actu-npar"
         ]
       },
       "proposals": [
@@ -1140,6 +1416,14 @@
           "url": "https://npa-revolutionnaires.org/articles/intervention-de-gael-notre-porte-parole-national-de-campagne-oui-a-louverture-des-frontieres-oui-a-la-liberte-de-circulation",
           "publishedAt": "2026-09-07",
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "actu-npar",
+          "title": "Lancement de la campagne parisienne de Selma Labib",
+          "publisher": "NPA Révolutionnaires",
+          "url": "https://www.npa-revolutionnaires.org/articles/compte-rendu-du-meeting-du-28-novembre-de-lancement-de-notre-campagne-pour-la-presidentielle-a-paris",
+          "publishedAt": "2026-12-12",
+          "checkedAt": "2026-12-19"
         }
       ],
       "notes": [
@@ -1148,7 +1432,11 @@
       ],
       "unknowns": [
         "Validation légale de la candidature et obtention des parrainages non encore acquises."
-      ]
+      ],
+      "identity": {
+        "position": "Extrême gauche",
+        "color": "#CD071E"
+      }
     },
     {
       "id": "npa-anticapitaliste",
@@ -1163,7 +1451,16 @@
           "sourceIds": [
             "npaa-porte-parole",
             "npaa-presse2026"
-          ]
+          ],
+          "personId": "philippe-poutou",
+          "portrait": {
+            "file": "philippe-poutou.png",
+            "version": "d30caac368da2154",
+            "author": "Patrice CALATAYU from Bordeaux, France",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Philippe_Poutou_2020_(cropped).png"
+          }
         },
         {
           "name": "Olivier Besancenot",
@@ -1171,24 +1468,43 @@
           "sourceIds": [
             "npaa-porte-parole",
             "npaa-presse2026"
-          ]
+          ],
+          "personId": "olivier-besancenot",
+          "portrait": {
+            "file": "olivier-besancenot.jpg",
+            "version": "c659b964aa2b53f8",
+            "author": "Pierre-Selim",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meeting_NPA_-_Toulouse_-_2012-04-17_-_21h25_(cropped).jpg"
+          }
         }
       ],
       "election2027": {
         "status": "support",
-        "summary": "Le NPA-A ne présente pas de candidature propre et souhaite contribuer à la campagne Mélenchon ; sa déclaration prévoit des discussions sur les modalités de soutien.",
+        "summary": "Le NPA – L’Anticapitaliste soutient la candidature de Jean-Luc Mélenchon. Le 15 décembre 2026, il a publié une tribune appelant à une campagne commune.",
         "people": [
           {
             "name": "Jean-Luc Mélenchon",
             "status": "Candidature extérieure soutenue dans une démarche de rassemblement, modalités discutées",
             "sourceIds": [
               "npaa-resolution2027"
-            ]
+            ],
+            "personId": "jean-luc-melenchon",
+            "portrait": {
+              "file": "jean-luc-melenchon.jpg",
+              "version": "c0a9cf3831770797",
+              "author": "jlm2017.fr",
+              "license": "CC BY 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg"
+            }
           }
         ],
         "sourceIds": [
           "npaa-resolution2027",
-          "npaa-presse2026"
+          "npaa-presse2026",
+          "actu-npaa"
         ]
       },
       "proposals": [
@@ -1250,16 +1566,27 @@
           "url": "https://www.tf1info.fr/politique/presidentielle-2027-pas-de-candidat-pour-le-npa-qui-veut-discuter-d-un-ralliement-a-jean-luc-melenchon-2450028.html",
           "publishedAt": "2026-06-28",
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "actu-npaa",
+          "title": "Tribune pour une campagne commune autour de Jean-Luc Mélenchon",
+          "publisher": "NPA – L’Anticapitaliste",
+          "url": "https://npa-lanticapitaliste.org/index.php/agir/politique/une-campagne-unitaire-de-soutien-la-candidature-de-jean-luc-melenchon-cest-possible",
+          "publishedAt": "2026-12-15",
+          "checkedAt": "2026-12-19"
         }
       ],
       "notes": [
-        "Ne pas annoncer Philippe Poutou candidat en 2027.",
-        "Soutenir une candidature extérieure ne transfère pas automatiquement toutes les propositions du NPA-A au programme de cette candidature."
+        "Les propositions du NPA ne sont pas nécessairement reprises dans le programme du candidat soutenu."
       ],
       "unknowns": [
         "Composition exhaustive actuelle des porte-parole non vérifiée ; la référence officielle du trio Poutou–Besancenot–Poupin date de 2023.",
         "Accord détaillé final avec LFI et formes de participation à la campagne non établis dans les documents consultés."
-      ]
+      ],
+      "identity": {
+        "position": "Extrême gauche",
+        "color": "#C0081F"
+      }
     },
     {
       "id": "debout",
@@ -1273,12 +1600,21 @@
           "role": "Président du mouvement",
           "sourceIds": [
             "debout-direction"
-          ]
+          ],
+          "personId": "francois-ruffin",
+          "portrait": {
+            "file": "francois-ruffin.jpg",
+            "version": "302b8f932fa922f3",
+            "author": "Thinkerview",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Ruffin_(cropped).jpg"
+          }
         }
       ],
       "election2027": {
         "status": "withdrawn",
-        "summary": "François Ruffin a retiré sa candidature. Il explique cette décision dans une déclaration publiée le 22 novembre. Les mesures ci-dessous proviennent de la campagne menée avant ce retrait.",
+        "summary": "François Ruffin espérait réunir la gauche dans une primaire commune. Faute d’accord pour l’organiser, il a estimé que sa campagne était dans une impasse. Lors de son retrait, il n’a appelé à soutenir aucun autre candidat.",
         "people": [
           {
             "name": "François Ruffin",
@@ -1286,13 +1622,28 @@
             "sourceIds": [
               "debout-campagne",
               "debout-retrait"
-            ]
+            ],
+            "personId": "francois-ruffin",
+            "portrait": {
+              "file": "francois-ruffin.jpg",
+              "version": "302b8f932fa922f3",
+              "author": "Thinkerview",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Ruffin_(cropped).jpg"
+            }
           }
         ],
         "sourceIds": [
           "debout-campagne",
-          "debout-retrait"
-        ]
+          "debout-retrait",
+          "debout-motif"
+        ],
+        "withdrawal": {
+          "name": "François Ruffin",
+          "date": "2026-11-21",
+          "outcome": "Retrait sans ralliement"
+        }
       },
       "proposals": [
         {
@@ -1388,13 +1739,25 @@
           "url": "https://francoisruffin.fr/presidentielle-2027-face-au-risque-du-pire-je-retire-ma-candidature/",
           "publishedAt": "2026-11-22",
           "checkedAt": "2026-12-12"
+        },
+        {
+          "id": "debout-motif",
+          "title": "François Ruffin se retire de la présidentielle sans soutenir un autre candidat",
+          "publisher": "LCP",
+          "url": "https://lcp.fr/actualites/francois-ruffin-se-retire-de-la-presidentielle-2027-sans-soutenir-aucun-des-candidats-de",
+          "publishedAt": "2026-11-21",
+          "checkedAt": "2026-12-19"
         }
       ],
       "notes": [
         "Debout ! est distinct de Debout la France et de L’Après.",
         "Les cahiers et plans d’action constituent un corpus évolutif ; leurs dates exactes de publication ne sont pas affichées sur les pages consultées."
       ],
-      "unknowns": []
+      "unknowns": [],
+      "identity": {
+        "position": "Gauche",
+        "color": "#FF4D56"
+      }
     },
     {
       "id": "apres",
@@ -1409,14 +1772,32 @@
           "sourceIds": [
             "apres-identite",
             "apres-retrait"
-          ]
+          ],
+          "personId": "clementine-autain",
+          "portrait": {
+            "file": "clementine-autain.jpg",
+            "version": "532f53ee1082fbe0",
+            "author": "Greenbox",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:20210821_autin.c_6679_(cropped).jpg"
+          }
         },
         {
           "name": "Alexis Corbière",
           "role": "Cofondateur ; ne pas assimiler ce titre à une présidence individuelle",
           "sourceIds": [
             "apres-identite"
-          ]
+          ],
+          "personId": "alexis-corbiere",
+          "portrait": {
+            "file": "alexis-corbiere.jpg",
+            "version": "b30ff8e6acaa3967",
+            "author": "Jean-Luc Hauser",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alexis_Corbi%C3%A8re_Jardin_4colonnes.jpg"
+          }
         },
         {
           "name": "Danielle Simonnet",
@@ -1424,7 +1805,16 @@
           "sourceIds": [
             "apres-identite",
             "apres-porteparole"
-          ]
+          ],
+          "personId": "danielle-simonnet",
+          "portrait": {
+            "file": "danielle-simonnet.jpg",
+            "version": "bebf3ea0a9d62497",
+            "author": "Gina Okmen",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Danielle_Simonnet_par_Gina_Okmen.jpg"
+          }
         },
         {
           "name": "Raquel Garrido",
@@ -1432,24 +1822,48 @@
           "sourceIds": [
             "apres-identite",
             "apres-porteparole"
-          ]
+          ],
+          "personId": "raquel-garrido",
+          "portrait": {
+            "file": "raquel-garrido.jpg",
+            "version": "8a9fe7f1950beec5",
+            "author": "O'Higgings",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raquel_Garrido_-_photo_15_oct_2015_-_1.jpg"
+          }
         }
       ],
       "election2027": {
         "status": "withdrawn",
-        "summary": "Clémentine Autain a retiré sa candidature le 11 juillet 2026 ; aucun candidat de remplacement n’est établi dans cette édition du dossier.",
+        "summary": "Clémentine Autain a renoncé à se présenter pour éviter une candidature de plus à gauche après la restriction de la primaire du PS. Le 17 décembre 2026, L’Après a annoncé que 67,2 % des votants avaient choisi de soutenir Jean-Luc Mélenchon, avec une participation de 63,3 %.",
         "people": [
           {
             "name": "Clémentine Autain",
             "status": "Candidature retirée le 11 juillet 2026",
             "sourceIds": [
               "apres-retrait"
-            ]
+            ],
+            "personId": "clementine-autain",
+            "portrait": {
+              "file": "clementine-autain.jpg",
+              "version": "532f53ee1082fbe0",
+              "author": "Greenbox",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:20210821_autin.c_6679_(cropped).jpg"
+            }
           }
         ],
         "sourceIds": [
-          "apres-retrait"
-        ]
+          "apres-retrait",
+          "apres-soutien"
+        ],
+        "withdrawal": {
+          "name": "Clémentine Autain",
+          "date": "2026-07-11",
+          "outcome": "Retrait puis soutien"
+        }
       },
       "proposals": [
         {
@@ -1518,6 +1932,14 @@
           "url": "https://l-apres.fr/posts/2LA1OdUKtcDYfcmRUwGdkw/dans-la-rue-le-1er-mai-pour-augmenter-nos-salaires-et-redonner-du-sens-a-notre-travail",
           "publishedAt": "2026-04-30",
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "apres-soutien",
+          "title": "Les adhérents de L’Après se prononcent pour le soutien à Jean-Luc Mélenchon",
+          "publisher": "Le Monde",
+          "url": "https://www.lemonde.fr/politique/live/2026/12/17/en-direct-presidentielle-2027-le-point-sur-l-actualite-politique-en-fin-de-journee_6821351_823448.html",
+          "publishedAt": "2026-12-17",
+          "checkedAt": "2026-12-19"
         }
       ],
       "notes": [
@@ -1525,8 +1947,12 @@
         "Le retrait concerne la personne ; L’Après poursuit une activité politique. Les mesures sont des positions nationales de 2026, pas le programme d’une candidature Autain maintenue."
       ],
       "unknowns": [
-        "Composition exhaustive actuelle de la direction collective et choix final de soutien présidentiel non établis dans les sources consultées."
-      ]
+        "La composition complète de la direction collective reste à vérifier."
+      ],
+      "identity": {
+        "position": "Gauche",
+        "color": "#8075D7"
+      }
     },
     {
       "id": "revolution-permanente",
@@ -1540,12 +1966,21 @@
           "role": "Porte-parole et candidat à la présidentielle ; ne pas assimiler ce rôle à une présidence du parti",
           "sourceIds": [
             "rp-candidature"
-          ]
+          ],
+          "personId": "anasse-kazib",
+          "portrait": {
+            "file": "anasse-kazib.jpg",
+            "version": "01c8dec52af6dfed",
+            "author": "PabloMorao27",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anasse_Kazib,_d%C3%A9cembre_2021.jpg"
+          }
         }
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Anasse Kazib mène une campagne pour 2027 avec Révolution permanente, annoncée en juin puis lancée publiquement en septembre 2026.",
+        "summary": "Anasse Kazib mène la campagne de Révolution permanente. En décembre, le mouvement a annoncé un comité de campagne destiné aux professionnels des médias.",
         "people": [
           {
             "name": "Anasse Kazib",
@@ -1553,12 +1988,22 @@
             "sourceIds": [
               "rp-candidature",
               "rp-lancement"
-            ]
+            ],
+            "personId": "anasse-kazib",
+            "portrait": {
+              "file": "anasse-kazib.jpg",
+              "version": "01c8dec52af6dfed",
+              "author": "PabloMorao27",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anasse_Kazib,_d%C3%A9cembre_2021.jpg"
+            }
           }
         ],
         "sourceIds": [
           "rp-candidature",
-          "rp-lancement"
+          "rp-lancement",
+          "actu-rp"
         ]
       },
       "proposals": [
@@ -1639,6 +2084,14 @@
           "url": "https://anasse2027.fr/programme",
           "publishedAt": null,
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "actu-rp",
+          "title": "Création d’un comité de campagne pour les métiers des médias",
+          "publisher": "Révolution permanente",
+          "url": "https://www.revolutionpermanente.fr/Anasse-2027-RP-lance-un-comite-medias-pour-faire-entendre-une-candidature-ouvriere-et",
+          "publishedAt": null,
+          "checkedAt": "2026-12-19"
         }
       ],
       "notes": [
@@ -1647,7 +2100,11 @@
       ],
       "unknowns": [
         "Programme présidentiel 2027 complet annoncé en cours d’élaboration ; validation légale et parrainages non encore acquis."
-      ]
+      ],
+      "identity": {
+        "position": "Extrême gauche",
+        "color": "#E21B29"
+      }
     },
     {
       "id": "renaissance",
@@ -1661,19 +2118,37 @@
           "role": "Secrétaire général",
           "sourceIds": [
             "re-leadership"
-          ]
+          ],
+          "personId": "gabriel-attal",
+          "portrait": {
+            "file": "gabriel-attal.jpg",
+            "version": "764d10ae897252d1",
+            "author": "Ismail Aissoub",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg"
+          }
         },
         {
           "name": "Emmanuel Macron",
           "role": "Président d'honneur",
           "sourceIds": [
             "re-leadership"
-          ]
+          ],
+          "personId": "emmanuel-macron",
+          "portrait": {
+            "file": "emmanuel-macron.jpg",
+            "version": "64f36df7b21346dd",
+            "author": "Nebojša Tejić",
+            "license": "Public domain",
+            "licenseUrl": "",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emmanuel_Macron_2025_(cropped).jpg"
+          }
         }
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Gabriel Attal a présenté le 2 décembre un livret de 74 engagements, notamment sur l’école et les salaires. Il maintient sa candidature et propose une concertation avec d’autres candidats en janvier.",
+        "summary": "Gabriel Attal a présenté 74 engagements le 2 décembre 2026. Le 14 décembre, il a maintenu sa candidature en estimant que la primaire de la droite et du centre ne se tiendrait pas.",
         "people": [
           {
             "name": "Gabriel Attal",
@@ -1681,13 +2156,23 @@
             "sourceIds": [
               "re-attal-bio",
               "re-lcp-candidacy"
-            ]
+            ],
+            "personId": "gabriel-attal",
+            "portrait": {
+              "file": "gabriel-attal.jpg",
+              "version": "764d10ae897252d1",
+              "author": "Ismail Aissoub",
+              "license": "CC BY 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg"
+            }
           }
         ],
         "sourceIds": [
           "re-attal-bio",
           "re-lcp-candidacy",
-          "re-dec"
+          "re-dec",
+          "actu-primaire"
         ]
       },
       "proposals": [
@@ -1796,6 +2281,14 @@
           "url": "https://lcp.fr/actualites/jusqu-a-noel-pour-decider-gabriel-attal-fixe-une-echeance-pour-la-primaire-et-donne",
           "publishedAt": "2026-12-02",
           "checkedAt": "2026-12-12"
+        },
+        {
+          "id": "actu-primaire",
+          "title": "Gabriel Attal maintient sa candidature et écarte la primaire",
+          "publisher": "LCP",
+          "url": "https://lcp.fr/actualites/presidentielle-gabriel-attal-prend-acte-que-la-primaire-n-aura-pas-lieu-et-maintient-sa",
+          "publishedAt": "2026-12-14",
+          "checkedAt": "2026-12-19"
         }
       ],
       "notes": [
@@ -1807,7 +2300,11 @@
       ],
       "descriptionSourceIds": [
         "re-leadership"
-      ]
+      ],
+      "identity": {
+        "position": "Centre",
+        "color": "#FFC400"
+      }
     },
     {
       "id": "horizons",
@@ -1822,19 +2319,37 @@
           "sourceIds": [
             "hor-campaign-committee",
             "hor-afp-leadership"
-          ]
+          ],
+          "personId": "christophe-bechu",
+          "portrait": {
+            "file": "christophe-bechu.jpg",
+            "version": "8e596169d6a3fb04",
+            "author": "AminataDkt",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Christophe_B%C3%89CHU.jpg"
+          }
         },
         {
           "name": "Édouard Philippe",
           "role": "Fondateur et candidat à la présidentielle ; a quitté la présidence exécutive",
           "sourceIds": [
             "hor-campaign-committee"
-          ]
+          ],
+          "personId": "edouard-philippe",
+          "portrait": {
+            "file": "edouard-philippe.jpg",
+            "version": "a0b276f3b7f452c8",
+            "author": "Wasasaq8",
+            "license": "CC0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Philippe_3x4_crop.jpg"
+          }
         }
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Édouard Philippe est candidat pour Horizons. Sa campagne publie un premier ensemble de propositions et précise que d’autres thèmes seront ajoutés.",
+        "summary": "Édouard Philippe est candidat pour Horizons. Son programme de campagne comporte notamment un volet sur l’accès aux soins, mis à jour le 30 novembre 2026.",
         "people": [
           {
             "name": "Édouard Philippe",
@@ -1842,13 +2357,23 @@
             "sourceIds": [
               "hor-campaign-committee",
               "hor-afp-leadership"
-            ]
+            ],
+            "personId": "edouard-philippe",
+            "portrait": {
+              "file": "edouard-philippe.jpg",
+              "version": "a0b276f3b7f452c8",
+              "author": "Wasasaq8",
+              "license": "CC0",
+              "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Philippe_3x4_crop.jpg"
+            }
           }
         ],
         "sourceIds": [
           "hor-campaign-committee",
           "hor-afp-leadership",
-          "hor-programme-nov"
+          "hor-programme-nov",
+          "actu-hor"
         ]
       },
       "proposals": [
@@ -1928,6 +2453,17 @@
           "context": "Programme de campagne publié par Édouard Philippe, version du 30 novembre 2026.",
           "sourceIds": [
             "hor-programme-nov"
+          ]
+        },
+        {
+          "id": "hor-soins",
+          "theme": "Santé",
+          "title": "Organiser des consultations dans les zones sous-dotées",
+          "summary": "Chaque médecin consacrerait au moins une semaine par an à un secteur qui manque de soignants.",
+          "detail": "Les consultations ou gardes auraient lieu près du lieu d’exercice du médecin. Le candidat envisage aussi de réguler les installations en cas d’échec des négociations avec la profession.",
+          "context": "Programme présidentiel 2027, volet santé du 30 novembre 2026.",
+          "sourceIds": [
+            "actu-hor"
           ]
         }
       ],
@@ -2011,19 +2547,29 @@
           "url": "https://www.edouardphilippe.fr/programme",
           "publishedAt": "2026-11-30",
           "checkedAt": "2026-12-12"
+        },
+        {
+          "id": "actu-hor",
+          "title": "Programme santé, mise à jour du 30 novembre 2026",
+          "publisher": "Avec Édouard 2027",
+          "url": "https://www.edouardphilippe.fr/programme/sante",
+          "publishedAt": null,
+          "checkedAt": "2026-12-19"
         }
       ],
       "notes": [
-        "L'organigramme non daté d'Horizons affiche encore Édouard Philippe comme président. La communication de campagne datée du 8 septembre 2026, recoupée avec l'AFP, indique le relais pris par Christophe Béchu à compter du 1er octobre. Le titre de président n'est pas inventé pour Béchu : sa fonction vérifiée demeure secrétaire général assurant la direction.",
-        "Les mesures proviennent des pages de campagne 2027 ; le manifeste du parti est un texte d'orientation, pas un programme présidentiel chiffré."
+        "Christophe Béchu assure la direction du mouvement depuis le 1er octobre 2026 en tant que secrétaire général. Édouard Philippe mène la campagne présidentielle."
       ],
       "unknowns": [
-        "Les pages de priorités ne portent pas de date de publication : leur disponibilité est constatée au 20 octobre 2026.",
-        "Le parti doit actualiser son organigramme ; la dénomination statutaire exacte de la fonction future de Christophe Béchu n'est pas précisée dans l'annonce de campagne."
+        "Les propositions de campagne peuvent encore évoluer."
       ],
       "descriptionSourceIds": [
         "hor-manifesto"
-      ]
+      ],
+      "identity": {
+        "position": "Centre droit",
+        "color": "#48A9E6"
+      }
     },
     {
       "id": "modem",
@@ -2037,12 +2583,21 @@
           "role": "Président",
           "sourceIds": [
             "modem-bayrou"
-          ]
+          ],
+          "personId": "francois-bayrou",
+          "portrait": {
+            "file": "francois-bayrou.jpg",
+            "version": "daa569815721304c",
+            "author": "Service photographique de Matignon",
+            "license": "Licence Ouverte",
+            "licenseUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bayrou_Matignon_(cropped).jpg"
+          }
         }
       ],
       "election2027": {
         "status": "not_verified",
-        "summary": "Aucune candidature présidentielle propre au MoDem n'est confirmée par les sources consultées. François Bayrou appelle à une compétition démocratique pour désigner un candidat commun de l'espace central.",
+        "summary": "François Bayrou a écarté sa propre candidature en juin 2026 et défend une désignation commune au centre. Les sources consultées ne permettent pas d’attribuer au MoDem un soutien définitif.",
         "people": [
           {
             "name": "François Bayrou",
@@ -2051,13 +2606,23 @@
               "modem-bayrou",
               "modem-selection",
               "modem-rfi"
-            ]
+            ],
+            "personId": "francois-bayrou",
+            "portrait": {
+              "file": "francois-bayrou.jpg",
+              "version": "daa569815721304c",
+              "author": "Service photographique de Matignon",
+              "license": "Licence Ouverte",
+              "licenseUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bayrou_Matignon_(cropped).jpg"
+            }
           }
         ],
         "sourceIds": [
           "modem-selection",
           "modem-rfi",
-          "modem-selection-news"
+          "modem-selection-news",
+          "actu-modem"
         ]
       },
       "proposals": [
@@ -2179,18 +2744,29 @@
           "url": "https://www.mouvementdemocrate.fr/renforcer-lunion-europeenne-7923",
           "publishedAt": null,
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "actu-modem",
+          "title": "François Bayrou écarte sa propre candidature",
+          "publisher": "Le Monde",
+          "url": "https://www.lemonde.fr/politique/article/2026/06/11/presidentielle-2027-face-aux-candidatures-d-edouard-philippe-et-de-gabriel-attal-la-macronie-a-l-heure-des-doutes_6700674_823448.html",
+          "publishedAt": "2026-06-11",
+          "checkedAt": "2026-12-19"
         }
       ],
       "notes": [
-        "Une demande de primaire n'est pas une primaire déjà organisée. Aucun résultat ou date de désignation n'est inventé.",
-        "Les anciennes pages programmatiques 2019, encore accessibles, n'ont pas été recyclées comme programme 2027. Les priorités actuelles et le dossier budgétaire 2026 sont distingués."
+        "Les priorités du parti et ses propositions budgétaires pour 2026 sont présentées avec leurs dates."
       ],
       "unknowns": [
         "Candidat soutenu et procédure définitive de désignation non établis par les sources consultées."
       ],
       "descriptionSourceIds": [
         "modem-about"
-      ]
+      ],
+      "identity": {
+        "position": "Centre",
+        "color": "#EF5327"
+      }
     },
     {
       "id": "udi",
@@ -2205,12 +2781,21 @@
           "sourceIds": [
             "udi-congress",
             "udi-leadership"
-          ]
+          ],
+          "personId": "herve-marseille",
+          "portrait": {
+            "file": "herve-marseille.jpg",
+            "version": "b64691fb92cad61f",
+            "author": "Rama",
+            "license": "CC BY-SA 2.0 fr",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Herve_Marseille-IMG_4096.jpg"
+          }
         }
       ],
       "election2027": {
         "status": "not_verified",
-        "summary": "L'UDI prépare l'échéance de 2027 et souhaite un rassemblement du centre et de la droite. Les sources consultées ne confirment pas de candidature présidentielle propre ni de soutien définitif à un candidat.",
+        "summary": "L’UDI souhaite rassembler le centre et la droite. Le 27 novembre, son président Hervé Marseille a proposé d’avancer les deux tours aux 11 et 25 avril. Cette proposition ne fixe pas le calendrier officiel.",
         "people": [
           {
             "name": "Hervé Marseille",
@@ -2218,13 +2803,23 @@
             "sourceIds": [
               "udi-congress",
               "udi-newyear"
-            ]
+            ],
+            "personId": "herve-marseille",
+            "portrait": {
+              "file": "herve-marseille.jpg",
+              "version": "b64691fb92cad61f",
+              "author": "Rama",
+              "license": "CC BY-SA 2.0 fr",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Herve_Marseille-IMG_4096.jpg"
+            }
           }
         ],
         "sourceIds": [
           "udi-congress",
           "udi-newyear",
-          "udi-afp-coordination"
+          "udi-afp-coordination",
+          "actu-udi"
         ]
       },
       "proposals": [
@@ -2318,6 +2913,14 @@
           "url": "https://www.parti-udi.fr/nos-valeurs/",
           "publishedAt": "2017-04-03",
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "actu-udi",
+          "title": "Proposition de modification du calendrier par Hervé Marseille",
+          "publisher": "UDI",
+          "url": "https://parti-udi.fr/actualites/presidentielle-votons-les-dimanches-11-et-25-avril",
+          "publishedAt": "2026-11-27",
+          "checkedAt": "2026-12-19"
         }
       ],
       "notes": [
@@ -2330,7 +2933,11 @@
       ],
       "descriptionSourceIds": [
         "udi-values"
-      ]
+      ],
+      "identity": {
+        "position": "Centre droit",
+        "color": "#5F468F"
+      }
     },
     {
       "id": "france-humaniste",
@@ -2344,23 +2951,42 @@
           "role": "Fondateur",
           "sourceIds": [
             "lfh-annonce"
-          ]
+          ],
+          "personId": "dominique-de-villepin",
+          "portrait": {
+            "file": "dominique-de-villepin.jpg",
+            "version": "713b890c20d273b4",
+            "author": "Georges Seguin (Okki), recadrage Commons, image redimensionnée",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_(2010).jpg"
+          }
         }
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Dominique de Villepin a annoncé sa candidature le 20 novembre 2026 et publié le Projet France 2027.",
+        "summary": "Dominique de Villepin a annoncé sa candidature le 20 novembre 2026. Le Projet France 2027 comprend notamment un volet de vingt propositions sur le travail, les solidarités et la santé.",
         "people": [
           {
             "name": "Dominique de Villepin",
             "status": "Candidat déclaré",
             "sourceIds": [
               "lfh-campagne"
-            ]
+            ],
+            "personId": "dominique-de-villepin",
+            "portrait": {
+              "file": "dominique-de-villepin.jpg",
+              "version": "713b890c20d273b4",
+              "author": "Georges Seguin (Okki), recadrage Commons, image redimensionnée",
+              "license": "CC BY-SA 3.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_(2010).jpg"
+            }
           }
         ],
         "sourceIds": [
-          "lfh-campagne"
+          "lfh-campagne",
+          "actu-france-humaniste"
         ]
       },
       "sources": [
@@ -2387,6 +3013,14 @@
           "url": "https://www.rtl.fr/actu/politique/presidentielle-2027-dominique-de-villepin-officialise-sa-candidature-pour-lutter-contre-un-pourrissement-politique-et-social-7900698569",
           "publishedAt": "2026-11-20",
           "checkedAt": "2026-12-12"
+        },
+        {
+          "id": "actu-france-humaniste",
+          "title": "Projet France 2027, volet justice sociale",
+          "publisher": "La France humaniste",
+          "url": "https://lafrancehumaniste.fr/programme/justice-sociale.html",
+          "publishedAt": null,
+          "checkedAt": "2026-12-19"
         }
       ],
       "proposals": [
@@ -2411,10 +3045,36 @@
           "sourceIds": [
             "lfh-institutions"
           ]
+        },
+        {
+          "id": "lfh-equipes",
+          "theme": "Santé",
+          "title": "Développer les équipes mobiles de santé",
+          "summary": "Faciliter l’accès aux consultations en rapprochant les soignants des patients.",
+          "detail": "Dominique de Villepin propose d’associer des équipes qui se déplacent à un réseau plus dense de maisons de santé.",
+          "context": "Projet France 2027, justice sociale, axe 4.",
+          "sourceIds": [
+            "actu-france-humaniste"
+          ]
+        },
+        {
+          "id": "lfh-smic",
+          "theme": "Travail",
+          "title": "Confier la revalorisation annuelle du SMIC aux partenaires sociaux",
+          "summary": "Donner aux organisations syndicales et patronales la responsabilité de cette décision annuelle.",
+          "detail": "Le projet prévoit aussi une négociation avant les grandes réformes sociales. La mesure ne définit pas à elle seule le montant futur du salaire minimum.",
+          "context": "Projet France 2027, justice sociale, démocratie sociale.",
+          "sourceIds": [
+            "actu-france-humaniste"
+          ]
         }
       ],
       "notes": [],
-      "unknowns": []
+      "unknowns": [],
+      "identity": {
+        "position": "Gaulliste",
+        "color": "#2828EA"
+      }
     },
     {
       "id": "lr",
@@ -2427,12 +3087,21 @@
           "role": "Président des Républicains",
           "sourceIds": [
             "lr-designation"
-          ]
+          ],
+          "personId": "bruno-retailleau",
+          "portrait": {
+            "file": "bruno-retailleau.jpg",
+            "version": "7664690684cbd533",
+            "author": "Anthonymontardyfr",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_(cropped).jpg"
+          }
         }
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Désigné par les adhérents LR en avril, Bruno Retailleau a proposé en novembre une primaire de la droite et du centre les 31 janvier et 7 février 2027. Ces dates relèvent de sa proposition.",
+        "summary": "Désigné par les adhérents LR, Bruno Retailleau a proposé une primaire les 31 janvier et 7 février 2027. Ces dates ne sont pas confirmées. Le 14 décembre, Gabriel Attal a dit ne plus croire à cette primaire.",
         "people": [
           {
             "name": "Bruno Retailleau",
@@ -2440,13 +3109,23 @@
             "sourceIds": [
               "lr-candidature",
               "lr-designation"
-            ]
+            ],
+            "personId": "bruno-retailleau",
+            "portrait": {
+              "file": "bruno-retailleau.jpg",
+              "version": "7664690684cbd533",
+              "author": "Anthonymontardyfr",
+              "license": "CC BY 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_(cropped).jpg"
+            }
           }
         ],
         "sourceIds": [
           "lr-candidature",
           "lr-designation",
-          "lr-calendrier"
+          "lr-calendrier",
+          "actu-primaire"
         ]
       },
       "proposals": [
@@ -2554,13 +3233,25 @@
           "url": "https://lcp.fr/actualites/presidentielle-bruno-retailleau-propose-une-primaire-les-31-janvier-et-7-fevrier-445008",
           "publishedAt": "2026-11-12",
           "checkedAt": "2026-12-12"
+        },
+        {
+          "id": "actu-primaire",
+          "title": "Gabriel Attal maintient sa candidature et écarte la primaire",
+          "publisher": "LCP",
+          "url": "https://lcp.fr/actualites/presidentielle-gabriel-attal-prend-acte-que-la-primaire-n-aura-pas-lieu-et-maintient-sa",
+          "publishedAt": "2026-12-14",
+          "checkedAt": "2026-12-19"
         }
       ],
       "officialWebsite": "https://republicains.fr/",
       "notes": [],
       "unknowns": [
         "Les propositions ici sélectionnées ne constituent pas une reproduction exhaustive du programme."
-      ]
+      ],
+      "identity": {
+        "position": "Droite",
+        "color": "#0047AF"
+      }
     },
     {
       "id": "rn",
@@ -2573,7 +3264,16 @@
           "role": "Président du Rassemblement national",
           "sourceIds": [
             "rn-bardella"
-          ]
+          ],
+          "personId": "jordan-bardella",
+          "portrait": {
+            "file": "jordan-bardella.jpg",
+            "version": "a14c89e11fe506f8",
+            "author": "European Parliament from EU",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jordan_Bardella_(cropped).jpg"
+          }
         },
         {
           "name": "Marine Le Pen",
@@ -2581,12 +3281,21 @@
           "sourceIds": [
             "rn-campagne",
             "rn-ap"
-          ]
+          ],
+          "personId": "marine-le-pen",
+          "portrait": {
+            "file": "marine-le-pen.jpg",
+            "version": "b8ea22c139e910b5",
+            "author": "Vox España",
+            "license": "CC0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(cropped).jpg"
+          }
         }
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Marine Le Pen porte la candidature annoncée du RN. Au 11 décembre, la procédure en cassation laisse une incertitude sur son éligibilité. Jordan Bardella préside le parti.",
+        "summary": "Marine Le Pen a annoncé sa candidature. Le 16 décembre 2026, la Cour de cassation a décidé de ne pas transmettre les questions prioritaires de constitutionnalité au Conseil constitutionnel. L’examen des pourvois est prévu le 4 mars 2027. La candidature reste soumise à la vérification des conditions d’éligibilité.",
         "people": [
           {
             "name": "Marine Le Pen",
@@ -2595,14 +3304,24 @@
               "rn-ap",
               "rn-cassation",
               "rn-campagne"
-            ]
+            ],
+            "personId": "marine-le-pen",
+            "portrait": {
+              "file": "marine-le-pen.jpg",
+              "version": "b8ea22c139e910b5",
+              "author": "Vox España",
+              "license": "CC0",
+              "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(cropped).jpg"
+            }
           }
         ],
         "sourceIds": [
           "rn-ap",
           "rn-cassation",
           "rn-campagne",
-          "rn-dec"
+          "rn-dec",
+          "actu-cassation"
         ]
       },
       "proposals": [
@@ -2735,6 +3454,14 @@
           "url": "https://www.lemonde.fr/politique/article/2026/12/11/marine-le-pen-menacee-par-le-couperet-judiciaire-avant-la-presidentielle-de-2027_6820642_823448.html",
           "publishedAt": "2026-12-11",
           "checkedAt": "2026-12-12"
+        },
+        {
+          "id": "actu-cassation",
+          "title": "Assistants parlementaires du FN, calendrier des pourvois",
+          "publisher": "Cour de cassation",
+          "url": "https://www.courdecassation.fr/toutes-les-actualites/2026/12/16/communique-affaire-dite-des-assistants-parlementaires-du-front",
+          "publishedAt": "2026-12-16",
+          "checkedAt": "2026-12-19"
         }
       ],
       "officialWebsite": "https://rassemblementnational.fr/",
@@ -2745,7 +3472,11 @@
       "unknowns": [
         "Le dossier intégral de la trajectoire budgétaire présentée le 6 octobre 2026 n’a pas été retrouvé en accès direct ; les deux annonces de cette conférence sont signalées comme rapportées par la presse.",
         "Les recours judiciaires empêchent de garantir dès maintenant la validation de la candidature par le Conseil constitutionnel."
-      ]
+      ],
+      "identity": {
+        "position": "Extrême droite",
+        "color": "#1B4677"
+      }
     },
     {
       "id": "reconquete",
@@ -2759,31 +3490,59 @@
           "sourceIds": [
             "reconquete-president",
             "reconquete-lcp"
-          ]
+          ],
+          "personId": "eric-zemmour",
+          "portrait": {
+            "file": "eric-zemmour.jpg",
+            "version": "089e7d6ce22e6b9f",
+            "author": "Anh De France",
+            "license": "CC0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_d%27%C3%89ric_Zemmour,_avril_2022.jpg"
+          }
         },
         {
           "name": "Sarah Knafo",
           "role": "Vice-présidente ; députée européenne",
           "sourceIds": [
             "reconquete-afp"
-          ]
+          ],
+          "personId": "sarah-knafo",
+          "portrait": {
+            "file": "sarah-knafo.jpg",
+            "version": "2835ba6c562c60b5",
+            "author": "Chris93",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sarah_Knafo_2020_(cropped).jpg"
+          }
         }
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Éric Zemmour a confirmé sa candidature à l’élection présidentielle le 10 novembre. Sarah Knafo figure dans la direction du parti.",
+        "summary": "Éric Zemmour a confirmé le 10 novembre 2026 sa candidature à la présidentielle. Sarah Knafo figure dans la direction de Reconquête.",
         "people": [
           {
             "name": "Éric Zemmour",
             "status": "Candidat déclaré",
             "sourceIds": [
               "reconquete-lcp"
-            ]
+            ],
+            "personId": "eric-zemmour",
+            "portrait": {
+              "file": "eric-zemmour.jpg",
+              "version": "089e7d6ce22e6b9f",
+              "author": "Anh De France",
+              "license": "CC0",
+              "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_d%27%C3%89ric_Zemmour,_avril_2022.jpg"
+            }
           }
         ],
         "sourceIds": [
           "reconquete-lcp",
-          "rec-nov"
+          "rec-nov",
+          "actu-rec"
         ]
       },
       "proposals": [
@@ -2880,6 +3639,14 @@
           "url": "https://www.youtube.com/watch?v=6qDUG34PYWo",
           "publishedAt": "2026-11-10",
           "checkedAt": "2026-12-12"
+        },
+        {
+          "id": "actu-rec",
+          "title": "Confirmation de la candidature d’Éric Zemmour",
+          "publisher": "Le Monde",
+          "url": "https://www.lemonde.fr/politique/article/2026/11/10/eric-zemmour-confirme-sa-candidature-a-l-election-presidentielle_6808904_823448.html",
+          "publishedAt": "2026-11-10",
+          "checkedAt": "2026-12-19"
         }
       ],
       "officialWebsite": "https://www.parti-reconquete.fr/",
@@ -2889,7 +3656,11 @@
       "unknowns": [
         "Date de publication exacte du plan non indiquée sur la page consultée.",
         "Les effets financiers revendiqués par le plan ne sont pas reproduits comme économies établies."
-      ]
+      ],
+      "identity": {
+        "position": "Extrême droite",
+        "color": "#0B0B66"
+      }
     },
     {
       "id": "udr",
@@ -2902,25 +3673,43 @@
           "role": "Président de l’Union des droites pour la République",
           "sourceIds": [
             "udr-president"
-          ]
+          ],
+          "personId": "eric-ciotti",
+          "portrait": {
+            "file": "eric-ciotti.jpg",
+            "version": "a1e0b8a9eedd198f",
+            "author": "European People's Party",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C3%89ric_Ciotti_(cropped).jpg"
+          }
         }
       ],
       "election2027": {
-        "status": "not_verified",
-        "summary": "Aucune candidature présidentielle propre à l’UDR n’a été vérifiée. Le mouvement appelle à l’union des droites ; un député UDR participe à l’équipe de campagne de Marine Le Pen.",
+        "status": "support",
+        "summary": "Éric Ciotti, président de l’UDR, a annoncé le 5 septembre 2026 à Levens son soutien à Marine Le Pen. Il ne s’agit pas du retrait d’une candidature personnelle.",
         "people": [
           {
-            "name": "Éric Ciotti",
-            "status": "Président du parti ; candidature personnelle non vérifiée",
+            "name": "Marine Le Pen",
+            "status": "Candidate soutenue par Éric Ciotti",
             "sourceIds": [
-              "udr-president",
-              "udr-site"
-            ]
+              "actu-udr"
+            ],
+            "personId": "marine-le-pen",
+            "portrait": {
+              "file": "marine-le-pen.jpg",
+              "version": "b8ea22c139e910b5",
+              "author": "Vox España",
+              "license": "CC0",
+              "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(cropped).jpg"
+            }
           }
         ],
         "sourceIds": [
           "udr-site",
-          "udr-rn-campagne"
+          "udr-rn-campagne",
+          "actu-udr"
         ]
       },
       "proposals": [
@@ -3001,6 +3790,14 @@
           "url": "https://rassemblementnational.fr/communiques/nouvelles-nominations-au-sein-de-lequipe-de-campagne-de-marine-le-pen-3",
           "publishedAt": "2026-10-19",
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "actu-udr",
+          "title": "Éric Ciotti annonce son soutien à Marine Le Pen à Levens",
+          "publisher": "Nice Premium",
+          "url": "https://www.nicepremium.fr/actualites/eric-ciotti-officialise-son-soutien-a-marine-le-pen-lors-de-sa-rentree-politique-a-levens/",
+          "publishedAt": "2026-09-05",
+          "checkedAt": "2026-12-19"
         }
       ],
       "officialWebsite": "https://www.udr.fr/",
@@ -3010,7 +3807,11 @@
       "unknowns": [
         "Les taux et conditions de succession évoluent entre les Actes II et IV : aucun pourcentage de bénéficiaires n’est donc synthétisé comme proposition unique.",
         "Aucune désignation présidentielle autonome du parti retrouvée."
-      ]
+      ],
+      "identity": {
+        "position": "Droite",
+        "color": "#09508D"
+      }
     },
     {
       "id": "dlf",
@@ -3023,12 +3824,21 @@
           "role": "Président de Debout la France",
           "sourceIds": [
             "dlf-direction"
-          ]
+          ],
+          "personId": "nicolas-dupont-aignan",
+          "portrait": {
+            "file": "nicolas-dupont-aignan.jpg",
+            "version": "f7bd5cc942f96d39",
+            "author": "Debout la France",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_fran%C3%A7ais.jpg"
+          }
         }
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Nicolas Dupont-Aignan a annoncé son intention de se présenter en 2027 dès mars 2025 ; le parti confirme sa candidature dans ses publications.",
+        "summary": "Nicolas Dupont-Aignan est candidat pour Debout la France. Son parti a annoncé pour le 12 novembre 2026 la présentation de son projet économique et financier.",
         "people": [
           {
             "name": "Nicolas Dupont-Aignan",
@@ -3036,12 +3846,22 @@
             "sourceIds": [
               "dlf-candidature",
               "dlf-confirmation"
-            ]
+            ],
+            "personId": "nicolas-dupont-aignan",
+            "portrait": {
+              "file": "nicolas-dupont-aignan.jpg",
+              "version": "f7bd5cc942f96d39",
+              "author": "Debout la France",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_fran%C3%A7ais.jpg"
+            }
           }
         ],
         "sourceIds": [
           "dlf-candidature",
-          "dlf-confirmation"
+          "dlf-confirmation",
+          "actu-dlf"
         ]
       },
       "proposals": [
@@ -3162,6 +3982,14 @@
           "url": "https://www.debout-la-france.fr/projet/produire-en-france/",
           "publishedAt": "2024-11-19",
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "actu-dlf",
+          "title": "Annonce de la présentation du projet économique de novembre",
+          "publisher": "Debout la France",
+          "url": "https://www.debout-la-france.fr/evenement/conference-de-presse-sur-le-projet-economique-le-12-11-2026/",
+          "publishedAt": null,
+          "checkedAt": "2026-12-19"
         }
       ],
       "officialWebsite": "https://www.debout-la-france.fr/",
@@ -3171,7 +3999,11 @@
       "unknowns": [
         "Le projet 2027 reste partiel.",
         "L’article de septembre 2025 raconte une annonce du 8 mars : ne pas confondre date de publication et date de déclaration."
-      ]
+      ],
+      "identity": {
+        "position": "Droite",
+        "color": "#0265AC"
+      }
     },
     {
       "id": "les-patriotes",
@@ -3185,23 +4017,42 @@
           "sourceIds": [
             "patriotes-direction",
             "patriotes-lettre"
-          ]
+          ],
+          "personId": "florian-philippot",
+          "portrait": {
+            "file": "florian-philippot.jpg",
+            "version": "33228b0e64a610af",
+            "author": "Thomas Bresson",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022-04-16_16-49-26_MAM-Paris_02.jpg"
+          }
         }
       ],
       "election2027": {
         "status": "declared",
-        "summary": "Florian Philippot a déclaré sa candidature le 9 mai 2026 sur France 2, en précisant qu’il pourrait se retirer pour une candidature souverainiste qu’il jugerait plus rassembleuse.",
+        "summary": "Florian Philippot a annoncé sa candidature en mai 2026 tout en évoquant la possibilité de se retirer pour un autre candidat souverainiste. Le mouvement présente la deuxième version de son projet de 2026 pour préparer 2027.",
         "people": [
           {
             "name": "Florian Philippot",
             "status": "Candidat déclaré ; possibilité de retrait annoncée",
             "sourceIds": [
               "patriotes-annonce"
-            ]
+            ],
+            "personId": "florian-philippot",
+            "portrait": {
+              "file": "florian-philippot.jpg",
+              "version": "33228b0e64a610af",
+              "author": "Thomas Bresson",
+              "license": "CC BY 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022-04-16_16-49-26_MAM-Paris_02.jpg"
+            }
           }
         ],
         "sourceIds": [
-          "patriotes-annonce"
+          "patriotes-annonce",
+          "patriotes-index"
         ]
       },
       "proposals": [
@@ -3282,7 +4133,7 @@
           "publisher": "Les Patriotes",
           "url": "https://les-patriotes.fr/projetpourlafrance/",
           "publishedAt": null,
-          "checkedAt": "2026-10-20"
+          "checkedAt": "2026-12-19"
         },
         {
           "id": "patriotes-projet",
@@ -3297,7 +4148,11 @@
       "notes": [],
       "unknowns": [
         "Le nom du fichier permet d’identifier la version de septembre 2026 ; aucun jour exact de publication n’est indiqué."
-      ]
+      ],
+      "identity": {
+        "position": "Droite",
+        "color": "#E88A28"
+      }
     },
     {
       "id": "upr",
@@ -3311,23 +4166,42 @@
           "sourceIds": [
             "upr-campagne",
             "upr-site"
-          ]
+          ],
+          "personId": "francois-asselineau",
+          "portrait": {
+            "file": "francois-asselineau.jpg",
+            "version": "5d3ee39e785a0523",
+            "author": "Union Populaire Républicaine",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_ASSELINEAU.jpg"
+          }
         }
       ],
       "election2027": {
         "status": "declared",
-        "summary": "L’UPR indique que François Asselineau a lancé formellement sa campagne présidentielle 2027 lors du rassemblement du 21 mars 2026.",
+        "summary": "François Asselineau a lancé sa campagne le 21 mars 2026. Au 19 décembre, l’UPR présente son programme 2027 comme étant en préparation. Les programmes précédents restent accessibles en archives.",
         "people": [
           {
             "name": "François Asselineau",
             "status": "Candidat déclaré",
             "sourceIds": [
               "upr-campagne"
-            ]
+            ],
+            "personId": "francois-asselineau",
+            "portrait": {
+              "file": "francois-asselineau.jpg",
+              "version": "5d3ee39e785a0523",
+              "author": "Union Populaire Républicaine",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_ASSELINEAU.jpg"
+            }
           }
         ],
         "sourceIds": [
-          "upr-campagne"
+          "upr-campagne",
+          "upr-programme"
         ]
       },
       "proposals": [
@@ -3400,7 +4274,7 @@
           "publisher": "UPR",
           "url": "https://upr.fr/notre-programme",
           "publishedAt": null,
-          "checkedAt": "2026-10-20"
+          "checkedAt": "2026-12-19"
         },
         {
           "id": "upr-site",
@@ -3413,11 +4287,15 @@
       ],
       "officialWebsite": "https://upr.fr/",
       "notes": [
-        "L’UPR est classée dans ce fichier pour son souverainisme ; ce rangement documentaire ne l’assigne pas à la droite."
+        "Les archives de 2022 permettent de consulter les positions défendues lors de la campagne précédente."
       ],
       "unknowns": [
         "Le site annonce explicitement le programme présidentiel 2027 comme non encore publié ; les éditions 2012, 2017 et 2022 sont des archives."
-      ]
+      ],
+      "identity": {
+        "position": "Souverainiste",
+        "color": "#00737C"
+      }
     },
     {
       "id": "resistons",
@@ -3430,12 +4308,21 @@
           "role": "Président de Résistons !",
           "sourceIds": [
             "resistons-legal"
-          ]
+          ],
+          "personId": "jean-lassalle",
+          "portrait": {
+            "file": "jean-lassalle.jpg",
+            "version": "6433def292583cd0",
+            "author": "Antoine Lamielle",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Lassalle.jpg"
+          }
         }
       ],
       "election2027": {
         "status": "conditional",
-        "summary": "Jean Lassalle a engagé une collecte afin de pouvoir se présenter. Une confirmation définitive de sa candidature n’a pas été vérifiée dans les sources primaires consultées.",
+        "summary": "Après deux candidatures en 2017 et 2022, Jean Lassalle a lancé une collecte à l’été 2026 pour financer une troisième campagne. La fiche distingue cette démarche d’une candidature officiellement validée.",
         "people": [
           {
             "name": "Jean Lassalle",
@@ -3443,12 +4330,22 @@
             "sourceIds": [
               "resistons-site",
               "resistons-cagnotte"
-            ]
+            ],
+            "personId": "jean-lassalle",
+            "portrait": {
+              "file": "jean-lassalle.jpg",
+              "version": "6433def292583cd0",
+              "author": "Antoine Lamielle",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Lassalle.jpg"
+            }
           }
         ],
         "sourceIds": [
           "resistons-site",
-          "resistons-cagnotte"
+          "resistons-cagnotte",
+          "actu-resistons"
         ]
       },
       "proposals": [
@@ -3531,6 +4428,14 @@
           "url": "https://www.europe1.fr/politique/presidentielle-jean-lassalle-lance-une-cagnotte-pour-financer-sa-candidature-970134",
           "publishedAt": "2026-07-10",
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "actu-resistons",
+          "title": "Panorama des candidatures et intentions pour 2027",
+          "publisher": "TF1 Info",
+          "url": "https://www.tf1info.fr/politique/election-presidentielle-2027-liste-des-candidats-deja-declares-2447104.html",
+          "publishedAt": null,
+          "checkedAt": "2026-12-19"
         }
       ],
       "officialWebsite": "https://resistons-france.fr/",
@@ -3539,7 +4444,11 @@
       ],
       "unknowns": [
         "La candidature dépend des moyens réunis ; ne pas compter Jean Lassalle comme candidat définitivement confirmé."
-      ]
+      ],
+      "identity": {
+        "position": "Centre",
+        "color": "#E73B3B"
+      }
     },
     {
       "id": "nouvelle-energie",
@@ -3552,23 +4461,42 @@
           "role": "Président de Nouvelle Énergie",
           "sourceIds": [
             "ne-direction"
-          ]
+          ],
+          "personId": "david-lisnard",
+          "portrait": {
+            "file": "david-lisnard.jpg",
+            "version": "ff085a193264e835",
+            "author": "Grégor Sauvagère",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg"
+          }
         }
       ],
       "election2027": {
         "status": "declared",
-        "summary": "David Lisnard a annoncé sa candidature ; Nouvelle Énergie la confirme dans un article du 2 avril 2026 après son passage au journal de France 2.",
+        "summary": "Après son premier meeting de campagne à Lyon, David Lisnard a précisé ses propositions sur les salaires, les retraites et le système de santé le 15 décembre 2026.",
         "people": [
           {
             "name": "David Lisnard",
             "status": "Candidat déclaré de Nouvelle Énergie",
             "sourceIds": [
               "ne-candidature"
-            ]
+            ],
+            "personId": "david-lisnard",
+            "portrait": {
+              "file": "david-lisnard.jpg",
+              "version": "ff085a193264e835",
+              "author": "Grégor Sauvagère",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg"
+            }
           }
         ],
         "sourceIds": [
-          "ne-candidature"
+          "ne-candidature",
+          "actu-nouvelle-energie"
         ]
       },
       "proposals": [
@@ -3631,6 +4559,28 @@
             "ne-immigration",
             "ne-programme"
           ]
+        },
+        {
+          "id": "ne-retraites",
+          "theme": "Retraites",
+          "title": "Ajouter une part de capitalisation aux retraites",
+          "summary": "Une partie de la retraite serait financée par une épargne accumulée au fil de la carrière.",
+          "detail": "David Lisnard défend un complément au système actuel. Les modalités de transition et la répartition des cotisations restent à préciser dans cet entretien.",
+          "context": "Entretien sur RTL le 15 décembre 2026, publié par Nouvelle Énergie le 18 décembre.",
+          "sourceIds": [
+            "actu-nouvelle-energie"
+          ]
+        },
+        {
+          "id": "ne-cotisations",
+          "theme": "Travail",
+          "title": "Baisser les cotisations pour augmenter le salaire net",
+          "summary": "Le candidat veut réduire l’écart entre la rémunération brute et la somme reçue par le salarié.",
+          "detail": "L’effet sur chaque fiche de paie dépendrait notamment des cotisations concernées et des taux retenus.",
+          "context": "Entretien sur RTL du 15 décembre 2026.",
+          "sourceIds": [
+            "actu-nouvelle-energie"
+          ]
         }
       ],
       "sources": [
@@ -3681,6 +4631,14 @@
           "url": "https://www.unenouvelleenergie.fr/notre-programme/immigration/",
           "publishedAt": null,
           "checkedAt": "2026-10-20"
+        },
+        {
+          "id": "actu-nouvelle-energie",
+          "title": "David Lisnard précise son projet sur RTL",
+          "publisher": "Nouvelle Énergie",
+          "url": "https://www.unenouvelleenergie.fr/sur-rtl-david-lisnard-precise-son-projet-liberer-le-travail-sauver-notre-modele-social-et-restaurer-lautorite/",
+          "publishedAt": "2026-12-18",
+          "checkedAt": "2026-12-19"
         }
       ],
       "officialWebsite": "https://www.unenouvelleenergie.fr/",
@@ -3689,7 +4647,11 @@
       ],
       "unknowns": [
         "Les pages thématiques ne donnent pas toutes une date de publication ; la date de consultation indique quand elles ont été vérifiées, pas quand elles ont été créées."
-      ]
+      ],
+      "identity": {
+        "position": "Droite",
+        "color": "#FBAE51"
+      }
     },
     {
       "id": "nous-france",
@@ -3702,12 +4664,21 @@
           "role": "Président de Nous France",
           "sourceIds": [
             "nf-direction"
-          ]
+          ],
+          "personId": "xavier-bertrand",
+          "portrait": {
+            "file": "xavier-bertrand.jpg",
+            "version": "1d43207e370dc3cd",
+            "author": "Claudio Centonze / European Union, 2025 / EC - Audiovisual Service",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xavier_Bertrand_-_2025_(cropped).jpg"
+          }
         }
       ],
       "election2027": {
         "status": "conditional",
-        "summary": "Dans un entretien du 7 décembre, Xavier Bertrand annonce vouloir déclarer sa candidature en janvier 2027.",
+        "summary": "Dans un entretien du 7 décembre 2026, Xavier Bertrand dit vouloir se déclarer en janvier 2027. Cette intention reste distincte de la candidature de Bruno Retailleau, désigné par Les Républicains.",
         "people": [
           {
             "name": "Xavier Bertrand",
@@ -3716,7 +4687,16 @@
               "nf-aout",
               "nf-septembre",
               "nf-dec"
-            ]
+            ],
+            "personId": "xavier-bertrand",
+            "portrait": {
+              "file": "xavier-bertrand.jpg",
+              "version": "1d43207e370dc3cd",
+              "author": "Claudio Centonze / European Union, 2025 / EC - Audiovisual Service",
+              "license": "CC BY 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xavier_Bertrand_-_2025_(cropped).jpg"
+            }
           }
         ],
         "sourceIds": [
@@ -3799,7 +4779,7 @@
           "publisher": "Nous France, entretien à La Voix du Nord",
           "url": "https://www.nousfrance.fr/2026/12/etre-le-candidat-de-plus-aujourdhui-ce-serait-une-erreur-pourquoi-xavier-bertrand-attend-son-heure-pour-se-declarer-a-la-presidentielle-la-voix-du-nord/",
           "publishedAt": null,
-          "checkedAt": "2026-12-12"
+          "checkedAt": "2026-12-19"
         }
       ],
       "officialWebsite": "https://www.nousfrance.fr/",
@@ -3808,7 +4788,11 @@
       ],
       "unknowns": [
         "La déclaration formelle annoncée pour janvier reste à suivre."
-      ]
+      ],
+      "identity": {
+        "position": "Droite",
+        "color": "#193657"
+      }
     }
   ],
   "additionalCandidates": [
@@ -3864,7 +4848,7 @@
           "publisher": "TF1 Info",
           "url": "https://www.tf1info.fr/politique/election-presidentielle-2027-liste-des-candidats-deja-declares-2447104.html",
           "publishedAt": null,
-          "checkedAt": "2026-10-20"
+          "checkedAt": "2026-12-19"
         },
         {
           "id": "platret-local",
@@ -3881,7 +4865,16 @@
       "unknowns": [
         "Aucun site de campagne officiel ni programme intégral retrouvé.",
         "Les mesures reposent sur un compte rendu de presse : elles ne doivent pas être présentées comme extraites d’un programme officiel."
-      ]
+      ],
+      "personId": "gilles-platret",
+      "portrait": {
+        "file": "gilles-platret.jpg",
+        "version": "98ce1bcb7771a3b2",
+        "author": "Jérémy Viger",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:GPlatret.jpg"
+      }
     }
   ]
 }

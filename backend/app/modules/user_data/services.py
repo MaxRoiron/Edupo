@@ -36,32 +36,11 @@ def add_user_data(session: Session, user_data: UserDataCreate, user_id: int) -> 
     )
 
 def update_user_data(session: Session, user_data: UserData, data_update: UserDataUpdate) -> UserDataView:
-    if data_update.age is not None:
-        user_data.age = data_update.age
-
-    if data_update.phone_number is not None:
-        if data_update.phone_number == "":
-            user_data.phone_number = None
-        else:
-            user_data.phone_number = data_update.phone_number
-
-    if data_update.professional_status_id is not None:
-        if data_update.professional_status_id == -1:
-            user_data.professional_status_id = None
-        else:
-            user_data.professional_status_id = data_update.professional_status_id
-
-    if data_update.social_status_id is not None:
-        if data_update.social_status_id == -1:
-            user_data.social_status_id = None
-        else:
-            user_data.social_status_id = data_update.social_status_id
-
-    if data_update.gender_identity_id is not None:
-        if data_update.gender_identity_id == -1:
-            user_data.gender_identity_id = None
-        else:
-            user_data.gender_identity_id = data_update.gender_identity_id
+    # An omitted field is unchanged. Explicit null removes the value.
+    for key, value in data_update.model_dump(exclude_unset=True).items():
+        if (key.endswith("_id") and value == -1) or value == "":
+            value = None  # Backwards compatibility for earlier clients.
+        setattr(user_data, key, value)
 
     session.add(user_data)
     session.commit()

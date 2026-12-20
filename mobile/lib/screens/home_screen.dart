@@ -33,7 +33,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               !_scrollController.position.isScrollingNotifier.value),
     )..addListener(_onFeedChanged);
     _scrollController.addListener(_onScroll);
-    unawaited(_feed.refresh(sync: true));
+    unawaited(_feed.refresh());
   }
 
   void _onFeedChanged() {
@@ -72,7 +72,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      unawaited(_feed.refresh(sync: true, preservePosition: true));
+      unawaited(_feed.resume());
     }
   }
 
@@ -114,7 +114,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           children: [
             RefreshIndicator(
               color: Civic.blue,
-              onRefresh: () => _feed.refresh(sync: true),
+              onRefresh: () => _feed.refresh(),
               child: CustomScrollView(
                 key: const PageStorageKey('laws'),
                 controller: _scrollController,
@@ -142,12 +142,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           spacing: 12,
                           runSpacing: 8,
                           children: [
-                            Text(
-                              _feed.group == 'pending'
-                                  ? 'Au cœur du débat'
-                                  : 'Les décisions de l’Assemblée',
-                              style: Civic.heading(19),
-                            ),
+                            Text(switch (_feed.group) {
+                              'pending' => 'Au cœur du débat',
+                              'ordinances' => 'Les ordonnances',
+                              _ => 'Les décisions de l’Assemblée',
+                            }, style: Civic.heading(19)),
                             Text(
                               '${_feed.laws.length} textes affichés',
                               style: const TextStyle(
@@ -160,12 +159,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       ),
                     ),
                   ),
-                  if (_feed.syncWarning != null)
+                  if (_feed.partialFeed && _feed.error == null)
                     SliverToBoxAdapter(
                       child: _center(
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
-                          child: CivicNotice(message: _feed.syncWarning!),
+                        const Padding(
+                          padding: EdgeInsets.fromLTRB(24, 0, 24, 16),
+                          child: CivicNotice(
+                            message:
+                                'Une source est momentanément indisponible. Certains textes peuvent être anciens.',
+                          ),
                         ),
                       ),
                     ),
@@ -180,10 +182,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             action: 'Réessayer',
                             onAction: () => _lastLoadWasMore
                                 ? _feed.loadMore()
-                                : _feed.refresh(
-                                    sync: true,
-                                    preservePosition: true,
-                                  ),
+                                : _feed.refresh(preservePosition: true),
                           ),
                         ),
                       ),
@@ -303,9 +302,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     const Spacer(),
                     IconButton(
                       tooltip: 'Actualiser les lois',
-                      onPressed: _feed.loading
-                          ? null
-                          : () => _feed.refresh(sync: true),
+                      onPressed: _feed.loading ? null : () => _feed.refresh(),
                       icon: const Icon(
                         Icons.refresh_rounded,
                         color: Civic.muted,
@@ -369,16 +366,44 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     child: Column(
       children: [
         Expanded(
-          child: Row(
-            children: [
-              Expanded(
-                child: _tab('À venir', 'pending', Icons.schedule_rounded),
-              ),
-              const SizedBox(width: 6),
-              Expanded(
-                child: _tab('Déjà votées', 'voted', Icons.how_to_vote_outlined),
-              ),
-            ],
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final scale = MediaQuery.textScalerOf(context).scale(13) / 13;
+              final minWidth = constraints.maxWidth >= 495 ? 164.0 : 108.0;
+              final width = ((constraints.maxWidth - 12) / 3).clamp(
+                minWidth * scale,
+                double.infinity,
+              );
+              return SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: width,
+                      child: _tab('À venir', 'pending', Icons.schedule_rounded),
+                    ),
+                    const SizedBox(width: 6),
+                    SizedBox(
+                      width: width,
+                      child: _tab(
+                        'Déjà votées',
+                        'voted',
+                        Icons.how_to_vote_outlined,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    SizedBox(
+                      width: width,
+                      child: _tab(
+                        'Ordonnances',
+                        'ordinances',
+                        Icons.description_outlined,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
         ),
         const SizedBox(height: 12),
@@ -432,6 +457,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   Widget _tab(String label, String group, IconData icon) {
     final selected = _feed.group == group;
+    final compact = MediaQuery.sizeOf(context).width < 550;
     return Semantics(
       selected: selected,
       child: Material(
@@ -446,16 +472,21 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 52),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+              padding: EdgeInsets.symmetric(
+                horizontal: compact ? 4 : 10,
+                vertical: 10,
+              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    icon,
-                    size: 18,
-                    color: selected ? Colors.white : Civic.muted,
-                  ),
-                  const SizedBox(width: 8),
+                  if (!compact) ...[
+                    Icon(
+                      icon,
+                      size: 18,
+                      color: selected ? Colors.white : Civic.muted,
+                    ),
+                    const SizedBox(width: 8),
+                  ],
                   Flexible(
                     child: Text(
                       label,
@@ -484,8 +515,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         const Icon(Icons.manage_search_rounded, color: Civic.blue, size: 40),
         const SizedBox(height: 16),
         Text(
-          _feed.syncing && _feed.query.isEmpty
-              ? 'Les textes arrivent.'
+          _feed.group == 'ordinances'
+              ? 'Aucune ordonnance trouvée.'
               : 'Aucune loi trouvée.',
           style: Civic.heading(23),
           textAlign: TextAlign.center,

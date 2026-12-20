@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "version": "2026-12-18",
+  "notice": "Version de test du 18 décembre 2026. Textes provisoires à valider avant publication. Utilisez uniquement des données fictives.",
+  "sections": {
+    "Conditions générales d’utilisation": "Édupo est un outil pédagogique de découverte des institutions et de la vie politique. La consultation est libre. Utilisez votre propre compte, gardez vos accès confidentiels et respectez les droits des auteurs. Les tentatives d’accès aux comptes d’autrui et la perturbation du service sont interdites. Les résumés peuvent évoluer. Consultez les documents officiels pour vérifier une information. Les avis sont personnels et ne participent à aucun scrutin officiel.",
+    "Données du compte": "L’adresse e-mail, le nom et le mot de passe stocké sous forme hachée permettent la connexion. Les informations facultatives servent à personnaliser votre fiche. L’administration du service a accès à la liste des comptes. Les favoris et les archives sont liés à votre compte pour retrouver vos lectures.",
+    "Opinions politiques": "Vos avis pour, contre ou abstention peuvent révéler vos opinions politiques. Avec votre accord, Édupo conserve chaque choix, la loi et la date dans votre compte pour votre historique privé. Vous pouvez consulter les lois sans accepter et retirer votre accord dans Compte pour effacer tous vos avis.",
+    "Proximité avec les partis": "Ce calcul privé et indicatif compare vos choix aux positions disponibles pour chaque parti. Le pourcentage correspond aux positions identiques parmi les lois communes, abstentions incluses. Ce résultat ne constitue ni un sondage ni une consigne de vote. Vous pouvez désactiver le calcul sans effacer vos avis.",
+    "Vos droits": "Depuis Compte, vous pouvez modifier vos informations, retirer vos accords, exporter vos données ou supprimer votre compte. Vous pouvez adresser une réclamation à la CNIL.",
+    "Sources et crédits": "Données ouvertes de l’Assemblée nationale. Consultez les sources officielles sur chaque fiche. Les programmes et portraits disposent de sources et de crédits dans les dossiers des partis. Les logos identifient les formations sans suggérer leur soutien. Fonds cartographiques issus de Natural Earth.",
+    "Mentions à compléter avant publication": "L’éditeur, le responsable du traitement, leurs contacts, l’hébergeur, les durées de conservation et les conditions d’âge restent à confirmer."
+  }
+}

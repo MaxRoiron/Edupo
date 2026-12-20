@@ -1,0 +1,69 @@
+name: edupo-production
+x-app: &app
+  build:
+    context: .
+    dockerfile: Dockerfile.production
+  env_file: .env.production
+  volumes:
+    - laws:/app/.cache/laws
+  environment: &environment
+    PYTHONUNBUFFERED: "1"
+    POSTGRES_SERVER: db
+    LAW_SOURCE_CACHE_DIR: /app/.cache/laws
+    LAW_SYNC_ENABLED: "false"
+    LAW_SYNC_DEDICATED: "true"
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    env_file: .env.production
+    volumes:
+      - postgres:/var/lib/postgresql/data
+
+  migrate:
+    <<: *app
+    command: ["sh", "-ec", "alembic upgrade head && python seed_data.py"]
+    healthcheck:
+      disable: true
+    depends_on:
+      db:
+        condition: service_healthy
+
+  backend:
+    <<: *app
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - laws:/app/.cache/laws:ro
+      - ./catalog:/app/catalog:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    environment:
+      <<: *environment
+      EDUPO_RELOAD: "false"
+      ALLOW_LOCAL_DEV_ORIGINS: "false"
+
+  law-worker:
+    <<: *app
+    command: ["python", "-m", "app.worker"]
+    healthcheck:
+      disable: true
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    environment:
+      <<: *environment
+      LAW_SYNC_ENABLED: "true"
+
+volumes:
+  postgres:
+  laws:

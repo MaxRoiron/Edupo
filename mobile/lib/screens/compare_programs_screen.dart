@@ -189,7 +189,7 @@ class _CompareProgramsScreenState extends State<CompareProgramsScreen> {
 
   Widget _partyPicker(int slot) {
     final party = _pair[slot];
-    final identity = politicalIdentity(party.id);
+    final identity = party.identity;
     return Material(
       color: identity.surface,
       shape: RoundedRectangleBorder(

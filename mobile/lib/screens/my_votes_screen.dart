@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import '../widgets/civic_alert.dart';
 
 import '../models/law.dart';
 import '../services/api_service.dart';
+import 'sign_in_prompt.dart';
 import '../theme/civic_theme.dart';
 import '../widgets/civic_components.dart';
 import 'law_detail_screen.dart';
+import 'privacy_screen.dart';
 
 class MyVotesScreen extends StatefulWidget {
   const MyVotesScreen({super.key});
@@ -20,11 +23,10 @@ class _MyVotesScreenState extends State<MyVotesScreen> {
   String? _error;
 
   List<Map<String, dynamic>> get _visibleVotes {
-    if (!_thisWeek) return _votes;
+    if (!_thisWeek || _total != null) return _votes;
     final now = DateTime.now();
-    final day = DateTime(now.year, now.month, now.day);
-    final start = day.subtract(Duration(days: now.weekday - DateTime.monday));
-    final end = start.add(const Duration(days: 7));
+    final start = DateTime(now.year, now.month, now.day - now.weekday + 1);
+    final end = DateTime(start.year, start.month, start.day + 7);
     return _votes.where((vote) {
       final timestamp = DateTime.tryParse(vote['voted_at']?.toString() ?? '');
       if (timestamp == null) return false;
@@ -39,17 +41,55 @@ class _MyVotesScreenState extends State<MyVotesScreen> {
     _load();
   }
 
-  Future<void> _load() async {
+  bool _hasMore = false, _hasUndated = false;
+  int? _total, _results;
+  int _revision = 0;
+  DateTime? _since, _until;
+  void _selectPeriod(bool weekly) {
+    if (_thisWeek == weekly) return;
+    _thisWeek = weekly;
+    // Never show the previous period's figures under a new label.
+    _votes = [];
+    _total = _results = null;
+    _hasMore = _hasUndated = false;
+    _load();
+  }
+
+  Future<void> _load({bool more = false}) async {
     setState(() {
       _loading = true;
       _error = null;
     });
-    final response = await ApiService.getMyVotes();
-    if (!mounted) return;
+    final revision = ++_revision;
+    if (!more) {
+      final now = DateTime.now();
+      final start = DateTime(now.year, now.month, now.day - now.weekday + 1);
+      _since = _thisWeek ? start : null;
+      _until = _thisWeek
+          ? DateTime(start.year, start.month, start.day + 7)
+          : null;
+    }
+    final response = await ApiService.getMyVotes(
+      overview: true,
+      since: _since,
+      until: _until,
+      offset: more ? _votes.length : 0,
+    );
+    if (!mounted || revision != _revision) return;
+    if (handlePrivateAccess(context, response)) return;
     setState(() {
       _loading = false;
       if (response.success) {
-        _votes = List<Map<String, dynamic>>.from(response.data?['list'] ?? []);
+        final page = List<Map<String, dynamic>>.from(
+          response.data?['items'] ?? response.data?['list'] ?? [],
+        );
+        _votes = more ? [..._votes, ...page] : page;
+        _total = response.data?['total'];
+        _results = response.data?['with_results'];
+        _hasUndated = response.data?['has_undated'] == true;
+        _hasMore = _total == null
+            ? page.length == ApiService.pageSize
+            : _votes.length < _total!;
       } else {
         _error =
             response.message ?? 'Vos votes sont momentanément indisponibles.';
@@ -57,13 +97,33 @@ class _MyVotesScreenState extends State<MyVotesScreen> {
     });
   }
 
+  Future<void> _remove(Map<String, dynamic> item) async {
+    final agreed = await confirmChoice(
+      context,
+      'Retirer mon avis ?',
+      item['title']?.toString() ?? 'Loi',
+      'Retirer mon avis',
+      destructive: true,
+    );
+    if (!mounted || !agreed) return;
+    final result = await ApiService.removeVote(item['law_id'].toString());
+    if (!mounted) return;
+    if (handlePrivateAccess(context, result)) return;
+    if (result.success) {
+      await _load();
+    } else {
+      await CivicAlert.error(
+        context,
+        result.message ?? 'Suppression impossible.',
+      );
+    }
+  }
+
   Future<void> _openLaw(Map<String, dynamic> item) async {
     final response = await ApiService.getLaw(item['law_id'].toString());
     if (!mounted) return;
     if (!response.success || response.data == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Cette fiche n’est pas disponible.')),
-      );
+      await CivicAlert.error(context, 'Cette fiche n’est pas disponible.');
       return;
     }
     await Navigator.of(context).push(
@@ -133,26 +193,31 @@ class _MyVotesScreenState extends State<MyVotesScreen> {
                             const SizedBox(height: 25),
                             if (!_loading &&
                                 _error == null &&
-                                _votes.isNotEmpty) ...[
+                                (_votes.isNotEmpty || _thisWeek)) ...[
                               Wrap(
                                 spacing: 8,
                                 children: [
                                   ChoiceChip(
                                     label: const Text('Tous mes votes'),
                                     selected: !_thisWeek,
-                                    onSelected: (_) =>
-                                        setState(() => _thisWeek = false),
+                                    onSelected: (_) => _selectPeriod(false),
                                   ),
                                   ChoiceChip(
                                     label: const Text('Cette semaine'),
                                     selected: _thisWeek,
-                                    onSelected: (_) =>
-                                        setState(() => _thisWeek = true),
+                                    onSelected: (_) => _selectPeriod(true),
                                   ),
                                 ],
                               ),
                               const SizedBox(height: 16),
-                              _summary(visible.length, results),
+                              _summary(
+                                _total ?? visible.length,
+                                _results ?? results,
+                              ),
+                              if (_hasMore && _total == null)
+                                const Text(
+                                  'Bilan des avis chargés. Affichez la suite pour compléter le total.',
+                                ),
                             ],
                             if (_loading)
                               const Padding(
@@ -171,12 +236,19 @@ class _MyVotesScreenState extends State<MyVotesScreen> {
                             else if (visible.isEmpty)
                               _empty(
                                 weekly: _thisWeek,
-                                hasHistorical: _votes.any(
-                                  (vote) => vote['voted_at'] == null,
-                                ),
+                                hasHistorical:
+                                    _hasUndated ||
+                                    _votes.any(
+                                      (vote) => vote['voted_at'] == null,
+                                    ),
                               )
                             else
                               ...visible.map(_voteCard),
+                            if (_hasMore && !_loading && _error == null)
+                              TextButton(
+                                onPressed: () => _load(more: true),
+                                child: const Text('Afficher la suite'),
+                              ),
                           ],
                         ),
                       ),
@@ -329,6 +401,11 @@ class _MyVotesScreenState extends State<MyVotesScreen> {
               label: const Text('Relire la fiche'),
             ),
           ],
+          TextButton.icon(
+            onPressed: () => _remove(item),
+            icon: const Icon(Icons.delete_outline, size: 17),
+            label: const Text('Retirer mon avis'),
+          ),
         ],
       ),
     );

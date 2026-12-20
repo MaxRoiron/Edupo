@@ -1,6 +1,8 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../services/api_service.dart';
+import 'sign_in_prompt.dart';
 import '../theme/civic_theme.dart';
 import '../widgets/civic_components.dart';
 
@@ -95,6 +97,7 @@ class _AccountEditScreenState extends State<AccountEditScreen> {
       _busy = false;
       _error = response.success ? null : response.message;
     });
+    if (handlePrivateAccess(context, response)) return;
     if (response.success) Navigator.of(context).pop(true);
   }
 
@@ -200,8 +203,9 @@ class _AccountEditScreenState extends State<AccountEditScreen> {
                           validator: (value) =>
                               value != null &&
                                   value.isNotEmpty &&
-                                  value.length < 6
-                              ? 'Utilisez au moins 6 caractères.'
+                                  (value.runes.length < 12 ||
+                                      utf8.encode(value).length > 72)
+                              ? 'Utilisez au moins 12 caractères et au maximum 72 octets.'
                               : null,
                         ),
                         const SizedBox(height: 18),

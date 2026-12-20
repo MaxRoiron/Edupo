@@ -6,11 +6,12 @@ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlmodel import Session, select
 
 from ..law.model import Law
+from ..law.services import read_law
 from .model import UserSavedLaw
 from .shemas import SavedLawUpdate
 
 
-def read_saved_laws(session: Session, user_id: int, collection: str) -> list[dict]:
+def read_saved_laws(session: Session, user_id: int, collection: str, offset: int = 0, limit: int = 50) -> list[dict]:
     query = (
         select(UserSavedLaw, Law)
         .join(Law, UserSavedLaw.law_id == Law.id)
@@ -40,11 +41,12 @@ def read_saved_laws(session: Session, user_id: int, collection: str) -> list[dic
             "archived": saved.archived,
             "updated_at": saved.updated_at,
         }
-        for saved, law in session.exec(query).all()
+        for saved, law in session.exec(query.offset(offset).limit(limit)).all()
     ]
 
 
 def read_saved_state(session: Session, user_id: int, law_id: int) -> dict:
+    law_id = read_law(session, law_id).id
     saved = session.exec(
         select(UserSavedLaw).where(
             UserSavedLaw.user_id == user_id, UserSavedLaw.law_id == law_id
@@ -60,9 +62,8 @@ def read_saved_state(session: Session, user_id: int, law_id: int) -> dict:
 def update_saved_state(
     session: Session, user_id: int, law_id: int, choice: SavedLawUpdate
 ) -> dict:
-    law = session.get(Law, law_id)
-    if law is None:
-        raise HTTPException(status_code=404, detail="Loi indisponible")
+    law = read_law(session, law_id)
+    law_id = law.id
     if not law.is_active or law.hidden_by_admin:
         if choice.favorite is True or choice.archived is True:
             raise HTTPException(status_code=404, detail="Loi indisponible")
@@ -98,6 +99,7 @@ def update_saved_state(
 
 
 def clear_saved_state(session: Session, user_id: int, law_id: int) -> dict:
+    law_id = read_law(session, law_id).id
     saved = session.exec(
         select(UserSavedLaw).where(
             UserSavedLaw.user_id == user_id, UserSavedLaw.law_id == law_id

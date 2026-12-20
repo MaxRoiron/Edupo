@@ -22,6 +22,10 @@ class Law(SQLModel, table=True):
     )
     description_source_url: str | None = None
     status: str = Field(default="unknown", index=True)
+    stage: str | None = None
+    stage_date: datetime.date | None = None
+    scheduled_event: str | None = None
+    scheduled_date: datetime.date | None = None
     relevance: int = Field(default=0)
     updated_at: datetime.datetime = Field(
         default_factory=lambda: datetime.datetime.now(datetime.UTC)
@@ -87,3 +91,12 @@ class LawSyncState(SQLModel, table=True):
     etag: str | None = None
     modified: str | None = None
     content_hash: str | None = None
+
+
+class LawRefresh(SQLModel, table=True):
+    """Singleton manual job. All timestamps are stored as naive UTC."""
+    id: int = Field(default=1, primary_key=True, sa_column_kwargs={"autoincrement": False})
+    status: str
+    requested_at: datetime.datetime
+    started_at: datetime.datetime | None = None
+    finished_at: datetime.datetime | None = None

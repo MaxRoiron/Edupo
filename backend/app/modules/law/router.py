@@ -1,8 +1,9 @@
-from ...core import get_session
+from ...core import get_session, settings
+from .refresh import enqueue
 from ..users import User, get_current_user
 from fastapi import APIRouter, Depends, HTTPException, status
 from .shemas import LawView, LawCreate, LawUpdate, VoteCreate, VoteUpdate, Voteview
-from .services import read_all_law, read_law, add_law, update_law, delete_law
+from .services import public_laws, read_all_law, read_law, add_law, update_law, delete_law
 from .services import read_all_vote, read_vote, add_vote, update_vote, delete_vote
 from .scraper import resync_voted_laws
 
@@ -11,54 +12,54 @@ from sqlmodel import Session
 router = APIRouter()
 
 from typing import Literal
-from fastapi import Query
-from .scraper import synchronize_laws
+from fastapi import Query, Response
+from ..consents import lock_account, require_choice
 from .assembly_votes import assembly_vote_result, political_groups
-from .model import LawScrutin
+from .model import LawScrutin, LawSyncState
 from .services import read_citizen_vote, save_citizen_vote
 from .shemas import CitizenVoteInput, CitizenVoteView
 from sqlmodel import select
 
 
-@router.post("/law/sync", tags=["Law"])
-async def synchronize_endpoint():
-    """Refresh on client launch. Shared job + database lock + short cooldown."""
-    return await synchronize_laws()
-
-
-@router.get("/law/sync/status", tags=["Law"])
-def synchronization_status(session: Session = Depends(get_session)):
-    from .model import LawSyncState
-
-    return session.exec(select(LawSyncState)).all()
-
-
 @router.get("/law/assembly_votes/{scrutin_id}", tags=["Law"])
-def fetch_assembly_votes(scrutin_id: str, session: Session = Depends(get_session)):
+def fetch_assembly_votes(scrutin_id: str, session: Session = Depends(get_session), compact: bool = False):
     row = session.exec(select(LawScrutin).where(LawScrutin.uid == scrutin_id)).first()
     if row is None:
         raise HTTPException(
             status_code=404, detail="Aucun scrutin officiel disponible pour ce texte"
         )
-    return assembly_vote_result(row.payload, political_groups())
+    return assembly_vote_result(row.payload, political_groups(), compact=compact)
 
 
 @router.post("/admin/law/resync-voted", tags=["Admin"])
-async def resync_voted_laws_endpoint(user: User = Depends(get_current_user)):
+async def resync_voted_laws_endpoint(response: Response, user: User = Depends(get_current_user),
+                                      session: Session = Depends(get_session)):
     if user.role != "admin":
         raise HTTPException(status_code=403, detail="Administration requise")
-    return await resync_voted_laws()
+    if settings.LAW_SYNC_DEDICATED:
+        job = enqueue(session)
+        if job["status"] in ("queued", "running"):
+            response.status_code = 202
+        return job
+    result = await resync_voted_laws()
+    if result.get("status") == "disabled":
+        raise HTTPException(503, "Synchronisation gérée par le service dédié")
+    return result
 
 
 @router.get("/law", response_model=list[LawView], tags=["Law"])
 def read_all_law_endpoint(
+    response: Response,
     session: Session = Depends(get_session),
-    group: Literal["pending", "voted"] | None = None,
+    group: Literal["pending", "voted", "ordinances"] | None = None,
     q: str = Query(default="", max_length=200),
     limit: int = Query(default=50, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
 ):
-    return read_all_law(session, group=group, query=q, limit=limit, offset=offset)
+    sync = session.get(LawSyncState, "sync")
+    if sync and sync.error:
+        response.headers["X-Edupo-Feed"] = "partial"
+    return public_laws(session, read_all_law(session, group=group, query=q, limit=limit, offset=offset))
 
 
 @router.get("/law/{id_law}/my-vote", response_model=CitizenVoteView, tags=["Law"])
@@ -67,7 +68,6 @@ def my_vote(
     session: Session = Depends(get_session),
     user: User = Depends(get_current_user),
 ):
-    read_law(session, id_law)
     return read_citizen_vote(session, id_law, user.id)
 
 
@@ -78,7 +78,21 @@ def vote_on_law(
     session: Session = Depends(get_session),
     user: User = Depends(get_current_user),
 ):
+    lock_account(session, user.id)
+    require_choice(session, user.id, "opinions")
     return save_citizen_vote(session, id_law, user.id, choice.position)
+
+
+@router.delete("/law/{id_law}/my-vote", tags=["Law"], status_code=204)
+def remove_opinion(id_law: int, session: Session = Depends(get_session),
+                   user: User = Depends(get_current_user)):
+    from sqlalchemy import delete
+    from ..user_vote.model import UserVote
+
+    lock_account(session, user.id)
+    law = read_law(session, id_law)
+    session.execute(delete(UserVote).where(UserVote.user_id == user.id, UserVote.law_id == law.id))
+    session.commit()
 
 
 @router.get("/law/{id_law}", response_model=LawView, tags=["Law"])
@@ -86,7 +100,7 @@ def read_law_endpoint(id_law: int, session: Session = Depends(get_session)):
     law = read_law(session, id_law)
     if law.source == "legacy" and not law.is_active:
         raise HTTPException(status_code=404, detail="Texte archivé non vérifié")
-    return law
+    return public_laws(session, [law])[0]
 
 
 @router.post(
@@ -116,7 +130,7 @@ def update_law_endpoint(
     session: Session = Depends(get_session),
     user: User = Depends(get_current_user),
 ):
-    if not user.role == "admin":
+    if user.role != "admin":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="You don't have permission to update a law",
@@ -130,7 +144,7 @@ def delete_law_endpoint(
     session: Session = Depends(get_session),
     user: User = Depends(get_current_user),
 ):
-    if not user.role == "admin":
+    if user.role != "admin":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="You don't have permission to delete a law",
@@ -181,7 +195,7 @@ def update_vote_endpoint(
     session: Session = Depends(get_session),
     user: User = Depends(get_current_user),
 ):
-    if not user.role == "admin":
+    if user.role != "admin":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="You don't have permission to update a vote",
@@ -195,7 +209,7 @@ def delete_vote_endpoint(
     session: Session = Depends(get_session),
     user: User = Depends(get_current_user),
 ):
-    if not user.role == "admin":
+    if user.role != "admin":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="You don't have permission to delete a vote",

@@ -39,11 +39,10 @@ class DesignFixtures {
   late final client = MockClient((request) async {
     requests.add(request);
     final path = request.url.path;
-    if (path == '/law/sync') {
-      if (scenario == 'partial') return json({'status': 'partial'});
-      return json({'status': 'cached', 'not_modified': true});
-    }
     if (path == '/law') {
+      if (scenario == 'partial') {
+        return http.Response('[]', 200, headers: {'x-edupo-feed': 'partial'});
+      }
       if (scenario == 'loading') return pending.future;
       if (scenario == 'error') return json({'detail': 'Unavailable'}, 503);
       if (scenario == 'empty' ||

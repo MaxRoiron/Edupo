@@ -522,7 +522,7 @@ def test_unchanged_sources_skip_reprocessing_but_are_revalidated(session, monkey
     )
     result = scraper._sync_once(False)
     assert result["status"] == "ok" and result["not_modified"]
-    assert len(calls) == 4
+    assert set(calls) == set(scraper.source_urls())
 
 
 def test_unlinked_subject_identity_is_namespaced_by_legislature():
@@ -618,4 +618,127 @@ def test_confirmed_dossier_absorbs_provisional_reading_and_saved_choices(session
     assert old.merged_into_id == canonical.id and old.scrutin_id is None
     saved = session.exec(select(UserSavedLaw)).one()
     assert saved.law_id == canonical.id and saved.favorite and saved.archived
+    from app.modules.user_saved_law.services import (
+        read_saved_state, clear_saved_state, update_saved_state, SavedLawUpdate
+    )
+    assert read_saved_state(session, test_user.id, old.id)["law_id"] == canonical.id
+    changed = update_saved_state(session, test_user.id, old.id, SavedLawUpdate(archived=False))
+    assert changed == {"law_id": canonical.id, "favorite": True, "archived": False}
+    assert clear_saved_state(session, test_user.id, old.id)["law_id"] == canonical.id
+    assert not read_saved_state(session, test_user.id, canonical.id)["favorite"]
     assert read_citizen_vote(session, canonical.id, test_user.id)["position"] == "pour"
+
+
+def test_ratification_and_ordinance_are_separate(client, session):
+    rss = parse_rss("""<rss><channel><item>
+    <title>Ordonnance n° 2026-21 du 1er février 2026 relative aux écoles</title>
+    <link>https://www.vie-publique.fr/loi/123</link>
+    </item></channel></rss>""".encode())
+    project = LawRecord("an:42", "Projet de loi ratifiant une ordonnance", "https://example.org/42",
+                        "assemblee", aliases={"https://example.org/42"})
+    records = {project.key: project}
+    merge_rss(records, rss, {rss[0].key: project.aliases})
+    assert len(records) == 2
+    persist_records(session, records, datetime(2026, 2, 5, tzinfo=timezone.utc))
+    session.commit()
+    ordinance, = client.get("/law?group=ordinances").json()
+    assert ordinance["title"].startswith("Ordonnance")
+    assert ordinance["stage_date"] == "2026-02-01"
+    assert not ordinance["vote_date"] and not ordinance["scrutin_id"]
+    assert client.get("/law?group=voted").json() == []
+    assert len(client.get("/law?group=pending").json()) == 1
+
+
+def dossier_with_decision(code="TSORTF06", kind="Decision_Type", step="ANLDEF-DEBATS-DEC"):
+    dossier = {
+        "@xsi:type": "DossierLegislatif_Type", "uid": "DLR5L17N42",
+        "titreDossier": {"titre": "Projet de loi de finances pour 2025", "titreChemin": "PLF_2025"},
+        "actesLegislatifs": [{
+            "@xsi:type": kind, "codeActe": step, "dateActe": "2025-02-10",
+            "statutConclusion": {"fam_code": code},
+        }],
+    }
+    return parse_dossiers(zipped({"json/dossierParlementaire/42.json": {"dossierParlementaire": dossier}}), 17)[0]
+
+
+def budget_ballot(number, reading, day):
+    return {
+        "uid": f"VTANR5L17V{number}", "numero": str(number), "dateScrutin": day,
+        "titre": f"l'ensemble du projet de loi de finances pour 2025 ({reading})",
+        "sort": {"code": "rejeté"},
+        "objet": {"dossierLegislatif": {"dossierRef": "DLR5L17N42"}},
+    }
+
+
+def test_prior_reading_is_not_a_ballot_on_49_3(session, client):
+    records = dossier_with_decision()
+    prior = budget_ballot(1, "première lecture", "2025-02-09")
+    parse_scrutins(zipped({"json/old.json": {"scrutin": prior}}), records, {}, 17)
+    persist_records(session, records, datetime(2025, 2, 11, tzinfo=timezone.utc))
+    session.commit()
+    law, = client.get("/law?group=voted").json()
+    assert (law["stage"], law["status"]) == ("adoption_49_3", "adopted")
+    assert law["scrutin_id"] is None and law["vote_date"] is None
+    assert law["readings"][0]["result"] == "rejeté"
+    assert law["readings"][0]["label"] == "première lecture"
+
+
+def test_new_reading_invalidates_previous_result_then_groups_by_ref(client, session):
+    records = dossier_with_decision(None, "DiscussionSeancePublique_Type", "ANNLEC-DEBATS")
+    prior = budget_ballot(1, "première lecture", "2025-02-09")
+    docs = {"json/old.json": {"scrutin": prior}}
+    parse_scrutins(zipped(docs), records, {}, 17)
+    record, = records.values()
+    assert record.status == "pending" and record.vote_date is None
+    records = dossier_with_decision(None, "DiscussionSeancePublique_Type", "ANNLEC-DEBATS")
+    recent = budget_ballot(2, "nouvelle lecture", "2025-02-11")
+    recent["sort"]["code"] = "adopté"
+    recent["titre"] = recent["titre"].replace("de finances pour 2025", "rectificative")
+    docs["json/new.json"] = {"scrutin": recent}
+    parse_scrutins(zipped(docs), records, {}, 17)
+    persist_records(session, records, datetime(2025, 2, 12, tzinfo=timezone.utc))
+    session.commit()
+    law, = client.get("/law?group=voted").json()
+    assert law["scrutin_id"] == recent["uid"]
+    assert [r["label"] for r in law["readings"]] == ["nouvelle lecture", "première lecture"]
+    assert client.get(f"/law/{law['id']}").json() == law
+
+
+@pytest.mark.parametrize("outcome,day,expected", [
+    ("adopté", 11, "pending"), ("rejeté", 10, "pending"), ("rejeté", 11, "adopted"),
+])
+def test_motions_require_positive_dated_confirmation(tmp_path, outcome, day, expected):
+    from app.modules.law.decisions import complete_decisions
+
+    records = dossier_with_decision(None, "DiscussionSeancePublique_Type", "ANLDEF-DEBATS")
+    motion = {
+        "uid": "VTANMOC", "typeVote": {"codeTypeVote": "MOC"},
+        "titre": "motion de censure (article 49, alinéa 3)",
+        "objet": {"dossierLegislatif": {"libelle": "Engagement sur le vote en lecture définitive du projet de loi de finances pour 2025"}},
+        "dateScrutin": "2025-02-11", "sort": {"code": outcome},
+    }
+    parse_scrutins(zipped({"json/m.json": {"scrutin": motion}}), records, {}, 17)
+    assert complete_decisions(records, tmp_path, offline=True) == int(outcome == "rejeté")
+    record, = records.values()
+    assert record.status == "pending" and not record.scrutins
+    (tmp_path / "decision-DLR5L17N42-2025-02-11.html").write_text(
+        "considéré comme adopté par l’Assemblée nationale en application de l’article 49, alinéa 3 "
+        f"dans les conditions de l’article 45, alinéa 4 le {day} février 2025, T.A. n° 42"
+    )
+    complete_decisions(records, tmp_path, offline=True)
+    assert record.status == expected and not record.vote_date
+
+
+def test_legacy_ordinance_aged_out_of_rss_keeps_identity(session, client):
+    now = datetime(2026, 2, 7, tzinfo=timezone.utc)
+    old = LawRecord("vp:91", "Ordonnance du 5 janvier 2026 relative au logement",
+                    "https://www.vie-publique.fr/loi/91", "vie_publique", status="unknown")
+    persist_records(session, {old.key: old}, now)
+    session.commit()
+    original_id = session.exec(select(Law.id)).one()
+    persist_records(session, {}, now)
+    session.commit()
+    ordinance, = client.get("/law?group=ordinances").json()
+    assert ordinance["id"] == original_id
+    assert ordinance["stage_date"] == "2026-01-05"
+    assert persist_records(session, {}, now)["updated"] == 0

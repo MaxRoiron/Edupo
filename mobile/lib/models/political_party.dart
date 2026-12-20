@@ -1,3 +1,5 @@
+import 'political_portraits.dart';
+
 /// Documentary data, deliberately independent from Flutter presentation.
 class PoliticalSource {
   const PoliticalSource({
@@ -22,7 +24,11 @@ class PoliticalSource {
 }
 
 class PoliticalPerson {
+  final PoliticalPortrait? portrait;
+  final String? personId;
   const PoliticalPerson({
+    this.portrait,
+    this.personId,
     required this.name,
     required this.role,
     required this.sourceIds,
@@ -31,10 +37,38 @@ class PoliticalPerson {
   final List<String> sourceIds;
   factory PoliticalPerson.fromJson(Map<String, dynamic> json) =>
       PoliticalPerson(
+        personId: json['personId'],
+        portrait: PoliticalPortrait.read(json),
         name: json['name'] as String,
         role: (json['role'] ?? json['status'] ?? '') as String,
         sourceIds: List<String>.unmodifiable(json['sourceIds'] as List),
       );
+}
+
+enum CampaignSection {
+  running('En lice'),
+  withdrawals('Retraits'),
+  other('Autres');
+
+  const CampaignSection(this.label);
+  final String label;
+
+  static CampaignSection classify(String status) => switch (status) {
+    'declared' => running,
+    'withdrawn' => withdrawals,
+    _ => other,
+  };
+}
+
+class Withdrawal {
+  const Withdrawal(this.name, this.date, this.outcome);
+  final String name, date, outcome;
+
+  factory Withdrawal.fromJson(Map<String, dynamic> json) => Withdrawal(
+    json['name'] as String,
+    json['date'] as String,
+    json['outcome'] as String,
+  );
 }
 
 class PresidentialPosition {
@@ -43,9 +77,15 @@ class PresidentialPosition {
     required this.summary,
     required this.people,
     required this.sourceIds,
+    this.withdrawal,
   });
   final String status, summary;
   final List<PoliticalPerson> people;
+  final Withdrawal? withdrawal;
+  // A party may now support another candidate after withdrawing its own.
+  CampaignSection get section => withdrawal != null
+      ? CampaignSection.withdrawals
+      : CampaignSection.classify(status);
   final List<String> sourceIds;
   bool get isDeclared => status == 'declared';
   String get label => switch (status) {
@@ -60,6 +100,9 @@ class PresidentialPosition {
       PresidentialPosition(
         status: json['status'] as String,
         summary: json['summary'] as String,
+        withdrawal: json['withdrawal'] == null
+            ? null
+            : Withdrawal.fromJson(json['withdrawal']),
         people: List.unmodifiable(
           (json['people'] as List).map((p) => PoliticalPerson.fromJson(p)),
         ),
@@ -92,7 +135,18 @@ class PoliticalProposal {
 }
 
 class PoliticalParty {
+  final String? orientation, referenceColor;
+  PoliticalPortrait? get representativePortrait {
+    final name = representative;
+    for (final person in [...leadership, ...election2027.people]) {
+      if (person.name == name) return person.portrait;
+    }
+    return null;
+  }
+
   const PoliticalParty({
+    this.orientation,
+    this.referenceColor,
     required this.id,
     required this.name,
     required this.abbreviation,
@@ -111,6 +165,16 @@ class PoliticalParty {
   final List<PoliticalProposal> proposals;
   final List<PoliticalSource> sources;
   final List<String> notes, unknowns;
+  String? get representative {
+    final withdrawn = election2027.withdrawal;
+    if (withdrawn != null) return withdrawn.name;
+    if (election2027.status == 'support' && leadership.isNotEmpty) {
+      return leadership.first.name;
+    }
+    return election2027.people.firstOrNull?.name ??
+        leadership.firstOrNull?.name;
+  }
+
   List<PoliticalSource> sourcesFor(List<String> ids) =>
       sources.where((s) => ids.contains(s.id)).toList(growable: false);
   bool matches(String query) => normalizePoliticalSearch(
@@ -118,6 +182,10 @@ class PoliticalParty {
       name,
       abbreviation,
       election2027.summary,
+      if (election2027.withdrawal case final withdrawal?) ...[
+        withdrawal.name,
+        withdrawal.outcome,
+      ],
       ...leadership.map((p) => p.name),
       ...election2027.people.map((p) => p.name),
       ...proposals.expand(
@@ -126,6 +194,8 @@ class PoliticalParty {
     ].join(' '),
   ).contains(normalizePoliticalSearch(query.trim()));
   factory PoliticalParty.fromJson(Map<String, dynamic> json) => PoliticalParty(
+    orientation: json['identity']?['position'],
+    referenceColor: json['identity']?['color'],
     id: json['id'] as String,
     name: json['name'] as String,
     abbreviation: json['abbreviation'] as String,
@@ -147,7 +217,9 @@ class PoliticalParty {
 }
 
 class IndependentCandidacy {
+  final PoliticalPortrait? portrait;
   const IndependentCandidacy({
+    this.portrait,
     required this.status,
     required this.name,
     required this.affiliation,
@@ -162,6 +234,7 @@ class IndependentCandidacy {
   final List<String> unknowns;
   factory IndependentCandidacy.fromJson(Map<String, dynamic> json) =>
       IndependentCandidacy(
+        portrait: PoliticalPortrait.read(json),
         status: json['status'] as String,
         name: json['name'] as String,
         affiliation: json['affiliation'] as String,
@@ -189,6 +262,20 @@ class PoliticalCatalog {
   final List<IndependentCandidacy> additionalCandidates;
   final List<PoliticalParty> parties;
   final List<PoliticalSource> sources;
+  PoliticalCatalog forSection(CampaignSection section) => PoliticalCatalog(
+    checkedAt: checkedAt,
+    scope: scope,
+    electionNotice: electionNotice,
+    parties: List.unmodifiable(
+      parties.where((p) => p.election2027.section == section),
+    ),
+    additionalCandidates: List.unmodifiable(
+      additionalCandidates.where(
+        (c) => CampaignSection.classify(c.status) == section,
+      ),
+    ),
+    sources: sources,
+  );
   factory PoliticalCatalog.fromJson(Map<String, dynamic> json) {
     if (json['schemaVersion'] != 1) {
       throw const FormatException('Unsupported political catalog version');

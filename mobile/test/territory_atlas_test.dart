@@ -40,7 +40,11 @@ void main() {
         final source = Uri.parse(info['source']!);
         expect(source.scheme, 'https');
         expect(source.host, isNotEmpty);
-        expect(DateTime.tryParse(info['verified']!), isNotNull);
+        final verified = DateTime.parse(info['verified']!);
+        expect(
+          DateTime.parse(info['leaderVerified']!).isBefore(verified),
+          isFalse,
+        );
       }
     });
   }

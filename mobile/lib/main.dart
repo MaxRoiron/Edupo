@@ -10,10 +10,13 @@ import 'screens/programs_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/structure_screen.dart';
 import 'game/screens/game_home_screen.dart';
+import 'game/data/game_repository.dart';
+import 'game/data/catalog_game_repository.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  GameRepository.instance = CatalogGameRepository();
   runApp(const EdupoApp());
 }
 
@@ -30,6 +33,7 @@ class _EdupoAppState extends State<EdupoApp> {
 
   void _selectPage(int index) {
     if (index == _currentIndex) return;
+    if (index == _gameTab) GameRepository.instance.prepare();
     HapticFeedback.selectionClick();
     setState(() {
       _currentIndex = index;

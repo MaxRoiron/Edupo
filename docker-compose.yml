@@ -1,31 +1,60 @@
+x-app: &app
+  build: ./backend
+  env_file: backend/.env
+  volumes:
+    - ./backend:/app
+  environment: &environment
+    PYTHONUNBUFFERED: "1"
+    POSTGRES_SERVER: db
+    LAW_SYNC_ENABLED: "false"
+    LAW_SYNC_DEDICATED: "true"
+
 services:
   db:
     image: postgres:17-alpine
-    restart: always
+    restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 20
-    env_file:
-      - backend/.env
-    ports:
-      - "5432:5432"
+    env_file: backend/.env
     volumes:
       - ./docker/postgres_data:/var/lib/postgresql/data
 
+  migrate:
+    <<: *app
+    command: ["sh", "-ec", "alembic upgrade head && python seed_data.py"]
+    healthcheck:
+      disable: true
+    depends_on:
+      db:
+        condition: service_healthy
+
   backend:
-    build: ./backend
+    <<: *app
     ports:
       - "8000:8000"
     volumes:
       - ./backend:/app
-    env_file:
-      - backend/.env
     depends_on:
-      db:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     restart: unless-stopped
     environment:
-      - PYTHONUNBUFFERED=1
-      - POSTGRES_SERVER=db
+      <<: *environment
+      EDUPO_RELOAD: "true"
+      ALLOW_LOCAL_DEV_ORIGINS: "true"
+
+  law-worker:
+    <<: *app
+    command: ["python", "-m", "app.worker"]
+    healthcheck:
+      disable: true
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    environment:
+      <<: *environment
+      LAW_SYNC_ENABLED: "true"

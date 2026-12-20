@@ -1,11 +1,27 @@
-from pydantic import BaseModel
 import datetime
+from typing import Annotated
+from pydantic import BaseModel, Field, AfterValidator, StringConstraints
+from ..consents import VERSION
+
+
+def check_password(value: str) -> str:
+    if len(value.encode()) > 72:
+        raise ValueError("Le mot de passe dépasse 72 octets.")
+    return value
+
+
+Password = Annotated[str, Field(min_length=12), AfterValidator(check_password)]
+Email = Annotated[str, StringConstraints(strip_whitespace=True, max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")]
+Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
+
+
 
 class UserCreate(BaseModel):
-    username: str
-    email: str
-    password: str
-    ggid: int | None = None
+    username: Name
+    email: Email
+    password: Password
+    terms_version: str = Field(pattern="^" + VERSION + "$")
+
 
 class UserView(BaseModel):
     id: int
@@ -21,17 +37,12 @@ class AdminUserView(BaseModel):
     email: str
     role: str
     created_at: datetime.datetime
-    age: int | None = None
-    phone_number: str | None = None
-    gender: str | None = None
-    profession: str | None = None
 
 class UserUpdate(BaseModel):
-    username: str | None = None
-    email: str | None = None
-    password: str | None = None
-    role: str | None = None
-    ggid: str | None = None
+    username: Name | None = None
+    email: Email | None = None
+    password: Password | None = None
+
 
 class LoginRequest(BaseModel):
     email: str

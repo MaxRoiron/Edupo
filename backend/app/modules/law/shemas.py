@@ -34,7 +34,16 @@ class LawUpdate(BaseModel):
     ) = None
 
 
+class ReadingView(BaseModel):
+    scrutin_id: str
+    date: datetime.date
+    label: str | None
+    result: str | None
+    source_url: str
+
+
 class LawView(BaseModel):
+    readings: list[ReadingView] = []
     id: int
     title: str
     description: str
@@ -48,6 +57,10 @@ class LawView(BaseModel):
     official_title: str | None = None
     short_title: str | None = None
     status: str = "unknown"
+    stage: str | None = None
+    stage_date: datetime.date | None = None
+    scheduled_event: str | None = None
+    scheduled_date: datetime.date | None = None
     source: str = "manual"
     source_urls: list[str] = []
     description_source_url: str | None = None

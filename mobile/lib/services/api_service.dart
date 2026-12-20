@@ -1,126 +1,49 @@
-import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
-import 'api_config.dart';
+import '../models/legal_snapshot.dart';
 import 'auth_service.dart';
-import 'http_client.dart';
+import 'api_transport.dart';
+export 'api_transport.dart' show ApiResponse;
 
-/// Réponse générique de l'API
-class ApiResponse {
-  final bool success;
-  final String? message;
-  final Map<String, dynamic>? data;
-  final int? statusCode;
-
-  ApiResponse({
-    required this.success,
-    this.message,
-    this.data,
-    this.statusCode,
-  });
-}
-
-/// Service pour les appels HTTP au backend FastAPI
+/// Endpoint definitions. Transport, decoding, retries and session expiry are shared.
 class ApiService {
-  static http.Client _client = createHttpClient();
-
+  static String get legalVersion => bundledLegal['version'] as String;
+  static const pageSize = 50;
+  static final _request = ApiTransport.request;
   @visibleForTesting
-  static void setHttpClient(http.Client client) {
-    _client = client;
-  }
-
-  static Future<ApiResponse> _accountRequest(
-    String method,
-    String path, {
-    Map<String, dynamic>? body,
-    bool public = false,
-  }) async {
-    final token = public ? null : await AuthService.getToken();
-    if (!public && token == null) {
-      return ApiResponse(
-        success: false,
-        statusCode: 401,
-        message: 'Connectez-vous pour continuer.',
-      );
-    }
-    try {
-      final uri = Uri.parse('${ApiConfig.baseUrl}$path');
-      final headers = {
-        'Content-Type': 'application/json',
-        if (token != null) 'Authorization': 'Bearer $token',
-      };
-      final request = switch (method) {
-        'POST' => _client.post(uri, headers: headers, body: jsonEncode(body)),
-        'PATCH' => _client.patch(uri, headers: headers, body: jsonEncode(body)),
-        _ => _client.get(uri, headers: headers),
-      };
-      final response = await request.timeout(const Duration(seconds: 15));
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        final decoded = response.body.isEmpty
-            ? <String, dynamic>{}
-            : jsonDecode(response.body);
-        return ApiResponse(
-          success: true,
-          statusCode: response.statusCode,
-          data: decoded is List
-              ? {'list': decoded}
-              : Map<String, dynamic>.from(decoded),
-        );
-      }
-      if (response.statusCode == 401 && !public) {
-        await AuthService.deleteToken();
-      }
-      final message = switch (response.statusCode) {
-        401 =>
-          public
-              ? 'Adresse e-mail ou mot de passe incorrect.'
-              : 'Votre session a expiré. Reconnectez-vous.',
-        409 =>
-          path == '/register' || path == '/me'
-              ? 'Cette adresse e-mail est déjà utilisée.'
-              : 'Ces informations existent déjà. Actualisez votre profil avant de réessayer.',
-        403 => 'Cette action n’est pas autorisée pour ce compte.',
-        _ => 'Impossible de terminer cette action. Réessayez.',
-      };
-      return ApiResponse(
-        success: false,
-        statusCode: response.statusCode,
-        message: message,
-      );
-    } catch (_) {
-      return ApiResponse(
-        success: false,
-        message: 'Connexion au serveur impossible. Réessayez.',
-      );
-    }
-  }
+  static void setHttpClient(http.Client client) =>
+      ApiTransport.setHttpClient(client);
 
   static Future<ApiResponse> register({
     required String username,
     required String email,
     required String password,
-  }) async {
-    final response = await _accountRequest(
+    required String termsVersion,
+  }) async => _saveSession(
+    await _request(
       'POST',
       '/register',
       public: true,
-      body: {'username': username, 'email': email, 'password': password},
-    );
-    return _saveSession(response);
-  }
+      body: {
+        'username': username,
+        'email': email,
+        'password': password,
+        'terms_version': termsVersion,
+      },
+    ),
+  );
 
   static Future<ApiResponse> login({
     required String email,
     required String password,
-  }) async {
-    final response = await _accountRequest(
+  }) async => _saveSession(
+    await _request(
       'POST',
       '/login',
       public: true,
       body: {'email': email, 'password': password},
-    );
-    return _saveSession(response);
-  }
+    ),
+  );
 
   static Future<ApiResponse> _saveSession(ApiResponse response) async {
     if (!response.success) return response;
@@ -128,7 +51,7 @@ class ApiService {
     if (token is! String || token.isEmpty) {
       return ApiResponse(
         success: false,
-        message: 'La connexion n’a pas pu être confirmée. Réessayez.',
+        message: 'La connexion n’a pas pu être confirmée.',
       );
     }
     try {
@@ -143,197 +66,144 @@ class ApiService {
     }
   }
 
-  static Future<ApiResponse> getMe() => _accountRequest('GET', '/me');
-  static Future<ApiResponse> getUserData() =>
-      _accountRequest('GET', '/me/data');
+  static Future<ApiResponse> getMe() => _request('GET', '/me');
+  static Future<ApiResponse> getUserData() => _request('GET', '/me/data');
   static Future<ApiResponse> createUserData(Map<String, dynamic> data) =>
-      _accountRequest('POST', '/me/data', body: data);
+      _request('POST', '/me/data', body: data);
   static Future<ApiResponse> updateUserData(Map<String, dynamic> data) =>
-      _accountRequest('PATCH', '/me/data', body: data);
+      _request('PATCH', '/me/data', body: data);
   static Future<ApiResponse> updateAccount(Map<String, dynamic> data) =>
-      _accountRequest('PATCH', '/me', body: data);
+      _request('PATCH', '/me', body: data);
   static Future<ApiResponse> getProfessionalStatuses() =>
-      _accountRequest('GET', '/user_data/professional');
+      _request('GET', '/user_data/professional');
   static Future<ApiResponse> getGenders() =>
-      _accountRequest('GET', '/user_data/gender');
-
-  static Future<ApiResponse> getAllUsers() async {
-    try {
-      final token = await AuthService.getToken();
-      if (token == null) {
-        return ApiResponse(success: false, message: 'Non connecté.');
-      }
-
-      final response = await _client.get(
-        Uri.parse('${ApiConfig.baseUrl}/admin/users'),
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-      );
-
-      if (response.statusCode == 200) {
-        final List<dynamic> body = jsonDecode(response.body);
-        return ApiResponse(success: true, data: {'list': body});
-      }
-
-      final errorBody = jsonDecode(response.body) as Map<String, dynamic>;
-      return ApiResponse(
-        success: false,
-        message:
-            errorBody['detail']?.toString() ??
-            'Erreur lors de la récupération des utilisateurs.',
-      );
-    } catch (e) {
-      return ApiResponse(success: false, message: 'Erreur: $e');
-    }
+      _request('GET', '/user_data/gender');
+  static Future<ApiResponse> getConsents() => _request('GET', '/me/consents');
+  static Future<ApiResponse> setConsent(
+    String purpose,
+    bool granted, {
+    String? version,
+  }) => _request(
+    'PUT',
+    '/me/consents/$purpose',
+    body: {'granted': granted, 'version': version ?? legalVersion},
+  );
+  static Future<ApiResponse> getMatches() => _request('GET', '/me/stats/match');
+  static Future<ApiResponse> exportData() => _request('GET', '/me/export');
+  static Future<ApiResponse> deleteAccount() async {
+    final response = await _request('DELETE', '/me');
+    if (response.success) await AuthService.deleteToken();
+    return response;
   }
 
-  static Future<ApiResponse> getAssemblyVotes(String scrutinId) async {
-    try {
-      final response = await _client.get(
-        Uri.parse('${ApiConfig.baseUrl}/law/assembly_votes/$scrutinId'),
-        headers: {'Accept': 'application/json'},
-      );
+  static Future<ApiResponse> getAssemblyVotes(
+    String id, {
+    bool compact = false,
+  }) => _request(
+    'GET',
+    '/law/assembly_votes/${Uri.encodeComponent(id)}',
+    query: compact ? {'compact': 'true'} : null,
+    public: true,
+    retry: true,
+    timeout: const Duration(seconds: 7),
+  );
+  static Future<ApiResponse> getLegalCatalog() => _request(
+    'GET',
+    '/catalog/legal',
+    public: true,
+    timeout: const Duration(seconds: 4),
+  );
+  static Future<ApiResponse> getGameCatalog() => _request(
+    'GET',
+    '/catalog/games',
+    public: true,
+    timeout: const Duration(seconds: 4),
+  );
+  static Future<ApiResponse> requestLawRefresh() =>
+      _request('POST', '/admin/law/resync-voted');
+  static Future<ApiResponse> getPoliticalWatch() =>
+      _request('GET', '/admin/political-watch');
 
-      if (response.statusCode == 200) {
-        final Map<String, dynamic> body = jsonDecode(response.body);
-        return ApiResponse(success: true, data: body);
-      } else {
-        return ApiResponse(success: false, message: 'Résultats non publiés');
-      }
-    } catch (e) {
-      return ApiResponse(success: false, message: 'Erreur: $e');
-    }
-  }
-
-  static Future<ApiResponse> synchronizeLaws() async {
-    try {
-      final response = await _client
-          .post(Uri.parse('${ApiConfig.baseUrl}/law/sync'))
-          .timeout(const Duration(seconds: 180));
-      final body = jsonDecode(response.body) as Map<String, dynamic>;
-      return ApiResponse(
-        success:
-            response.statusCode == 200 &&
-            !['failed', 'partial', 'busy'].contains(body['status']) &&
-            body['message'] == null,
-        data: body,
-        message: response.statusCode == 200
-            ? 'Dernière mise à jour incomplète. Les fiches enregistrées restent disponibles.'
-            : 'Mise à jour indisponible.',
-      );
-    } catch (_) {
-      return ApiResponse(
-        success: false,
-        message:
-            'Mise à jour indisponible. Les fiches enregistrées restent disponibles.',
-      );
-    }
-  }
-
+  static Future<ApiResponse> getInstitutionCatalog() => _request(
+    'GET',
+    '/catalog/institutions',
+    public: true,
+    timeout: const Duration(seconds: 5),
+  );
+  static Future<ApiResponse> getPoliticalCatalog() => _request(
+    'GET',
+    '/catalog/parties',
+    public: true,
+    timeout: const Duration(seconds: 3),
+  );
   static Future<ApiResponse> getAllLaws({
     String? group,
     String query = '',
     int offset = 0,
     int limit = 25,
-  }) async {
-    try {
-      final uri = Uri.parse('${ApiConfig.baseUrl}/law').replace(
-        queryParameters: {
-          'group': ?group,
-          'q': query,
-          'offset': '$offset',
-          'limit': '$limit',
-        },
-      );
-      final response = await _client
-          .get(uri)
-          .timeout(const Duration(seconds: 20));
-      if (response.statusCode == 200) {
-        return ApiResponse(
-          success: true,
-          data: {'list': jsonDecode(response.body)},
-        );
-      }
-      return ApiResponse(
-        success: false,
-        message: 'Impossible de charger les lois.',
-      );
-    } catch (_) {
-      return ApiResponse(
-        success: false,
-        message: 'Connexion au serveur impossible. Réessayez.',
-      );
-    }
-  }
-
-  static Future<ApiResponse> getMyLawVote(String lawId) async =>
-      _lawVote(lawId);
-  static Future<ApiResponse> getMyVotes() =>
-      _accountRequest('GET', '/me/votes');
-  static Future<ApiResponse> getSavedLaws({String collection = 'favorites'}) =>
-      _accountRequest('GET', '/me/saved-laws?collection=$collection');
-  static Future<ApiResponse> getSavedLawState(String lawId) =>
-      _accountRequest('GET', '/law/${Uri.encodeComponent(lawId)}/saved-state');
-  static Future<ApiResponse> updateSavedLawState(
-    String lawId, {
-    bool? favorite,
-    bool? archived,
-  }) => _accountRequest(
-    'PATCH',
-    '/law/${Uri.encodeComponent(lawId)}/saved-state',
-    body: {
-      'favorite': ?favorite,
-      'archived': ?archived,
+  }) => _request(
+    'GET',
+    '/law',
+    public: true,
+    retry: true,
+    timeout: const Duration(seconds: 6),
+    query: {
+      'group': ?group,
+      'q': query,
+      'offset': '$offset',
+      'limit': '$limit',
     },
   );
-  static Future<ApiResponse> getLaw(String lawId) => _accountRequest(
-    'GET',
-    '/law/${Uri.encodeComponent(lawId)}',
-    public: true,
+  static Future<ApiResponse> getLaw(String id) =>
+      _request('GET', '/law/${Uri.encodeComponent(id)}', public: true);
+  static Future<ApiResponse> removeVote(String id) =>
+      _request('DELETE', '/law/${Uri.encodeComponent(id)}/my-vote');
+  static Future<ApiResponse> getMyLawVote(String id) =>
+      _request('GET', '/law/${Uri.encodeComponent(id)}/my-vote');
+  static Future<ApiResponse> saveLawVote(String id, String position) =>
+      _request(
+        'PUT',
+        '/law/${Uri.encodeComponent(id)}/my-vote',
+        body: {'position': position},
+      );
+  static Future<ApiResponse> getSavedLawState(String id) =>
+      _request('GET', '/law/${Uri.encodeComponent(id)}/saved-state');
+  static Future<ApiResponse> updateSavedLawState(
+    String id, {
+    bool? favorite,
+    bool? archived,
+  }) => _request(
+    'PATCH',
+    '/law/${Uri.encodeComponent(id)}/saved-state',
+    body: {'favorite': ?favorite, 'archived': ?archived},
   );
-  static Future<ApiResponse> saveLawVote(String lawId, String position) async =>
-      _lawVote(lawId, position: position);
-
-  static Future<ApiResponse> _lawVote(String lawId, {String? position}) async {
-    final token = await AuthService.getToken();
-    if (token == null) {
-      return ApiResponse(
-        success: false,
-        message: 'Connectez-vous pour enregistrer votre avis.',
-      );
-    }
-    try {
-      final uri = Uri.parse('${ApiConfig.baseUrl}/law/$lawId/my-vote');
-      final headers = {
-        'Authorization': 'Bearer $token',
-        'Content-Type': 'application/json',
-      };
-      final response = position == null
-          ? await _client
-                .get(uri, headers: headers)
-                .timeout(const Duration(seconds: 20))
-          : await _client
-                .put(
-                  uri,
-                  headers: headers,
-                  body: jsonEncode({'position': position}),
-                )
-                .timeout(const Duration(seconds: 20));
-      final body = jsonDecode(response.body) as Map<String, dynamic>;
-      return ApiResponse(
-        success: response.statusCode == 200,
-        data: body,
-        message: response.statusCode == 401
-            ? 'Connectez-vous pour enregistrer votre avis.'
-            : body['detail']?.toString(),
-      );
-    } catch (_) {
-      return ApiResponse(
-        success: false,
-        message: 'Enregistrement impossible. Réessayez.',
-      );
-    }
-  }
+  static Map<String, String> _page(int offset) => {
+    'offset': '$offset',
+    'limit': '$pageSize',
+  };
+  static Future<ApiResponse> getAllUsers({int offset = 0}) =>
+      _request('GET', '/admin/users', query: _page(offset));
+  static Future<ApiResponse> getMyVotes({
+    int offset = 0,
+    bool overview = false,
+    DateTime? since,
+    DateTime? until,
+  }) => _request(
+    'GET',
+    '/me/votes',
+    query: {
+      ..._page(offset),
+      if (overview) 'overview': 'true',
+      if (since != null) 'since': since.toUtc().toIso8601String(),
+      if (until != null) 'until': until.toUtc().toIso8601String(),
+    },
+  );
+  static Future<ApiResponse> getSavedLaws({
+    String collection = 'favorites',
+    int offset = 0,
+  }) => _request(
+    'GET',
+    '/me/saved-laws',
+    query: {..._page(offset), 'collection': collection},
+  );
 }

@@ -9,7 +9,8 @@
     "structure": "Les électeurs choisissent les conseillers régionaux, qui élisent leur président et votent le budget. La Région finance notamment les lycées et la formation professionnelle. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
     "fact": "La Région et le Département couvrent le même archipel. Chacun dispose de son propre conseil élu.",
     "source": "https://regions-france.org/la-region-guadeloupe/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "02",
@@ -21,7 +22,8 @@
     "structure": "La Collectivité territoriale de Martinique exerce les compétences du département et de la région. L’Assemblée, présidée par Lucien Saliber, vote les décisions et élit le Conseil exécutif chargé de les appliquer.",
     "fact": "Le Conseil exécutif compte neuf membres, président compris. Ses membres ne siègent pas en même temps à l’Assemblée.",
     "source": "https://mandature21-28.collectivitedemartinique.mq/les-elus-en-parlent/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "03",
@@ -33,7 +35,8 @@
     "structure": "La Collectivité territoriale de Guyane gère à la fois les missions départementales et régionales, des collèges aux lycées. L’Assemblée élit son président, qui dirige aussi l’exécutif.",
     "fact": "Le 26 octobre 2026, les conseillers ont élu Jean-Paul Fereira en cours de mandat, sans renouveler toute l’Assemblée.",
     "source": "https://www.ctguyane.fr/lassemblee/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "04",
@@ -45,7 +48,8 @@
     "structure": "Le conseil régional élit sa présidente et vote le budget. Il décide notamment des investissements dans les lycées et les transports régionaux. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
     "fact": "Sur la même île, un conseil départemental élu séparément gère notamment les collèges et l’aide sociale.",
     "source": "https://regions-france.org/la-region-reunion/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "06",
@@ -57,7 +61,8 @@
     "structure": "Le Département-Région de Mayotte réunit les compétences départementales et régionales dans une seule collectivité. L’Assemblée vote le budget et élit le président qui l’exécute.",
     "fact": "Les 26 élus du mandat en cours ont été choisis par binômes, une femme et un homme dans chacun des 13 cantons.",
     "source": "https://www.mayotte.fr/index.php/le-departement/elus-et-gouvernance/les-elus",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "11",
@@ -69,7 +74,8 @@
     "structure": "Les Franciliens élisent les conseillers régionaux. Ceux-ci choisissent la présidente, votent le budget et décident notamment des travaux dans les lycées. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
     "fact": "La présidente de Région préside aussi Île-de-France Mobilités, qui organise les transports publics franciliens.",
     "source": "https://regions-france.org/la-region-ile-de-france/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "24",
@@ -81,7 +87,8 @@
     "structure": "Les conseillers régionaux élus au suffrage universel choisissent leur président. Ils votent le budget des lycées, des transports régionaux et de la formation professionnelle. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
     "fact": "En 2015, la région Centre a pris le nom de Centre-Val de Loire sans changer de périmètre. Elle réunit toujours six départements.",
     "source": "https://regions-france.org/la-region-centre-val-de-loire/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "27",
@@ -93,7 +100,8 @@
     "structure": "Le conseil régional élit son président et vote le budget. Le président met en œuvre ses décisions, par exemple pour rénover les lycées. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
     "fact": "La Région possède deux sièges administratifs, à Dijon et à Besançon. Dijon accueille aussi la préfecture de région.",
     "source": "https://regions-france.org/la-region-bourgogne-franche-comte/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "28",
@@ -105,7 +113,8 @@
     "structure": "Les électeurs des cinq départements choisissent les conseillers régionaux. Ces derniers élisent le président et votent les dépenses régionales, notamment pour les trains et les lycées. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
     "fact": "La préfecture de région est à Rouen et le conseil régional a son siège à Caen.",
     "source": "https://regions-france.org/la-region-normandie/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "32",
@@ -117,7 +126,8 @@
     "structure": "Le conseil régional élit son président, adopte le budget et fixe les priorités de la Région en matière de formation professionnelle et de développement économique. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
     "fact": "Depuis 2016, un même conseil régional représente les habitants du Nord-Pas-de-Calais et de la Picardie.",
     "source": "https://regions-france.org/la-region-hauts-de-france/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "44",
@@ -129,7 +139,8 @@
     "structure": "Les conseillers régionaux élisent le président, qui prépare et applique leurs décisions. Le conseil vote notamment les crédits pour les transports et les lycées. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
     "fact": "La Collectivité européenne d’Alsace exerce les compétences départementales du Bas-Rhin et du Haut-Rhin. Les Alsaciens élisent aussi des représentants au conseil régional du Grand Est.",
     "source": "https://regions-france.org/la-region-grand-est-test/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "52",
@@ -141,7 +152,8 @@
     "structure": "Le conseil régional choisit sa présidente et vote le budget. Entre les séances plénières, la commission permanente décide des dossiers que le conseil lui délègue. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
     "fact": "Quatorze vice-présidents épaulent la présidente dans la conduite des politiques régionales.",
     "source": "https://www.paysdelaloire.fr/mon-conseil-regional/linstitution/lassemblee-regionale",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "53",
@@ -153,7 +165,8 @@
     "structure": "Les conseillers régionaux choisissent leur président et votent le budget. La Région organise notamment les transports interurbains et finance les lycées. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
     "fact": "La Bretagne administrative comprend les Côtes-d’Armor, le Finistère, l’Ille-et-Vilaine et le Morbihan. La Loire-Atlantique relève des Pays de la Loire.",
     "source": "https://regions-france.org/la-region-bretagne/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "75",
@@ -165,7 +178,8 @@
     "structure": "Les électeurs des douze départements élisent un conseil régional commun. Il choisit son président et décide notamment des aides régionales aux entreprises. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
     "fact": "Depuis 2016, la Région rassemble les anciennes régions Aquitaine, Limousin et Poitou-Charentes.",
     "source": "https://regions-france.org/la-region-nouvelle-aquitaine/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "76",
@@ -177,7 +191,8 @@
     "structure": "Le conseil régional élit sa présidente et vote les dépenses régionales. La présidente pilote leur mise en œuvre, par exemple pour les transports et les lycées. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
     "fact": "Depuis la fusion du Languedoc-Roussillon et de Midi-Pyrénées, la Région dispose de deux hôtels de région, à Toulouse et à Montpellier.",
     "source": "https://regions-france.org/la-region-occitanie/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "84",
@@ -189,7 +204,8 @@
     "structure": "Les conseillers régionaux élisent leur président et votent le budget. Ils définissent notamment les priorités de la Région pour les trains régionaux et la formation professionnelle. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
     "fact": "Pour les élections régionales, la métropole de Lyon et le département du Rhône disposent chacun de leur propre section sur les listes de candidats.",
     "source": "https://regions-france.org/la-region-auvergne-rhone-alpes/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "93",
@@ -199,9 +215,10 @@
     "role": "Président du conseil régional",
     "assembly": "Conseil régional (123 sièges)",
     "structure": "Les électeurs choisissent les conseillers régionaux. Le conseil élit son président, vote le budget et décide notamment des investissements dans les lycées. Le mandat dure normalement six ans, avec un prochain scrutin prévu en mars 2028.",
-    "fact": "Le 12 octobre 2026, le conseil régional a élu François de Canson pour succéder à Renaud Muselier en cours de mandat.",
-    "source": "https://regions-france.org/communique-presidence-du-conseil-regional-de-la-region-sud-provence-alpes-cote-dazur/",
-    "verified": "2026-12-17"
+    "fact": "Le 12 octobre 2026, les conseillers régionaux ont élu François de Canson à la présidence de la Région, à la suite de Renaud Muselier.",
+    "source": "https://www.maregionsud.fr/ma-region/president-et-elus",
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "94",
@@ -213,6 +230,7 @@
     "structure": "L’Assemblée de Corse, présidée par Marie-Antoinette Maupertuis, vote le budget et élit le Conseil exécutif. Ce dernier applique les décisions de l’Assemblée.",
     "fact": "En 2018, la Collectivité de Corse a remplacé la collectivité territoriale de Corse et les deux conseils départementaux de Corse-du-Sud et de Haute-Corse.",
     "source": "https://www.isula.corsica/U-Presidente-di-u-Cunsigliu-esecutivu-di-Corsica_a6.html",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   }
 ]

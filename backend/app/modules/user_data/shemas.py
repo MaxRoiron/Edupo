@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class ProfessionalStatusCreate(BaseModel):
@@ -41,7 +41,7 @@ class GenderIdentitiesView(BaseModel):
 
 
 class UserDataCreate(BaseModel):
-    age: int | None = None
+    age: int | None = Field(None, ge=0, le=120)
     phone_number: str | None = None
     professional_status_id: int | None = None
     social_status_id: int | None = None
@@ -49,7 +49,7 @@ class UserDataCreate(BaseModel):
 
 
 class UserDataUpdate(BaseModel):
-    age: int | None = None
+    age: int | None = Field(None, ge=0, le=120)
     phone_number: str | None = None
     professional_status_id: int | None = None
     social_status_id: int | None = None

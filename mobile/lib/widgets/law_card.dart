@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/law.dart';
-import '../theme/civic_theme.dart';
 import '../theme/app_theme.dart';
+import '../theme/civic_theme.dart';
 import 'civic_components.dart';
 
 class LawCard extends StatelessWidget {
@@ -17,158 +17,166 @@ class LawCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ink = featured ? Colors.white : Civic.ink;
-    final muted = featured ? const Color(0xFFD6DDF5) : Civic.muted;
-    final accent = featured ? Colors.white : Civic.blue;
+    const radius = 20.0;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Material(
-        color: featured ? Civic.blue : Colors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Civic.radius),
-          side: BorderSide(color: featured ? Civic.blue : Civic.line),
-        ),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(radius),
         clipBehavior: Clip.antiAlias,
         child: CivicPress(
           onTap: onTap,
-          radius: Civic.radius,
-          child: Padding(
-            padding: const EdgeInsets.all(22),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 6,
-                          height: 6,
-                          decoration: BoxDecoration(
-                            color: featured
-                                ? Colors.white
-                                : AppColors.getCategoryColor(law.category),
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        const SizedBox(width: 7),
-                        Flexible(
-                          child: Text(
-                            law.category,
-                            style: TextStyle(
-                              color: muted,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: featured
-                            ? Colors.white.withValues(alpha: .12)
-                            : law.isVoted
-                            ? const Color(0xFFECF5EF)
-                            : Civic.pale,
-                        borderRadius: BorderRadius.circular(7),
-                      ),
-                      child: Text(
-                        law.statusLabel,
-                        style: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                          color: featured
-                              ? Colors.white
-                              : law.isVoted
-                              ? Civic.green
-                              : Civic.blue,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 18),
-                Text(
-                  law.title,
-                  maxLines: 4,
-                  overflow: TextOverflow.ellipsis,
-                  style: Civic.heading(21, color: ink),
-                ),
-                if (law.description.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  Text(
-                    law.description,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: muted, fontSize: 13, height: 1.55),
+          radius: radius,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Ink(
+                decoration: BoxDecoration(
+                  border: Border.all(color: featured ? Civic.blue : Civic.line),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(radius),
                   ),
-                ],
-                const SizedBox(height: 20),
-                Divider(
-                  height: 1,
-                  color: featured
-                      ? Colors.white.withValues(alpha: .2)
-                      : Civic.line,
                 ),
-                const SizedBox(height: 15),
-                Row(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            law.hasResults
-                                ? 'Voir les votes'
-                                : 'Comprendre et donner mon avis',
-                            style: TextStyle(
-                              color: accent,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            law.date,
-                            style: TextStyle(
-                              color: muted,
-                              fontSize: 10,
-                              height: 1.4,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Container(
-                      width: 36,
-                      height: 36,
-                      decoration: BoxDecoration(
-                        color: featured ? Colors.white : Civic.pale,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.arrow_forward_rounded,
-                        size: 18,
-                        color: Civic.blue,
-                      ),
+                    _labels(),
+                    const SizedBox(height: 10),
+                    Text(
+                      law.title,
+                      maxLines: 4,
+                      overflow: TextOverflow.ellipsis,
+                      style: Civic.heading(19),
                     ),
                   ],
                 ),
-              ],
-            ),
+              ),
+              _actionBar(),
+            ],
           ),
         ),
       ),
     );
   }
+
+  Widget _labels() {
+    final categoryColor = AppColors.getCategoryColor(law.category);
+    return Wrap(
+      spacing: 8,
+      runSpacing: 6,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+          decoration: BoxDecoration(
+            color: categoryColor.withValues(alpha: .22),
+            border: Border.all(
+              color: categoryColor.withValues(alpha: .85),
+              width: 1.25,
+            ),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(
+            law.category,
+            style: TextStyle(
+              color: Color.lerp(categoryColor, Colors.black, .42),
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ),
+        if (law.voteDateLabel case final date?)
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.calendar_today_rounded,
+                size: 14,
+                color: Civic.muted,
+              ),
+              const SizedBox(width: 5),
+              Flexible(
+                child: Text(
+                  date,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: Civic.muted,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+          decoration: BoxDecoration(
+            color: law.isVoted ? const Color(0xFFECF5EF) : Civic.pale,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(
+            law.statusLabel,
+            style: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.w700,
+              color: law.isVoted ? Civic.green : Civic.blue,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _actionBar() => Ink(
+    color: Civic.blue,
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+    child: Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                law.hasResults
+                    ? 'Voir les votes'
+                    : law.isPending
+                    ? 'Comprendre et donner mon avis'
+                    : 'Consulter le texte',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              if (law.milestoneLabel case final milestone?) ...[
+                const SizedBox(height: 2),
+                Text(
+                  milestone,
+                  style: const TextStyle(
+                    color: Civic.pale,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(width: 10),
+        const CircleAvatar(
+          radius: 16,
+          backgroundColor: Color(0x29FFFFFF),
+          child: Icon(
+            Icons.arrow_forward_rounded,
+            size: 19,
+            color: Colors.white,
+          ),
+        ),
+      ],
+    ),
+  );
 }

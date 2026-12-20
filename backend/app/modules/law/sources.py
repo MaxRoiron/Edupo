@@ -1,7 +1,8 @@
 """Official-source adapters. No network or database work during parsing."""
 
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 import io
@@ -9,6 +10,7 @@ import json
 import re
 import zipfile
 import xml.etree.ElementTree as ET
+from .decisions import final_motion_subject, french_date, reading_label
 from .text import (
     canonical_url,
     plain_text,
@@ -33,6 +35,43 @@ class LawRecord:
     scrutins: list[dict] = field(default_factory=list)
     aliases: set[str] = field(default_factory=set)
     description_source_url: str | None = None
+    stage: str | None = None
+    stage_date: date | None = None
+    scheduled_event: str | None = None
+    scheduled_date: date | None = None
+    confirmation_day: date | None = None
+    reading_code: str | None = None
+    historical_only: bool = False
+
+
+PARIS = ZoneInfo("Europe/Paris")
+STAGES = {
+    "DepotInitiative_Type": "filed",
+    "DepotInitiativeNavette_Type": "transmitted",
+    "SaisieComFond_Type": "committee_referred",
+    "SaisieComAvis_Type": "committee_referred",
+    "NominRapporteurs_Type": "rapporteur",
+    "DiscussionCommission_Type": "committee",
+    "DepotRapport_Type": "report",
+    "DiscussionSeancePublique_Type": "plenary",
+    "RenvoiCMP_Type": "joint_committee",
+    "SaisineConseilConstit_Type": "constitutional_review",
+    "ConclusionEtapeCC_Type": "constitutional_decision",
+    "Promulgation_Type": "promulgated",
+    "RetraitInitiative_Type": "withdrawn",
+}
+
+
+def _stage(act: dict) -> str | None:
+    kind = act.get("@xsi:type")
+    if kind == "Decision_Type":
+        code = act.get("codeActe") or ""
+        if code.endswith("-DEBATS-DEC"):
+            if code.startswith("AN"):
+                return "assembly_decision"
+            if code.startswith("SN"):
+                return "senate_decision"
+    return STAGES.get(kind)
 
 
 def parse_date(value: str | None) -> datetime | None:
@@ -76,8 +115,9 @@ def zip_documents(content: bytes, prefix: str = "json/"):
 
 
 def parse_dossiers(
-    content: bytes, legislature: int
+    content: bytes, legislature: int, *, today: date | None = None
 ) -> tuple[dict[str, LawRecord], dict[str, str]]:
+    today = today or datetime.now(PARIS).date()
     records: dict[str, LawRecord] = {}
     votes: dict[str, str] = {}
     for document in zip_documents(content, "json/dossierParlementaire/"):
@@ -94,10 +134,30 @@ def parse_dossiers(
             f"an:{uid}", title, url, "assemblee", aliases={canonical_url(url)}
         )
         dates = []
+        latest = None
+        last_adoption_49 = None
+        last_decision = None
         for act in walk(dossier.get("actesLegislatifs")):
             date = parse_date(act.get("dateActe"))
             if date:
+                day = date.astimezone(PARIS).date()
+                # Future discussions appear in the dossier before they take place.
+                # Only the confirmed agenda may advertise an upcoming appointment.
+                if day > today:
+                    continue
                 dates.append(date)
+                stage = _stage(act)
+                if stage == "assembly_decision":
+                    last_decision = max(day, last_decision or day)
+                if (stage == "assembly_decision"
+                        and (act.get("statutConclusion") or {}).get("fam_code") == "TSORTF06"):
+                    last_adoption_49 = max(day, last_adoption_49 or day)
+                # Same-day acts follow parliamentary order within the dossier.
+                if stage and (record.stage_date is None or day >= record.stage_date):
+                    record.stage, record.stage_date, latest = stage, day, act
+                    code = (act.get("codeActe") or "").split("-")[0]
+                    if code.startswith("AN"):
+                        record.reading_code = code
             if act.get("@xsi:type") == "Promulgation_Type" and date:
                 record.status = "promulgated"
                 # Publication is a French calendar date, not the preceding UTC day.
@@ -110,11 +170,70 @@ def parse_dossiers(
             for vote_uid in as_list((act.get("voteRefs") or {}).get("voteRef")):
                 if isinstance(vote_uid, str):
                     votes[vote_uid] = record.key
+        # Some plenary decisions have no individual public ballot. Never
+        # fabricate a scrutin ID, ballot date or breakdown for these decisions.
+        if record.status == "pending" and record.stage == "assembly_decision":
+            outcome = (latest.get("statutConclusion") or {}).get("fam_code")
+            if outcome == "TSORTF06":
+                record.status = "adopted"
+                record.stage = "adoption_49_3"
+            elif outcome in {"TSORTF01", "TSORTF02", "TSORTF03", "TSORTF18"}:
+                record.status = "adopted"
+            elif outcome == "TSORTF07":
+                record.status = "rejected"
+        if (last_adoption_49 and last_adoption_49 == last_decision
+                and record.stage in {"constitutional_review", "constitutional_decision", "promulgated"}):
+            record.historical_only = True
+            if record.status == "pending":
+                record.status = "adopted"
         record.activity_at = max(dates) if dates else None
         record.description = title_based_summary(record.official_title, record.status)
         record.description_source_url = record.source_url
         records[record.key] = record
     return records, votes
+
+
+def apply_agenda(content: bytes, records: dict[str, LawRecord], today: date) -> None:
+    """Match confirmed appointments by exact dossier ID, never by title."""
+    events = {
+        ("seance_type", "Vote solennel"): "vote",
+        ("seance_type", "Discussion"): "plenary",
+        ("seance_type", "Suite de la discussion"): "plenary",
+        ("reunionCommission_type", "Examen"): "committee",
+    }
+    # Work on a separate index so a corrupt archive cannot leave half a schedule.
+    upcoming = {}
+    found = False
+    for document in zip_documents(content, "json/reunion/"):
+        meeting = document.get("reunion") or {}
+        start = parse_date(meeting.get("timeStampDebut"))
+        if not start:
+            continue
+        found = True
+        day = start.astimezone(PARIS).date()
+        if day < today or (meeting.get("cycleDeVie") or {}).get("etat") != "Confirmé":
+            continue
+        items = (meeting.get("ODJ") or {}).get("pointsODJ") or {}
+        for item in as_list(items.get("pointODJ")):
+            if (item.get("cycleDeVie") or {}).get("etat") != "Confirmé":
+                continue
+            event = events.get((meeting.get("@xsi:type"), item.get("typePointODJ")))
+            if not event:
+                continue
+            refs = item.get("dossiersLegislatifsRefs") or {}
+            for uid in as_list(refs.get("dossierRef")):
+                key = f"an:{uid}"
+                if key not in records or records[key].status != "pending":
+                    continue
+                # Prefer the nearest date, then an explicit vote on the same day.
+                candidate = (day, event != "vote", start, event)
+                if key not in upcoming or candidate < upcoming[key]:
+                    upcoming[key] = candidate
+    if not found:
+        raise ValueError("Agenda sans réunion datée")
+    for key, (day, _, _, event) in upcoming.items():
+        records[key].scheduled_event = event
+        records[key].scheduled_date = day
 
 
 def parse_scrutins(
@@ -127,19 +246,38 @@ def parse_scrutins(
     titles: dict[str, list[str]] = {}
     for key, record in records.items():
         titles.setdefault(normalized_subject(record.official_title), []).append(key)
+    motions = {}
+    seen = set()
     for document in zip_documents(content):
         scrutin = document.get("scrutin") or {}
-        title = scrutin.get("titre") or ""
-        if not re.search(
-            r"(?i)l'ensemble (?:du projet|de la proposition) de loi", title
+        title = (scrutin.get("titre") or "").replace("’", "'")
+        uid = scrutin.get("uid")
+        day = parse_date(scrutin.get("dateScrutin"))
+        if not uid or not day or uid in seen:
+            continue
+        seen.add(uid)
+        if (scrutin.get("typeVote") or {}).get("codeTypeVote") == "MOC":
+            subject = final_motion_subject(scrutin)
+            if subject:
+                motions.setdefault((subject, day.date()), []).append(
+                    (scrutin.get("sort") or {}).get("code")
+                )
+            continue
+        if not re.match(
+            r"(?i)^\s*(?:sur )?l'ensemble (?:du projet|de la proposition) de loi\b", title
         ):
             continue
-        uid = scrutin.get("uid")
-        date = parse_date(scrutin.get("dateScrutin"))
-        if not uid or not date:
-            continue
+        dossier = (scrutin.get("objet") or {}).get("dossierLegislatif") or {}
+        ref = dossier.get("dossierRef")
         key = references.get(uid)
-        if key is None:
+        if key is None and ref:
+            official = f"an:{ref}"
+            if official in records:
+                key = official
+            elif re.fullmatch(r"DLR\d+L\d+N\d+", ref):
+                # The ballot archive can arrive before its dossier.
+                key = f"an-ref:{ref}"
+        if key is None and not ref:
             candidates = titles.get(normalized_subject(title), [])
             if len(candidates) == 1:
                 key = candidates[0]
@@ -151,14 +289,21 @@ def parse_scrutins(
                 f"an-subject:{legislature}:"
                 + hashlib.sha256(normalized_subject(title).encode()).hexdigest()
             )
-            if key not in records:
-                records[key] = LawRecord(
-                    key,
-                    subject_title(title),
-                    f'https://www.assemblee-nationale.fr/dyn/{legislature}/scrutins/{scrutin.get("numero")}',
-                    "assemblee",
-                )
+        if key not in records:
+            records[key] = LawRecord(
+                key,
+                subject_title(title),
+                f'https://www.assemblee-nationale.fr/dyn/{legislature}/scrutins/{scrutin.get("numero")}',
+                "assemblee",
+            )
         records[key].scrutins.append(scrutin)
+    for (subject, day), results in motions.items():
+        keys = titles.get(subject, [])
+        if len(keys) == 1 and all(result == "rejeté" for result in results):
+            record = records[keys[0]]
+            if (record.status == "pending" and (record.stage_date is None or record.stage_date <= day)
+                    and day <= datetime.now(PARIS).date()):
+                record.confirmation_day = day
     for record in records.values():
         record.scrutins.sort(
             key=lambda s: (s["dateScrutin"], int(s.get("numero") or 0))
@@ -169,7 +314,19 @@ def parse_scrutins(
             record.activity_at = max(
                 filter(None, [record.activity_at, record.vote_date])
             )
-            if record.status not in {"promulgated", "withdrawn"}:
+            # A prior ballot is evidence for its own reading only.
+            reading = reading_label(latest["titre"])
+            newer_round = record.reading_code in {"ANNLEC", "ANLDEF", "AN2", "AN3"} and (
+                reading in {"première lecture", "deuxième lecture", "nouvelle lecture"}
+                and reading != {"ANNLEC": "nouvelle lecture", "AN2": "deuxième lecture"}.get(record.reading_code)
+            )
+            if record.historical_only or (record.stage_date and record.stage_date >= record.vote_date.date()
+                    and (record.stage == "adoption_49_3" or
+                         (record.stage == "assembly_decision" and record.stage_date > record.vote_date.date())
+                         or (newer_round and record.status == "pending"))):
+                record.vote_date = None
+                record.historical_only = True
+            elif record.status not in {"promulgated", "withdrawn"}:
                 result = (latest.get("sort") or {}).get("code")
                 record.status = {"adopté": "adopted", "rejeté": "rejected"}.get(
                     result, "unknown"
@@ -177,6 +334,13 @@ def parse_scrutins(
         if record.description.startswith("Repère de lecture :"):
             record.description = title_based_summary(record.official_title, record.status)
             record.description_source_url = record.source_url
+
+
+def signature_date(title: str) -> date | None:
+    match = re.match(
+        r"^(?:loi|ordonnance) (?:n[°º]\s*[\d-]+ )?du (\d{1,2}(?:er)? \w+ \d{4})", title, re.I
+    )
+    return french_date(match[1]) if match else None
 
 
 def parse_rss(content: bytes) -> list[LawRecord]:
@@ -203,32 +367,11 @@ def parse_rss(content: bytes) -> list[LawRecord]:
             )
         )
         published = None
-        if status == "promulgated":
-            match = re.match(r"(?i)^loi du (\d{1,2})(?:er)? (\w+) (\d{4})", title)
-            months = {
-                "janvier": 1,
-                "février": 2,
-                "mars": 3,
-                "avril": 4,
-                "mai": 5,
-                "juin": 6,
-                "juillet": 7,
-                "août": 8,
-                "septembre": 9,
-                "octobre": 10,
-                "novembre": 11,
-                "décembre": 12,
-            }
-            if match and match[2].lower() in months:
-                try:
-                    published = datetime(
-                        int(match[3]),
-                        months[match[2].lower()],
-                        int(match[1]),
-                        tzinfo=timezone.utc,
-                    )
-                except ValueError:
-                    pass
+        if kind == "ordonnance" or re.match(r"^ordonnance\b", title, re.I):
+            status = "ordinance"
+        signed = signature_date(title)
+        if status == "promulgated" and signed:
+            published = parse_date(signed.isoformat())
         records.append(
             LawRecord(
                 "vp:" + identifier,
@@ -240,6 +383,8 @@ def parse_rss(content: bytes) -> list[LawRecord]:
                     item.findtext(dc + "description") or item.findtext("description")
                 ),
                 published_at=published,
+                stage="ordinance" if status == "ordinance" else None,
+                stage_date=signed if status == "ordinance" else None,
                 activity_at=parse_date(item.findtext("pubDate")),
                 aliases={url},
                 description_source_url=url,
@@ -273,6 +418,10 @@ def merge_rss(
     for key, record in records.items():
         by_title.setdefault(normalized_subject(record.official_title), []).append(key)
     for entry in rss:
+        # An ordonnance is not its parliamentary ratification bill.
+        if entry.status == "ordinance":
+            records[entry.key] = entry
+            continue
         candidates = {
             by_url[url] for url in links.get(entry.key, set()) if url in by_url
         }

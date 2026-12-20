@@ -2,11 +2,12 @@
 
 from datetime import datetime, timedelta, timezone
 from sqlmodel import Session, select
+from sqlalchemy.orm import defer
 from app.modules.country.model import Country
 from app.modules.political_party.model import Domain
 from app.core.config import settings
 from .model import Law, LawScrutin
-from .sources import parse_date, category_for
+from .sources import parse_date, category_for, signature_date
 from .text import clean_law_title, subject_title, relevance_score, title_based_summary
 
 
@@ -44,13 +45,33 @@ def persist_records(session: Session, records: dict, now: datetime) -> dict:
         uid = law.scrutin_id or (law.legacy_data or {}).get("scrutin_id")
         if uid and uid.startswith("VTAN"):
             by_uid[uid] = law
-    scrutin_rows = {item.uid: item for item in session.exec(select(LawScrutin)).all()}
+    scrutin_rows = {item.uid: item for item in session.exec(select(LawScrutin).options(defer(LawScrutin.payload))).all()}
     created, updated = 0, 0
+    # Vie publique is a rolling feed. Migrate previously imported ordinances
+    # in place even if they have since disappeared from the RSS window.
+    for law in existing:
+        if (law.source != "vie_publique" or law.status != "unknown"
+                or law.merged_into_id or law.scrutin_id or law.source_key in records):
+            continue
+        title = law.official_title or ""
+        day = signature_date(title)
+        if day and title.lower().startswith("ordonnance "):
+            law.title = clean_law_title(title)
+            law.status = law.stage = "ordinance"
+            law.stage_date = day
+            law.vote_date = None
+            law.updated_at = now
+            session.add(law)
+            updated += 1
+
     for key, record in records.items():
         law = by_key.get(key)
+        if record.status == "ordinance" and law and law.merged_into_id:
+            # Restore a fiche previously grouped with a ratification bill.
+            law.merged_into_id = None
         if law and law.merged_into_id:
             law = by_id.get(law.merged_into_id)
-        if law is None:
+        if law is None and record.status != "ordinance":
             matches = [by_uid[s["uid"]] for s in record.scrutins if s["uid"] in by_uid and by_uid[s["uid"]].source_key not in records]
             matches += [
                 by_url[url]
@@ -58,6 +79,11 @@ def persist_records(session: Session, records: dict, now: datetime) -> dict:
                 if url in by_url and not by_url[url].merged_into_id
             ]
             law = min(matches, key=lambda item: item.id) if matches else None
+        if (law and law.stage == "adoption_49_3" and law.stage_date
+                and record.status == "pending"
+                and (not record.stage_date or record.stage_date <= law.stage_date)):
+            # Do not regress a confirmed decision during a source outage.
+            continue
         fresh = law is None
         if fresh:
             law = Law(
@@ -116,6 +142,10 @@ def persist_records(session: Session, records: dict, now: datetime) -> dict:
             description=description,
             source_url=record.source_url,
             status=record.status,
+            stage=record.stage,
+            stage_date=record.stage_date,
+            scheduled_event=record.scheduled_event,
+            scheduled_date=record.scheduled_date,
             source_urls=sorted(
                 set(law.source_urls) | record.aliases | {record.source_url}
             ),
@@ -123,7 +153,7 @@ def persist_records(session: Session, records: dict, now: datetime) -> dict:
             vote_date=record.vote_date,
             published_at=record.published_at,
             activity_at=activity,
-            scrutin_id=record.scrutins[-1]["uid"] if record.scrutins else None,
+            scrutin_id=record.scrutins[-1]["uid"] if record.scrutins and not record.historical_only else None,
             category=category_for(record.official_title, description),
             relevance=relevance_score(record.official_title, description),
             is_active=not law.hidden_by_admin
@@ -154,61 +184,13 @@ def persist_records(session: Session, records: dict, now: datetime) -> dict:
             item.id: item
             for url in record.aliases
             if (item := by_url.get(url)) is not None
+            and record.status != "ordinance" and item.status != "ordinance"
             and item.id != law.id
             and not item.merged_into_id
         }
         duplicates.update(reading_duplicates)
-        from app.modules.user_saved_law.model import UserSavedLaw
-        from app.modules.user_vote.model import UserVote
-        from app.modules.political_party.model import PartyVote
-        from .model import VoteResult
-
-        for duplicate in duplicates.values():
-            for vote in session.exec(
-                select(UserVote).where(UserVote.law_id == duplicate.id)
-            ).all():
-                current = session.exec(
-                    select(UserVote).where(
-                        UserVote.law_id == law.id, UserVote.user_id == vote.user_id
-                    )
-                ).first()
-                if current:
-                    previous_time = _utc(vote.voted_at)
-                    current_time = _utc(current.voted_at)
-                    if ((previous_time is not None, previous_time, vote.id) >
-                        (current_time is not None, current_time, current.id)):
-                        current.voted_at = vote.voted_at
-                        current.position_id = vote.position_id
-                        session.add(current)
-                    session.delete(vote)
-                else:
-                    vote.law_id = law.id
-                    session.add(vote)
-            for saved in session.exec(select(UserSavedLaw).where(
-                UserSavedLaw.law_id == duplicate.id
-            )).all():
-                target = session.exec(select(UserSavedLaw).where(
-                    UserSavedLaw.law_id == law.id, UserSavedLaw.user_id == saved.user_id
-                )).first()
-                if target:
-                    target.favorite |= saved.favorite
-                    target.archived |= saved.archived
-                    target.updated_at = max(target.updated_at, saved.updated_at)
-                    session.add(target)
-                    session.delete(saved)
-                else:
-                    saved.law_id = law.id
-                    session.add(saved)
-            for model in (PartyVote, VoteResult, LawScrutin):
-                for row in session.exec(
-                    select(model).where(model.law_id == duplicate.id)
-                ).all():
-                    row.law = law
-                    session.add(row)
-            duplicate.is_active = False
-            duplicate.merged_into_id = law.id
-            duplicate.scrutin_id = None
-            session.add(duplicate)
+        if duplicates:
+            _merge_related_records(session, law, duplicates)
         for url in record.aliases:
             by_url[url] = law
         for scrutin in record.scrutins:
@@ -228,3 +210,59 @@ def persist_records(session: Session, records: dict, now: datetime) -> dict:
             session.add(row)
     session.flush()
     return {"created": created, "updated": updated, "records": len(records)}
+
+
+
+def _merge_related_records(session: Session, law: Law, duplicates: dict[int, Law]) -> None:
+    """Transfer related rows within the caller's transaction, retaining old URLs."""
+    from app.modules.user_saved_law.model import UserSavedLaw
+    from app.modules.user_vote.model import UserVote
+    from app.modules.political_party.model import PartyVote
+    from .model import VoteResult
+
+    for duplicate in duplicates.values():
+        for vote in session.exec(
+            select(UserVote).where(UserVote.law_id == duplicate.id)
+        ).all():
+            current = session.exec(
+                select(UserVote).where(
+                    UserVote.law_id == law.id, UserVote.user_id == vote.user_id
+                )
+            ).first()
+            if current:
+                previous_time = _utc(vote.voted_at)
+                current_time = _utc(current.voted_at)
+                if ((previous_time is not None, previous_time, vote.id) >
+                    (current_time is not None, current_time, current.id)):
+                    current.voted_at = vote.voted_at
+                    current.position_id = vote.position_id
+                    session.add(current)
+                session.delete(vote)
+            else:
+                vote.law_id = law.id
+                session.add(vote)
+        for saved in session.exec(select(UserSavedLaw).where(
+            UserSavedLaw.law_id == duplicate.id
+        )).all():
+            target = session.exec(select(UserSavedLaw).where(
+                UserSavedLaw.law_id == law.id, UserSavedLaw.user_id == saved.user_id
+            )).first()
+            if target:
+                target.favorite |= saved.favorite
+                target.archived |= saved.archived
+                target.updated_at = max(target.updated_at, saved.updated_at)
+                session.add(target)
+                session.delete(saved)
+            else:
+                saved.law_id = law.id
+                session.add(saved)
+        for model in (PartyVote, VoteResult, LawScrutin):
+            for row in session.exec(
+                select(model).where(model.law_id == duplicate.id)
+            ).all():
+                row.law = law
+                session.add(row)
+        duplicate.is_active = False
+        duplicate.merged_into_id = law.id
+        duplicate.scrutin_id = None
+        session.add(duplicate)

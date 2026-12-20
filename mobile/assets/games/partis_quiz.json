@@ -756,13 +756,13 @@
     "type": "quiz",
     "verifiable": false,
     "data": {
-      "prompt": "Quelle porte-parole a été candidate de Révolution permanente à la présidentielle de 2022 ?",
+      "prompt": "Qui a tenté de réunir les parrainages pour Révolution permanente en 2022 ?",
       "choices": {
         "A": "Anasse Kazib",
         "B": "Nathalie Arthaud"
       },
       "correct": "A",
-      "explanation": "Sa candidature n’a pas obtenu les parrainages nécessaires."
+      "explanation": "Anasse Kazib n’a pas obtenu les 500 parrainages nécessaires en 2022. Il a relancé une campagne pour 2027."
     }
   },
   {
@@ -1194,13 +1194,13 @@
     "type": "quiz",
     "verifiable": true,
     "data": {
-      "prompt": "Qui a fondé le Front national en 1972 ?",
+      "prompt": "Qui a cofondé le Front national en 1972 et en a été le premier président ?",
       "choices": {
         "A": "Jean-Marie Le Pen",
         "B": "Marine Le Pen"
       },
       "correct": "A",
-      "explanation": "Marine Le Pen en a pris la présidence en 2011."
+      "explanation": "Jean-Marie Le Pen a participé à la fondation du parti et en a pris la présidence en 1972."
     }
   },
   {
@@ -1820,6 +1820,158 @@
       },
       "correct": "A",
       "explanation": "Il avait quitté le parti en 2017."
+    }
+  },
+  {
+    "id": "france-humaniste-1",
+    "mode": "partis_politiques",
+    "tags": [
+      "france-humaniste"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Qui a fondé La France humaniste ?",
+      "choices": {
+        "A": "Dominique de Villepin",
+        "B": "François Bayrou",
+        "C": "Édouard Philippe"
+      },
+      "correct": "A",
+      "explanation": "Dominique de Villepin a fondé ce mouvement en juin 2025."
+    }
+  },
+  {
+    "id": "france-humaniste-2",
+    "mode": "partis_politiques",
+    "tags": [
+      "france-humaniste"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle fonction Dominique de Villepin a-t-il occupée de 2005 à 2007 ?",
+      "choices": {
+        "A": "Président du Sénat",
+        "B": "Premier ministre",
+        "C": "Président de la République"
+      },
+      "correct": "B",
+      "explanation": "Il a dirigé le Gouvernement sous la présidence de Jacques Chirac."
+    }
+  },
+  {
+    "id": "france-humaniste-3",
+    "mode": "partis_politiques",
+    "tags": [
+      "france-humaniste"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Dans quelle organisation Dominique de Villepin a-t-il défendu la position française sur l’Irak en 2003 ?",
+      "choices": {
+        "A": "L’Union européenne",
+        "B": "Le Conseil de l’Europe",
+        "C": "L’ONU"
+      },
+      "correct": "C",
+      "explanation": "Ministre des Affaires étrangères, il est intervenu au Conseil de sécurité des Nations unies."
+    }
+  },
+  {
+    "id": "france-humaniste-4",
+    "mode": "partis_politiques",
+    "tags": [
+      "france-humaniste"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle élection Dominique de Villepin prépare-t-il avec le Projet France 2027 ?",
+      "choices": {
+        "A": "La présidentielle",
+        "B": "Les municipales",
+        "C": "Les européennes"
+      },
+      "correct": "A",
+      "explanation": "Il a annoncé sa candidature à l’élection présidentielle en novembre 2026."
+    }
+  },
+  {
+    "id": "apres-5",
+    "mode": "partis_politiques",
+    "tags": [
+      "apres"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quelle candidature L’Après a-t-il décidé de soutenir en décembre 2026 ?",
+      "choices": {
+        "A": "Jean-Luc Mélenchon",
+        "B": "Fabien Roussel",
+        "C": "Raphaël Glucksmann"
+      },
+      "correct": "A",
+      "explanation": "Les adhérents ont choisi de soutenir Jean-Luc Mélenchon, après le retrait de Clémentine Autain."
+    }
+  },
+  {
+    "id": "ecologistes-5",
+    "mode": "partis_politiques",
+    "tags": [
+      "ecologistes"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Quel accord les adhérents écologistes ont-ils approuvé le 13 décembre 2026 ?",
+      "choices": {
+        "A": "Une primaire avec le PCF",
+        "B": "Une coalition avec LFI",
+        "C": "Une fusion avec le PS"
+      },
+      "correct": "B",
+      "explanation": "Le mouvement soutient Jean-Luc Mélenchon pour 2027 tout en conservant son identité."
+    }
+  },
+  {
+    "id": "debout-5",
+    "mode": "partis_politiques",
+    "tags": [
+      "debout"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "Lors de son retrait du 21 novembre 2026, qui François Ruffin a-t-il appelé à soutenir ?",
+      "choices": {
+        "A": "Fabien Roussel",
+        "B": "Raphaël Glucksmann",
+        "C": "Aucun autre candidat"
+      },
+      "correct": "C",
+      "explanation": "François Ruffin a mis fin à sa campagne sans annoncer de soutien ce jour-là."
+    }
+  },
+  {
+    "id": "udr-5",
+    "mode": "partis_politiques",
+    "tags": [
+      "udr"
+    ],
+    "type": "quiz",
+    "verifiable": true,
+    "data": {
+      "prompt": "À quelle candidature Éric Ciotti a-t-il apporté son soutien le 5 septembre 2026 ?",
+      "choices": {
+        "A": "Marine Le Pen",
+        "B": "Éric Zemmour",
+        "C": "Bruno Retailleau"
+      },
+      "correct": "A",
+      "explanation": "Le président de l’UDR a annoncé son choix à Levens."
     }
   }
 ]

@@ -59,6 +59,7 @@ def test_vote_requires_login_persists_and_updates_without_duplicate(
     client.headers["Authorization"] = "Bearer " + create_access_token(
         {"user_id": test_user.id}
     )
+    assert auth_user.put("/me/consents/opinions", json={"granted": True, "version": "2026-12-18"}).status_code == 200
     assert (
         client.put(f"/law/{law.id}/my-vote", json={"position": "pour"}).json()[
             "position"
@@ -101,6 +102,7 @@ def test_admin_resync_requires_admin(client, auth_user, test_user):
 
 def test_account_deletion_removes_citizen_votes(auth_user, session):
     law = law_fixture(session)
+    assert auth_user.put("/me/consents/opinions", json={"granted": True, "version": "2026-12-18"}).status_code == 200
     assert (
         auth_user.put(f"/law/{law.id}/my-vote", json={"position": "pour"}).status_code
         == 200

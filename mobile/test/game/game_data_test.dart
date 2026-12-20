@@ -26,6 +26,20 @@ void main() {
     expect(GameRegistry.defaults.playable(all).length, all.length);
   });
 
+  test(
+    'Toutes les formations du catalogue sont proposées dans les jeux',
+    () async {
+      final data = jsonDecode(
+        await rootBundle.loadString('assets/data/political_parties_2027.json'),
+      );
+      final parties = await repo.getParties();
+      expect(
+        parties.map((p) => p.id),
+        unorderedEquals((data['parties'] as List).map((p) => p['id'])),
+      );
+    },
+  );
+
   test('tags reuse the ids of the selection screens', () async {
     final topics = {for (final t in await repo.getTopics()) t.id};
     final parties = {for (final p in await repo.getParties()) p.id};

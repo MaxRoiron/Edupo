@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../widgets/civic_alert.dart';
 import '../data/game_repository.dart';
 import '../engines/game_registry.dart';
 import '../game_theme.dart';
@@ -52,26 +53,15 @@ class _GameSessionScreenState extends State<GameSessionScreen> {
       GameSession(pool, random: widget.random);
 
   Future<void> _confirmQuit() async {
-    final quit = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Quitter la partie ?'),
-        content: const Text('Ta progression sera perdue.'),
-        actions: [
-          GameButton(
-            label: 'Continuer',
-            expand: false,
-            onPressed: () => Navigator.pop(context, false),
-          ),
-          GameButton(
-            label: 'Quitter',
-            expand: false,
-            onPressed: () => Navigator.pop(context, true),
-          ),
-        ],
-      ),
+    final quit = await CivicAlert.show(
+      context,
+      title: 'Quitter la partie ?',
+      message: 'Ta progression sera perdue.',
+      action: 'Quitter',
+      cancel: 'Continuer',
+      destructive: true,
     );
-    if (quit == true && mounted) Navigator.of(context).pop();
+    if (quit && mounted) Navigator.of(context).pop();
   }
 
   void _home() => Navigator.of(context).popUntil((r) => r.isFirst);

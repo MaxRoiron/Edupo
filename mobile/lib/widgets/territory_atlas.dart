@@ -32,14 +32,18 @@ class _Atlas {
     Color(0xff829ffb),
   ];
 
-  static Future<_Atlas> load(AssetBundle bundle, String code) async {
+  static Future<_Atlas> load(
+    AssetBundle bundle,
+    String code,
+    List<Map<String, String>>? profiles,
+  ) async {
     final files = await Future.wait([
-      for (final type in ['map', 'info'])
+      for (final type in ['map', if (profiles == null) 'info'])
         bundle.loadString('assets/data/atlas/$code-$type.json'),
     ]);
     final map = jsonDecode(files.first) as Map<String, dynamic>;
     final info = {
-      for (final row in jsonDecode(files.last) as List)
+      for (final row in profiles ?? (jsonDecode(files.last) as List))
         row['id'] as String: Map<String, String>.from(row),
     };
     Rect bounds(List values) => Rect.fromLTWH(
@@ -92,7 +96,8 @@ class _Atlas {
 
 /// A shared, offline atlas for the country introduction and territory levels.
 class TerritoryAtlas extends StatefulWidget {
-  const TerritoryAtlas({super.key, required this.code});
+  const TerritoryAtlas({super.key, required this.code, this.profiles});
+  final List<Map<String, String>>? profiles;
   final String code;
 
   @override
@@ -119,12 +124,14 @@ class _TerritoryAtlasState extends State<TerritoryAtlas> {
   @override
   void didUpdateWidget(TerritoryAtlas oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.code != widget.code) _load();
+    if (oldWidget.code != widget.code || oldWidget.profiles != widget.profiles) {
+      _load();
+    }
   }
 
   void _load() {
     _selected = null;
-    _data = _Atlas.load(_bundle!, widget.code);
+    _data = _Atlas.load(_bundle!, widget.code, widget.profiles);
   }
 
   void _select(_Area area) {
@@ -395,6 +402,7 @@ class _Details extends StatelessWidget {
   Widget build(BuildContext context) {
     final info = area.info;
     final date = info['verified']!.split('-').reversed.join('/');
+    final leaderDate = info['leaderVerified']?.split('-').reversed.join('/');
     return Container(
       margin: const EdgeInsets.fromLTRB(10, 0, 10, 14),
       padding: const EdgeInsets.all(16),
@@ -434,7 +442,9 @@ class _Details extends StatelessWidget {
           Text(info['fact']!, style: const TextStyle(height: 1.5)),
           const SizedBox(height: 12),
           Text(
-            'Vérifié le $date',
+            leaderDate == null
+                ? 'Vérifié le $date'
+                : 'Fiche du $date · Responsable vérifié le $leaderDate',
             style: const TextStyle(color: Civic.muted, fontSize: 13),
           ),
           TextButton.icon(

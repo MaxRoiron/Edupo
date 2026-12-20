@@ -123,9 +123,7 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     },
   );
-  testWidgets('Registration validates confirmation before any request', (
-    tester,
-  ) async {
+  testWidgets('Invalid registration only reads public terms', (tester) async {
     await show(tester, const RegisterScreen());
     final fields = find.byType(TextFormField);
     await tester.enterText(fields.at(0), 'Camille');
@@ -137,7 +135,11 @@ void main() {
       find.text('Les mots de passe ne correspondent pas.'),
       findsOneWidget,
     );
-    expect(fixture.requests, isEmpty);
+    final public = fixture.requests.single;
+    expect(public.method, 'GET');
+    expect(public.url.path, '/catalog/legal');
+    expect(public.headers.containsKey('Authorization'), isFalse);
+    expect(public.body, isEmpty);
   });
   testWidgets('Failed personal save stays open and preserves unrelated data', (
     tester,
@@ -214,7 +216,7 @@ void main() {
   ) async {
     await show(tester, const ProfileScreen(embedded: true));
     await tapButton(tester, 'Se déconnecter');
-    await tester.tap(find.widgetWithText(TextButton, 'Se déconnecter'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Se déconnecter'));
     await tester.pumpAndSettle();
     expect(await AuthService.getToken(), isNull);
     expect(find.text('camille@example.test'), findsNothing);

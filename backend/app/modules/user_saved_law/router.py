@@ -1,6 +1,6 @@
 from typing import Literal
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from sqlmodel import Session
 
 from ...core import get_session
@@ -19,11 +19,12 @@ router = APIRouter(tags=["Saved Laws"])
 
 @router.get("/me/saved-laws", response_model=list[SavedLawItem])
 def my_saved_laws(
+    offset: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=100),
     collection: Literal["all", "favorites", "archives"] = "all",
     session: Session = Depends(get_session),
     user: User = Depends(get_current_user),
 ):
-    return read_saved_laws(session, user.id, collection)
+    return read_saved_laws(session, user.id, collection, offset, limit)
 
 
 @router.get("/law/{law_id}/saved-state", response_model=SavedLawState)

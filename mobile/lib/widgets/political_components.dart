@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'civic_alert.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/political_party.dart';
 import '../theme/civic_theme.dart';
+import '../theme/political_identity.dart';
 import 'civic_components.dart';
 
 /// Shared frame for every public political reading surface.
@@ -109,7 +111,7 @@ class PartyMark extends StatelessWidget {
                 child: FittedBox(
                   child: Text(
                     party.abbreviation,
-                    style: Civic.heading(18, color: Civic.blue),
+                    style: Civic.heading(18, color: party.identity.ink),
                   ),
                 ),
               )
@@ -146,80 +148,113 @@ class ProposalCard extends StatelessWidget {
     super.key,
     required this.proposal,
     required this.onTap,
-    this.party,
+    required this.party,
   });
   final PoliticalProposal proposal;
-  final PoliticalParty? party;
+  final PoliticalParty party;
   final VoidCallback onTap;
+
   @override
-  Widget build(BuildContext context) => Material(
-    color: Colors.white,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(24),
-      side: const BorderSide(color: Civic.line),
-    ),
-    child: CivicPress(
-      onTap: onTap,
-      radius: 24,
-      child: Padding(
-        padding: const EdgeInsets.all(20),
+  Widget build(BuildContext context) {
+    final identity = party.identity;
+    return Material(
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(color: identity.border, width: 1.5),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: CivicPress(
+        onTap: onTap,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                Icon(
-                  politicalThemeIcon(proposal.theme),
-                  size: 20,
-                  color: Civic.blue,
-                ),
-                const SizedBox(width: 9),
-                Expanded(
-                  child: Text(
-                    party == null
-                        ? proposal.theme
-                        : '${party!.abbreviation} · ${proposal.theme}',
-                    style: const TextStyle(
-                      color: Civic.muted,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
+            Ink(
+              color: identity.surface,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Row(
+                children: [
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: identity.color,
+                      borderRadius: BorderRadius.circular(11),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Icon(
+                        politicalThemeIcon(proposal.theme),
+                        size: 20,
+                        color: identity.onColor,
+                      ),
                     ),
                   ),
-                ),
-                const Icon(
-                  Icons.arrow_outward_rounded,
-                  size: 20,
-                  color: Civic.blue,
-                ),
-              ],
-            ),
-            const SizedBox(height: 13),
-            Text(proposal.title, style: Civic.heading(20)),
-            const SizedBox(height: 10),
-            Text(
-              proposal.summary,
-              style: const TextStyle(
-                color: Civic.muted,
-                height: 1.5,
-                fontSize: 14,
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      '${party.abbreviation} · ${proposal.theme}',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 14,
+                        color: identity.ink,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Icon(
+                    Icons.arrow_outward_rounded,
+                    color: identity.ink,
+                    size: 23,
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 14),
-            Text(
-              proposal.context,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: 12,
-                color: Civic.blue,
-                height: 1.45,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(proposal.title, style: Civic.heading(22)),
+                  const SizedBox(height: 9),
+                  Text(
+                    proposal.summary,
+                    style: const TextStyle(
+                      color: Color(0xFF384254),
+                      height: 1.5,
+                      fontSize: 15,
+                    ),
+                  ),
+                  const Divider(height: 28, color: Civic.line),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.source_outlined,
+                        size: 17,
+                        color: identity.ink,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          proposal.context,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Civic.muted,
+                            height: 1.45,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class SourcesButton extends StatelessWidget {
@@ -364,15 +399,23 @@ Future<void> openPoliticalSource(BuildContext context, String url) async {
     }
   } catch (_) {
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: const Text('Impossible d’ouvrir cette source.'),
-        action: SnackBarAction(
-          label: 'Copier le lien',
-          onPressed: () => Clipboard.setData(ClipboardData(text: url)),
-        ),
-      ),
+    final copy = await CivicAlert.show(
+      context,
+      title: 'Source indisponible',
+      message: 'Impossible d’ouvrir cette source.',
+      icon: Icons.link_off_rounded,
+      action: 'Copier le lien',
     );
+    if (copy) {
+      try {
+        await Clipboard.setData(ClipboardData(text: url));
+        if (context.mounted) CivicAlert.success(context, 'Lien copié.');
+      } catch (_) {
+        if (context.mounted) {
+          await CivicAlert.error(context, 'Impossible de copier le lien.');
+        }
+      }
+    }
   }
 }
 

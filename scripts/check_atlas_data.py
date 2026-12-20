@@ -1,4 +1,4 @@
-"""Check the offline atlas shared by Next.js and Flutter, without downloading data."""
+"""Check the offline atlas against the backend edition, without downloading data."""
 import json
 from datetime import date
 from pathlib import Path
@@ -6,16 +6,20 @@ from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-WEB = ROOT / "front/src/app/structure-politique/atlas"
+CATALOG = ROOT / "backend/catalog/institutions.json"
 MOBILE = ROOT / "mobile/assets/data/atlas"
 FIELDS = "id name capital leader role assembly structure fact source verified".split()
 
 
 def load(filename):
-    content = (WEB / filename).read_bytes()
-    if content != (MOBILE / filename).read_bytes():
-        raise ValueError(f"{filename} differs between web and mobile")
-    return json.loads(content)
+    data = json.loads((MOBILE / filename).read_bytes())
+    if filename.endswith("-info.json"):
+        code = filename.split("-")[0]
+        countries = json.loads(CATALOG.read_bytes())["countries"]
+        expected = next(c["territories"] for c in countries if c["code"] == code)
+        if data != expected:
+            raise ValueError(f"{filename} differs from the published catalog")
+    return data
 
 
 def index(items, expected, label):

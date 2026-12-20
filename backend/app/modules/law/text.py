@@ -69,6 +69,8 @@ def clean_law_title(raw_title: str) -> str:
     Unknown forms use a quoted title, keeping the algorithm conservative.
     """
     raw = re.sub(r"\s+", " ", plain_text(raw_title)).strip()
+    if re.match(r"(?i)^ordonnance\b", raw):
+        return raw
     if re.match(r"(?i)^êtes-vous favorable\b", raw):
         tail = re.sub(r"(?i)^êtes-vous favorable\s*", "", raw).rstrip(" .?")
         return f"Êtes-vous favorable {tail} ?"
@@ -212,7 +214,8 @@ def title_based_summary(title: str, status: str) -> str:
     subject = subject_title(title).strip(" .?") or plain_text(title).strip(" .?")
     state = {
         "pending": "Le texte est en cours d’examen et peut encore être modifié.",
-        "adopted": "Un scrutin de l’Assemblée l’a adopté ; cela ne signifie pas à lui seul que la loi est en vigueur.",
+        "adopted": "Le texte a été adopté à l’Assemblée. Cela ne suffit pas à établir son entrée en vigueur.",
+        "ordinance": "La ratification de cette ordonnance relève d’un texte distinct.",
         "rejected": "Le dernier scrutin enregistré l’a rejeté ; son parcours éventuel doit être vérifié dans le dossier officiel.",
         "promulgated": "Le dossier indique une promulgation ; les dates d’application peuvent varier selon les dispositions.",
         "withdrawn": "Le dossier indique un retrait du texte.",

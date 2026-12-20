@@ -8,6 +8,7 @@ def test_register_user(client, session):
         "/register",
         json={
             "username": "testUser",
+            "terms_version": "2026-12-18",
             "email": "user@test.com",
             "password": "userPassword"
         }
@@ -25,6 +26,7 @@ def test_register_user_error(client, test_user):
         "/register",
         json={
             "username": "testUser",
+            "terms_version": "2026-12-18",
             "email": "user@test.com",
             "password": "userPassword"
         }

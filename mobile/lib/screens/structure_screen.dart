@@ -2,8 +2,14 @@ import 'package:flutter/material.dart';
 import '../widgets/political_components.dart' show openPoliticalSource;
 
 import '../models/structure_content.dart';
+import '../repositories/structure_repository.dart';
 import '../theme/civic_theme.dart';
 import '../widgets/territory_atlas.dart';
+
+part 'structure/navigation.dart';
+part 'structure/institutions.dart';
+part 'structure/learning.dart';
+part 'structure/quiz.dart';
 
 const _ink = Civic.ink;
 const _violet = Civic.blue;
@@ -13,38 +19,80 @@ const _coral = Civic.red;
 enum _Section { map, election, law, territory, learn }
 
 class StructureScreen extends StatefulWidget {
-  const StructureScreen({super.key});
+  const StructureScreen({
+    super.key,
+    this.repository = const StructureRepository(),
+  });
+  final StructureRepository repository;
 
   @override
   State<StructureScreen> createState() => _StructureScreenState();
 }
 
-class _StructureScreenState extends State<StructureScreen> {
+class _StructureScreenState extends State<StructureScreen>
+    with WidgetsBindingObserver {
+  StructureCatalog _catalog = StructureCatalog.bundled;
+  bool _refreshing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _refresh();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _refresh();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  Future<void> _refresh() async {
+    if (_refreshing) return;
+    _refreshing = true;
+    try {
+      await for (final edition in widget.repository.editions(
+        _catalog.revision,
+      )) {
+        if (!mounted) return;
+        setState(() {
+          _catalog = edition;
+          _resetSelection();
+        });
+      }
+    } finally {
+      _refreshing = false;
+    }
+  }
+
   final _tabsKey = GlobalKey();
   int _countryIndex = 0;
   int _selectedInstitution = 0;
   int _selectedStep = 0;
   int _territory = 0;
-  int _quizIndex = 0;
-  int _quizScore = 0;
-  int? _quizAnswer;
-  bool _quizComplete = false;
+  _QuizProgress _progress = _QuizProgress();
   _Section _section = _Section.map;
 
-  StructureCountry get _country => structureCountries[_countryIndex];
+  StructureCountry get _country => _catalog.countries[_countryIndex];
 
   void _selectCountry(int index) {
     if (index == _countryIndex) return;
     setState(() {
       _countryIndex = index;
-      _territory = 0;
-      _selectedInstitution = 0;
-      _selectedStep = 0;
-      _quizIndex = 0;
-      _quizScore = 0;
-      _quizAnswer = null;
-      _quizComplete = false;
+      _resetSelection();
     });
+  }
+
+  void _resetSelection() {
+    _territory = 0;
+    _selectedInstitution = 0;
+    _selectedStep = 0;
+    _progress = _QuizProgress();
   }
 
   String get _mapFile => _country.code == 'fr'
@@ -134,17 +182,26 @@ class _StructureScreenState extends State<StructureScreen> {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    const _Eyebrow('CHOISIS UN PAYS'),
+                    Row(
+                      children: [
+                        const Expanded(child: _Eyebrow('CHOISIS UN PAYS')),
+                        IconButton(
+                          tooltip: 'Actualiser les institutions',
+                          icon: const Icon(Icons.refresh_rounded),
+                          onPressed: _refresh,
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: 11),
                     if (textScale > 1.5 &&
                         MediaQuery.sizeOf(context).width < 360)
                       Column(
                         children: [
-                          for (var i = 0; i < structureCountries.length; i++)
+                          for (var i = 0; i < _catalog.countries.length; i++)
                             Padding(
                               padding: EdgeInsets.only(bottom: i == 0 ? 9 : 0),
                               child: _CountryButton(
-                                country: structureCountries[i],
+                                country: _catalog.countries[i],
                                 selected: _countryIndex == i,
                                 onTap: () => _selectCountry(i),
                               ),
@@ -154,12 +211,12 @@ class _StructureScreenState extends State<StructureScreen> {
                     else
                       Row(
                         children: [
-                          for (var i = 0; i < structureCountries.length; i++)
+                          for (var i = 0; i < _catalog.countries.length; i++)
                             Expanded(
                               child: Padding(
                                 padding: EdgeInsets.only(right: i == 0 ? 9 : 0),
                                 child: _CountryButton(
-                                  country: structureCountries[i],
+                                  country: _catalog.countries[i],
                                   selected: _countryIndex == i,
                                   onTap: () => _selectCountry(i),
                                 ),
@@ -214,7 +271,7 @@ class _StructureScreenState extends State<StructureScreen> {
                       ),
                     ),
                     const SizedBox(height: 30),
-                    _Sources(country: country),
+                    _Sources(country: country, checkedAt: _catalog.checkedAt),
                     const SizedBox(height: 90),
                   ],
                 ),
@@ -417,7 +474,10 @@ class _StructureScreenState extends State<StructureScreen> {
         if (_territory < 2)
           ClipRRect(
             borderRadius: BorderRadius.circular(20),
-            child: TerritoryAtlas(code: country.code),
+            child: TerritoryAtlas(
+              code: country.code,
+              profiles: country.territories,
+            ),
           )
         else ...[
           Semantics(
@@ -479,838 +539,7 @@ class _StructureScreenState extends State<StructureScreen> {
       const SizedBox(height: 17),
       ...country.terms.map((term) => _TermTile(term: term)),
       const SizedBox(height: 22),
-      _quiz(country.quizzes),
+      _QuizPanel(country.quizzes, _progress),
     ],
-  );
-
-  void _answerQuiz(int index, StructureQuiz quiz) {
-    if (_quizAnswer != null) return;
-    setState(() {
-      _quizAnswer = index;
-      if (index == quiz.correct) _quizScore++;
-    });
-  }
-
-  void _advanceQuiz(int total) {
-    setState(() {
-      if (_quizIndex + 1 == total) {
-        _quizComplete = true;
-      } else {
-        _quizIndex++;
-        _quizAnswer = null;
-      }
-    });
-  }
-
-  void _restartQuiz() => setState(() {
-    _quizIndex = 0;
-    _quizAnswer = null;
-    _quizScore = 0;
-    _quizComplete = false;
-  });
-
-  Widget _quiz(List<StructureQuiz> quizzes) {
-    final quiz = quizzes[_quizIndex];
-    final answered = _quizAnswer != null;
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Civic.pale,
-        borderRadius: BorderRadius.circular(28),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _Eyebrow(
-            _quizComplete
-                ? 'PARCOURS TERMINÉ'
-                : 'QUESTION ${_quizIndex + 1} / ${quizzes.length}',
-          ),
-          const SizedBox(height: 9),
-          LinearProgressIndicator(
-            value: _quizComplete ? 1 : (_quizIndex + 1) / quizzes.length,
-            minHeight: 6,
-            borderRadius: BorderRadius.circular(8),
-            backgroundColor: Colors.white,
-            color: _violet,
-            semanticsLabel: 'Progression du quiz',
-          ),
-          if (_quizComplete) ...[
-            const SizedBox(height: 18),
-            Text('Ton résultat', style: Civic.heading(23)),
-            const SizedBox(height: 7),
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                '$_quizScore / ${quizzes.length} bonnes réponses',
-                style: Civic.heading(30, color: _violet),
-              ),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              'Tu peux recommencer pour explorer les institutions à ton rythme.',
-              style: TextStyle(color: _ink, fontSize: 13, height: 1.4),
-            ),
-            const SizedBox(height: 18),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                onPressed: _restartQuiz,
-                icon: const Icon(Icons.refresh_rounded),
-                label: const Text('Recommencer'),
-              ),
-            ),
-          ] else ...[
-            const SizedBox(height: 8),
-            Text(quiz.question, style: Civic.heading(23)),
-            const SizedBox(height: 15),
-            for (var i = 0; i < quiz.answers.length; i++) ...[
-              Semantics(
-                button: true,
-                selected: _quizAnswer == i,
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(15),
-                  onTap: answered ? null : () => _answerQuiz(i, quiz),
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 13,
-                    ),
-                    decoration: BoxDecoration(
-                      color: answered && i == quiz.correct
-                          ? const Color(0xFFDAF5E9)
-                          : Colors.white,
-                      borderRadius: BorderRadius.circular(15),
-                      border: Border.all(
-                        color: answered && i == quiz.correct
-                            ? const Color(0xFF59BA90)
-                            : _quizAnswer == i
-                            ? _violet
-                            : Colors.transparent,
-                        width: 1.5,
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          answered && i == quiz.correct
-                              ? Icons.check_circle_rounded
-                              : _quizAnswer == i
-                              ? Icons.radio_button_checked_rounded
-                              : Icons.radio_button_off_rounded,
-                          size: 19,
-                          color: answered && i == quiz.correct
-                              ? Civic.green
-                              : _violet,
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            quiz.answers[i],
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w600,
-                              color: _ink,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              if (i < quiz.answers.length - 1) const SizedBox(height: 8),
-            ],
-            if (answered) ...[
-              const SizedBox(height: 14),
-              Semantics(
-                liveRegion: true,
-                child: Text(
-                  _quizAnswer == quiz.correct
-                      ? 'Bravo, c’est juste !'
-                      : 'Pas tout à fait. La bonne réponse est en vert.',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w800,
-                    color: _ink,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                quiz.explanation,
-                style: const TextStyle(color: _ink, height: 1.4),
-              ),
-              const SizedBox(height: 10),
-              InkWell(
-                onTap: () => openPoliticalSource(context, quiz.sourceUrl),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 7),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          'Source : ${quiz.sourceLabel}',
-                          style: const TextStyle(
-                            color: _violet,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ),
-                      const Icon(
-                        Icons.open_in_new_rounded,
-                        size: 16,
-                        color: _violet,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  onPressed: () => _advanceQuiz(quizzes.length),
-                  icon: const Icon(Icons.arrow_forward_rounded),
-                  label: Text(
-                    _quizIndex + 1 == quizzes.length
-                        ? 'Voir mon résultat'
-                        : 'Question suivante',
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _Eyebrow extends StatelessWidget {
-  const _Eyebrow(this.text);
-  final String text;
-  @override
-  Widget build(BuildContext context) => Text(
-    text,
-    style: const TextStyle(
-      fontSize: 10,
-      fontWeight: FontWeight.w800,
-      letterSpacing: 1.8,
-      color: _violet,
-    ),
-  );
-}
-
-class _CountryButton extends StatelessWidget {
-  const _CountryButton({
-    required this.country,
-    required this.selected,
-    required this.onTap,
-  });
-  final StructureCountry country;
-  final bool selected;
-  final VoidCallback onTap;
-  @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    selected: selected,
-    child: Material(
-      color: selected ? _ink : Colors.white,
-      borderRadius: BorderRadius.circular(19),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(19),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 15),
-          child: Row(
-            children: [
-              Text(country.flag, style: const TextStyle(fontSize: 22)),
-              const SizedBox(width: 9),
-              Expanded(
-                child: Text(
-                  country.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                    color: selected ? Colors.white : _ink,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    ),
-  );
-}
-
-class _CountryHero extends StatelessWidget {
-  const _CountryHero({
-    super.key,
-    required this.country,
-    required this.showAtlas,
-  });
-  final bool showAtlas;
-  final StructureCountry country;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: const Color(0xff162747),
-      borderRadius: BorderRadius.circular(24),
-    ),
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (showAtlas)
-            TerritoryAtlas(code: country.code)
-          else
-            const SizedBox(height: 16),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 19),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  country.system,
-                  style: const TextStyle(
-                    color: _mint,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 5),
-                Text(
-                  country.headline,
-                  style: Civic.heading(27, color: Colors.white),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
-}
-
-class _SectionTabs extends StatelessWidget {
-  const _SectionTabs({
-    super.key,
-    required this.selected,
-    required this.onSelect,
-  });
-  final _Section selected;
-  final ValueChanged<_Section> onSelect;
-  static const _labels = <_Section, String>{
-    _Section.map: 'Institutions',
-    _Section.election: 'Élections',
-    _Section.law: 'Une loi',
-    _Section.territory: 'Territoires',
-    _Section.learn: 'Lexique + quiz',
-  };
-  @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: 7,
-    runSpacing: 8,
-    children: [
-      for (final section in _Section.values)
-        Semantics(
-          button: true,
-          selected: selected == section,
-          child: Material(
-            color: selected == section ? _violet : Colors.white,
-            borderRadius: BorderRadius.circular(14),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(14),
-              onTap: () => onSelect(section),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 12,
-                ),
-                child: Text(
-                  _labels[section]!,
-                  style: TextStyle(
-                    color: selected == section ? Colors.white : _ink,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 12,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-    ],
-  );
-}
-
-class _SectionHeading extends StatelessWidget {
-  const _SectionHeading({
-    required this.number,
-    required this.title,
-    required this.subtitle,
-  });
-  final String number;
-  final String title;
-  final String subtitle;
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      _Eyebrow('EXPLORER  /  $number'),
-      const SizedBox(height: 7),
-      Text(title, style: Civic.heading(27)),
-      const SizedBox(height: 6),
-      Text(
-        subtitle,
-        style: const TextStyle(color: Civic.muted, fontSize: 13, height: 1.45),
-      ),
-    ],
-  );
-}
-
-class _InstitutionTile extends StatelessWidget {
-  const _InstitutionTile({
-    required this.institution,
-    required this.selected,
-    required this.onTap,
-  });
-  final StructureInstitution institution;
-  final bool selected;
-  final VoidCallback onTap;
-  @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    selected: selected,
-    child: Material(
-      color: selected ? const Color(0xFFF1EDFF) : const Color(0xFFF8F8F9),
-      borderRadius: BorderRadius.circular(17),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(17),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
-          child: Row(
-            children: [
-              Container(
-                width: 33,
-                height: 33,
-                decoration: BoxDecoration(
-                  color: selected ? _violet : Colors.white,
-                  borderRadius: BorderRadius.circular(11),
-                ),
-                child: Icon(
-                  _powerIcon(institution.power),
-                  size: 19,
-                  color: selected ? Colors.white : _violet,
-                ),
-              ),
-              const SizedBox(width: 11),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      institution.name,
-                      style: const TextStyle(
-                        color: _ink,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    Text(
-                      institution.role,
-                      style: const TextStyle(color: Civic.muted, fontSize: 11),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(
-                selected ? Icons.arrow_forward_rounded : Icons.add_rounded,
-                size: 18,
-                color: _violet,
-              ),
-            ],
-          ),
-        ),
-      ),
-    ),
-  );
-}
-
-IconData _powerIcon(String power) => switch (power) {
-  'Exécutif' => Icons.bolt_rounded,
-  'Législatif' => Icons.edit_note_rounded,
-  'Judiciaire' => Icons.balance_rounded,
-  'Contrôle' => Icons.verified_user_outlined,
-  _ => Icons.hub_outlined,
-};
-
-class _InstitutionDetail extends StatelessWidget {
-  const _InstitutionDetail({super.key, required this.institution});
-  final StructureInstitution institution;
-  @override
-  Widget build(BuildContext context) => Container(
-    width: double.infinity,
-    padding: const EdgeInsets.all(20),
-    decoration: BoxDecoration(
-      color: const Color(0xFFE9E4FA),
-      borderRadius: BorderRadius.circular(25),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          institution.power.toUpperCase(),
-          style: const TextStyle(
-            color: _violet,
-            fontSize: 10,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 1.4,
-          ),
-        ),
-        const SizedBox(height: 7),
-        Text(institution.name, style: Civic.heading(21)),
-        const SizedBox(height: 9),
-        Text(
-          institution.detail,
-          style: const TextStyle(color: _ink, fontSize: 13, height: 1.5),
-        ),
-        const SizedBox(height: 13),
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: .70),
-            borderRadius: BorderRadius.circular(13),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Icon(Icons.auto_awesome_outlined, size: 17, color: _violet),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  'Dans la pratique : ${institution.example}',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: _ink,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
-class _InsightCard extends StatelessWidget {
-  const _InsightCard({
-    super.key,
-    required this.icon,
-    required this.label,
-    required this.text,
-    required this.color,
-  });
-  final IconData icon;
-  final String label;
-  final String text;
-  final Color color;
-  @override
-  Widget build(BuildContext context) => Container(
-    width: double.infinity,
-    padding: const EdgeInsets.all(19),
-    decoration: BoxDecoration(
-      color: color,
-      borderRadius: BorderRadius.circular(24),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Icon(icon, size: 19, color: _ink),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                label,
-                style: const TextStyle(
-                  color: _ink,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.1,
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        Text(
-          text,
-          style: const TextStyle(
-            color: _ink,
-            fontSize: 13,
-            height: 1.5,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
-class _JourneyStep extends StatelessWidget {
-  const _JourneyStep({
-    required this.index,
-    required this.step,
-    required this.selected,
-    required this.last,
-    required this.onTap,
-  });
-  final int index;
-  final StructureStep step;
-  final bool selected;
-  final bool last;
-  final VoidCallback onTap;
-  @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    selected: selected,
-    child: InkWell(
-      borderRadius: BorderRadius.circular(15),
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 7),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              width: 39,
-              child: Column(
-                children: [
-                  CircleAvatar(
-                    radius: 16,
-                    backgroundColor: selected
-                        ? _mint
-                        : Colors.white.withValues(alpha: .17),
-                    child: Text(
-                      '${index + 1}',
-                      style: TextStyle(
-                        color: selected ? _ink : Colors.white,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                  if (!last)
-                    Container(
-                      width: 1.5,
-                      height: 45,
-                      color: Colors.white.withValues(alpha: .3),
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 9),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(top: 3),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      step.title,
-                      style: TextStyle(
-                        color: selected ? _mint : Colors.white,
-                        fontWeight: FontWeight.w800,
-                        fontSize: 14,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      step.summary,
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: .75),
-                        fontSize: 11,
-                        height: 1.35,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
-}
-
-class _TerritoryLevel extends StatelessWidget {
-  const _TerritoryLevel({
-    required this.index,
-    required this.level,
-    required this.last,
-  });
-  final int index;
-  final StructureLevel level;
-  final bool last;
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 10),
-    child: Row(
-      children: [
-        Container(
-          width: 51 - index * 4,
-          height: 51 - index * 4,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: [
-              _violet,
-              const Color(0xFF9C7AF0),
-              const Color(0xFFBE9CF1),
-              _coral,
-            ][index],
-            shape: BoxShape.circle,
-          ),
-          child: Icon(
-            [
-              Icons.public,
-              Icons.map_outlined,
-              Icons.grid_view_rounded,
-              Icons.place_outlined,
-            ][index],
-            color: Colors.white,
-            size: 21,
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(18),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  level.title,
-                  style: const TextStyle(
-                    color: _ink,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 14,
-                  ),
-                ),
-                Text(
-                  level.subtitle,
-                  style: const TextStyle(color: Civic.muted, fontSize: 11),
-                ),
-                const SizedBox(height: 7),
-                Text(
-                  'Exemple · ${level.example}',
-                  style: const TextStyle(
-                    color: _violet,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
-class _TermTile extends StatelessWidget {
-  const _TermTile({required this.term});
-  final StructureTerm term;
-  @override
-  Widget build(BuildContext context) => Container(
-    width: double.infinity,
-    margin: const EdgeInsets.only(bottom: 8),
-    padding: const EdgeInsets.all(17),
-    decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(18),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          term.word,
-          style: const TextStyle(
-            color: _ink,
-            fontWeight: FontWeight.w800,
-            fontSize: 14,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          term.definition,
-          style: const TextStyle(color: Civic.muted, fontSize: 12, height: 1.4),
-        ),
-      ],
-    ),
-  );
-}
-
-class _Sources extends StatelessWidget {
-  const _Sources({required this.country});
-  final StructureCountry country;
-  @override
-  Widget build(BuildContext context) => Container(
-    width: double.infinity,
-    padding: const EdgeInsets.all(17),
-    decoration: BoxDecoration(
-      border: Border.all(color: const Color(0xFFDFDAE8)),
-      borderRadius: BorderRadius.circular(20),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const _Eyebrow('POUR ALLER PLUS LOIN'),
-        const SizedBox(height: 5),
-        const Text(
-          'Sources officielles · vérifiées le 10 novembre 2026',
-          style: TextStyle(color: Civic.muted, fontSize: 11),
-        ),
-        const SizedBox(height: 9),
-        for (final source in country.sources)
-          InkWell(
-            onTap: () => openPoliticalSource(context, source.url),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      source.label,
-                      style: const TextStyle(
-                        color: _violet,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  const Icon(
-                    Icons.open_in_new_rounded,
-                    color: _violet,
-                    size: 15,
-                  ),
-                ],
-              ),
-            ),
-          ),
-      ],
-    ),
   );
 }

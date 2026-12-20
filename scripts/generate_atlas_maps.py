@@ -102,8 +102,9 @@ def plate(name, features, bounds, heading, point, insets=(), mosaic=True):
         d.text((797,681),"Encarts à échelles distinctes",font=font(20),fill="#415078")
     d.line((43,682,84,682),fill=LIGHT,width=4)
     d.text((97,682),"Atlas Édupo",anchor="lm",font=font(22),fill=PAPER)
-    for folder in ["front/public/maps","mobile/assets/images/maps"]:
-        im.save(ROOT/folder/(name+".png"),optimize=True)
+    target = ROOT / "mobile/assets/images/maps"
+    target.mkdir(exist_ok=True, parents=True)
+    im.save(target / f"{name}.png", optimize=True)
 
 
 def main():

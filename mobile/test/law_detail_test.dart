@@ -10,7 +10,7 @@ import 'package:mobile/services/api_service.dart';
 import 'package:mobile/theme/app_theme.dart';
 
 void main() {
-  for (final status in ['pending', 'adopted']) {
+  for (final status in ['pending', 'adopted', 'ordinance']) {
     testWidgets('Detail fits a 320px viewport for $status', (tester) async {
       tester.view.physicalSize = const Size(320, 900);
       tester.view.devicePixelRatio = 1;
@@ -62,7 +62,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       if (status == 'pending') {
-        expect(find.text('Date de vote non annoncée'), findsOneWidget);
+        expect(find.text('Date de vote non annoncée'), findsNothing);
+      } else if (status == 'ordinance') {
+        expect(find.text('Votre avis citoyen'), findsNothing);
+        expect(find.text('Décision parlementaire'), findsNothing);
+        expect(find.textContaining('ratification éventuelle'), findsOneWidget);
       } else {
         expect(find.textContaining('sièges sans vote'), findsWidgets);
       }
@@ -77,6 +81,9 @@ void main() {
       ApiService.setHttpClient(
         MockClient((request) async {
           expect(request.headers['Authorization'], 'Bearer test-token');
+          if (request.url.path == '/me/consents') {
+            return http.Response('{"opinions":true}', 200);
+          }
           if (request.url.path.endsWith('/saved-state')) {
             return http.Response(
               jsonEncode({'law_id': 1, 'favorite': false, 'archived': false}),

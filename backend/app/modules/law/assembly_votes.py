@@ -43,7 +43,7 @@ def political_groups() -> dict:
     return _organes
 
 
-def assembly_vote_result(scrutin: dict, organes: dict) -> dict:
+def assembly_vote_result(scrutin: dict, organes: dict, *, compact: bool = False) -> dict:
     groups, votes, seen = [], [], set()
     for group in as_list(
         (
@@ -70,10 +70,20 @@ def assembly_vote_result(scrutin: dict, organes: dict) -> dict:
                     key: int(counts.get(key) or 0)
                     for key in ("pour", "contre", "abstentions")
                 },
-                "nonVotants": int(counts.get("nonVotants") or 0)
-                + int(counts.get("nonVotantsVolontaires") or 0),
+                "nonVotants": int(counts.get("nonVotants") or 0),
+                "nonVotantsVolontaires": int(counts.get("nonVotantsVolontaires") or 0),
             }
         )
+        entry = groups[-1]
+        voters = entry["pour"] + entry["contre"] + entry["abstentions"]
+        # Some source files repeat abstentions under nonVotantsVolontaires.
+        # Never add this raw field to the headcount.
+        members = int(group.get("nombreMembresGroupe") or 0)
+        entry["seatsWithoutVote"] = max(0, members - voters)
+        entry["totalSeats"] = voters + entry["seatsWithoutVote"]
+        if compact:
+            # The UI needs counts by group, not a nominal list of all deputies.
+            continue
         nominal = data.get("decompteNominatif") or {}
         for name, position in [
             ("pours", "pour"),
@@ -136,7 +146,7 @@ def assembly_vote_result(scrutin: dict, organes: dict) -> dict:
             }
             for _ in range(missing)
         )
-    missing = max(0, 577 - len(votes))
+    missing = 0 if compact else max(0, 577 - len(votes))
     votes.extend(
         {
             "acteurRef": "",
@@ -153,15 +163,19 @@ def assembly_vote_result(scrutin: dict, organes: dict) -> dict:
         key: int(counts.get(key) or 0) for key in ("pour", "contre", "abstentions")
     }
     official_voters = int(synthesis.get("nombreVotants") or sum(summary.values()))
+    total_seats = max(577, sum(g["totalSeats"] for g in groups)) if compact else len(votes)
     summary.update(
         votants=official_voters,
-        nonVotants=max(0, len(votes) - official_voters),
-        totalSeats=len(votes),
+        nonVotants=max(0, total_seats - official_voters),  # legacy clients
+        seatsWithoutVote=max(0, total_seats - official_voters),
+        declaredNonVoters=int(counts.get("nonVotants") or 0),
+        voluntaryNonVoters=int(counts.get("nonVotantsVolontaires") or 0),
+        totalSeats=total_seats,
         sort=(scrutin.get("sort") or {}).get("code") or "",
         vote_date=scrutin.get("dateScrutin"),
     )
     return {
         "summary": summary,
         "groups": sorted(groups, key=lambda g: g["politicalPosition"]),
-        "votes": sorted(votes, key=lambda v: v["politicalPosition"]),
+        **({} if compact else {"votes": sorted(votes, key=lambda v: v["politicalPosition"])}),
     }

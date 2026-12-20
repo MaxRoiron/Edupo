@@ -9,7 +9,8 @@
     "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Elle veille à l’application des lois et propose un budget aux élus de la législature.",
     "fact": "Les 35 sénateurs et les 105 représentants sont élus pour quatre ans.",
     "source": "https://www.nga.org/governors/alabama/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "AK",
@@ -19,9 +20,10 @@
     "role": "Gouverneur",
     "assembly": "Législature (Sénat et Chambre des représentants)",
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
-    "fact": "Avec 20 sénateurs et 40 représentants, l’Alaska a la plus petite législature à deux chambres du pays.",
-    "source": "https://www.nga.org/governors/alaska/",
-    "verified": "2026-12-17"
+    "fact": "Jonathan Kreiss-Tomkins est entré en fonction le 7 décembre 2026. Le changement de gouverneur a donc eu lieu avant le début des nouveaux mandats au Congrès fédéral.",
+    "source": "https://www.nga.org/governors/Alaska/",
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "AZ",
@@ -33,7 +35,8 @@
     "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
     "fact": "Les 30 sénateurs et les 60 représentants sont élus pour deux ans.",
     "source": "https://www.nga.org/governors/arizona/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "AR",
@@ -45,7 +48,8 @@
     "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Elle présente un projet de budget que les deux chambres examinent et votent.",
     "fact": "Le Sénat compte 35 sièges et la chambre basse en compte 100. Les citoyens peuvent proposer une loi par pétition. Si les conditions requises sont réunies, les électeurs se prononcent directement sur le texte.",
     "source": "https://www.nga.org/governors/arkansas/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "CA",
@@ -57,7 +61,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il veille à l’application des lois et propose un budget aux élus de la législature.",
     "fact": "Le Sénat compte 40 sièges et la chambre basse en compte 80. Depuis 1911, les citoyens peuvent recueillir des signatures pour soumettre directement au vote une loi ou une modification de la Constitution de l’État.",
     "source": "https://www.nga.org/governors/california/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "CO",
@@ -69,7 +74,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
     "fact": "Le Sénat compte 35 sièges et la chambre basse en compte 65. La Constitution de l’État limite la session ordinaire de l’Assemblée générale à 120 jours par an.",
     "source": "https://www.nga.org/governors/colorado/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "CT",
@@ -81,7 +87,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
     "fact": "Les 36 sénateurs et les 151 représentants sont élus pour deux ans.",
     "source": "https://www.nga.org/governors/connecticut/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "DE",
@@ -93,7 +100,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il présente un projet de budget que les deux chambres examinent et votent.",
     "fact": "En 2026, le scrutin portait sur 11 des 21 sièges du Sénat et sur la totalité des 41 sièges de la chambre basse.",
     "source": "https://www.nga.org/governors/delaware/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "FL",
@@ -105,7 +113,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il veille à l’application des lois et propose un budget aux élus de la législature.",
     "fact": "Le Sénat compte 40 sièges et la chambre basse en compte 120. Une pétition citoyenne peut soumettre aux électeurs un amendement à la Constitution de Floride. Cette procédure ne permet pas de proposer une loi ordinaire.",
     "source": "https://www.nga.org/governors/florida/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "GA",
@@ -117,7 +126,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
     "fact": "Les 56 sénateurs et les 180 représentants sont élus pour deux ans.",
     "source": "https://www.nga.org/governors/georgia/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "HI",
@@ -129,7 +139,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
     "fact": "Le Sénat compte 25 sièges et la chambre basse en compte 51. La durée normale d’une session ordinaire se compte en jours de séance. Elle est limitée à 60, hors prolongation.",
     "source": "https://www.nga.org/governors/hawaii/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "ID",
@@ -141,7 +152,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il présente un projet de budget que les deux chambres examinent et votent.",
     "fact": "Les 35 sénateurs et les 70 représentants sont élus pour deux ans.",
     "source": "https://www.nga.org/governors/idaho/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "IL",
@@ -153,7 +165,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il veille à l’application des lois et propose un budget aux élus de la législature.",
     "fact": "En 2026, le scrutin portait sur 39 des 59 sièges du Sénat et sur la totalité des 118 sièges de la chambre basse.",
     "source": "https://www.nga.org/governors/illinois/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "IN",
@@ -165,7 +178,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
     "fact": "En 2026, le scrutin portait sur 25 des 50 sièges du Sénat et sur la totalité des 100 sièges de la chambre basse.",
     "source": "https://www.nga.org/governors/indiana/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "IA",
@@ -177,7 +191,8 @@
     "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
     "fact": "En 2026, le scrutin portait sur 25 des 50 sièges du Sénat et sur la totalité des 100 sièges de la chambre basse.",
     "source": "https://www.nga.org/governors/iowa/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "KS",
@@ -189,7 +204,8 @@
     "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Elle présente un projet de budget que les deux chambres examinent et votent.",
     "fact": "En 2026, les électeurs renouvelaient les 125 sièges de la chambre basse. Les 40 sièges du Sénat étaient hors scrutin.",
     "source": "https://www.nga.org/governors/kansas/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "KY",
@@ -201,7 +217,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il veille à l’application des lois et propose un budget aux élus de la législature.",
     "fact": "En 2026, le scrutin portait sur 19 des 38 sièges du Sénat et sur la totalité des 100 sièges de la chambre basse.",
     "source": "https://www.nga.org/governors/kentucky/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "LA",
@@ -213,7 +230,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
     "fact": "Les 39 sénateurs et les 105 représentants sont élus pour quatre ans.",
     "source": "https://www.nga.org/governors/louisiana/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "ME",
@@ -225,7 +243,8 @@
     "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
     "fact": "Les 35 sénateurs et les 151 représentants sont élus pour deux ans.",
     "source": "https://www.nga.org/governors/maine/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "MD",
@@ -237,7 +256,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il présente un projet de budget que les deux chambres examinent et votent.",
     "fact": "Les 47 sénateurs et les 141 délégués sont élus pour quatre ans.",
     "source": "https://www.nga.org/governors/maryland/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "MA",
@@ -249,7 +269,8 @@
     "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Elle veille à l’application des lois et propose un budget aux élus de la législature.",
     "fact": "Les 40 sénateurs et les 160 représentants sont élus pour deux ans.",
     "source": "https://www.nga.org/governors/massachusetts/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "MI",
@@ -261,7 +282,8 @@
     "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Elle peut signer les textes votés par les deux chambres ou y opposer son veto.",
     "fact": "Les 38 sénateurs sont élus pour quatre ans et les 110 représentants pour deux ans.",
     "source": "https://www.nga.org/governors/michigan/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "MN",
@@ -273,7 +295,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
     "fact": "Les 134 représentants sont élus pour deux ans. Les 67 sénateurs suivent un cycle de dix ans. Un mandat de deux ans permet de redécouper les circonscriptions après le recensement, puis viennent deux mandats de quatre ans.",
     "source": "https://www.nga.org/governors/minnesota/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "MS",
@@ -285,7 +308,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il présente un projet de budget que les deux chambres examinent et votent.",
     "fact": "Les 52 sénateurs et les 122 représentants sont élus pour quatre ans.",
     "source": "https://www.nga.org/governors/mississippi/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "MO",
@@ -297,7 +321,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il veille à l’application des lois et propose un budget aux élus de la législature.",
     "fact": "Le Sénat compte 34 sièges et la chambre basse en compte 163. Depuis 1908, l’initiative populaire permet aux citoyens de proposer directement aux électeurs une loi ou un amendement constitutionnel.",
     "source": "https://www.nga.org/governors/missouri/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "MT",
@@ -309,7 +334,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
     "fact": "Le Sénat compte 50 sièges et la chambre basse en compte 100. La législature se réunit en session ordinaire tous les deux ans. Elle dispose de 90 jours de séance au maximum.",
     "source": "https://www.nga.org/governors/montana/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "NE",
@@ -321,7 +347,8 @@
     "structure": "Le gouverneur dirige l’exécutif pour quatre ans. Les 49 sénateurs, élus pour quatre ans, votent les lois et le budget dans une seule chambre.",
     "fact": "Le Nebraska est le seul État américain à chambre unique. Les bulletins de vote pour cette élection ne mentionnent pas les partis des candidats.",
     "source": "https://www.nga.org/governors/nebraska/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "NV",
@@ -333,7 +360,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il présente un projet de budget que les deux chambres examinent et votent.",
     "fact": "Le Sénat compte 21 sièges et la chambre basse en compte 42. La session ordinaire a lieu tous les deux ans et dure au maximum 120 jours calendaires.",
     "source": "https://www.nga.org/governors/nevada/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "NH",
@@ -345,7 +373,8 @@
     "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de deux ans. Elle veille à l’application des lois et propose un budget aux élus de la législature.",
     "fact": "Le New Hampshire compte 24 sénateurs et 400 représentants. Sa Chambre des représentants est la plus nombreuse des 50 États.",
     "source": "https://www.nga.org/governors/new-hampshire/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "NJ",
@@ -357,7 +386,8 @@
     "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Elle peut signer les textes votés par les deux chambres ou y opposer son veto.",
     "fact": "Les élections législatives de l’État ont lieu les années impaires. Le Sénat compte 40 sièges et la chambre basse en compte 80.",
     "source": "https://www.nga.org/governors/new-jersey/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "NM",
@@ -369,7 +399,8 @@
     "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
     "fact": "Le Sénat compte 42 sièges et la Chambre des représentants en compte 70. La session ordinaire dure au maximum 60 jours les années impaires et 30 jours les années paires.",
     "source": "https://www.nga.org/governors/new-mexico/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "NY",
@@ -381,7 +412,8 @@
     "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Elle présente un projet de budget que les deux chambres examinent et votent.",
     "fact": "Les 63 sénateurs et les 150 membres de l’Assemblée sont élus pour deux ans. Tous les vingt ans, les électeurs décident s’il faut convoquer une convention pour réviser la Constitution de l’État.",
     "source": "https://www.nga.org/governors/new-york/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "NC",
@@ -393,7 +425,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il veille à l’application des lois et propose un budget aux élus de la législature.",
     "fact": "Les 50 sénateurs et les 120 représentants sont élus pour deux ans.",
     "source": "https://www.nga.org/governors/north-carolina/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "ND",
@@ -405,7 +438,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
     "fact": "Les 47 sénateurs et les 94 représentants sont élus pour quatre ans. En 2026, 24 sièges du Sénat et 48 de la Chambre étaient à pourvoir.",
     "source": "https://www.nga.org/governors/north-dakota/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "OH",
@@ -417,7 +451,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
     "fact": "Le Sénat compte 33 sièges et la chambre basse en compte 99. Une initiative citoyenne visant une loi ordinaire passe d’abord devant l’Assemblée générale. Une proposition de révision constitutionnelle peut aller directement au vote populaire.",
     "source": "https://www.nga.org/governors/ohio/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "OK",
@@ -429,7 +464,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il présente un projet de budget que les deux chambres examinent et votent.",
     "fact": "Le Sénat compte 48 sièges et la chambre basse en compte 101. Les électeurs peuvent demander par pétition un référendum pour rejeter une loi adoptée par la législature.",
     "source": "https://www.nga.org/governors/oklahoma/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "OR",
@@ -441,7 +477,8 @@
     "structure": "La gouverneure dirige l’exécutif de l’État pour un mandat de quatre ans. Elle veille à l’application des lois et propose un budget aux élus de la législature.",
     "fact": "Le Sénat compte 30 sièges et la chambre basse en compte 60. La durée prévue pour la session ordinaire varie selon l’année, avec un maximum de 160 jours les années impaires et de 35 jours les années paires, hors prolongation.",
     "source": "https://www.nga.org/governors/oregon/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "PA",
@@ -453,7 +490,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
     "fact": "En 2026, le scrutin portait sur 25 des 50 sièges du Sénat et sur la totalité des 203 sièges de la chambre basse.",
     "source": "https://www.nga.org/governors/pennsylvania/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "RI",
@@ -465,7 +503,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
     "fact": "Les 38 sénateurs et les 75 représentants sont élus pour deux ans.",
     "source": "https://www.nga.org/governors/rhode-island/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "SC",
@@ -477,7 +516,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il présente un projet de budget que les deux chambres examinent et votent.",
     "fact": "En 2026, les électeurs renouvelaient les 124 sièges de la chambre basse. Les 46 sièges du Sénat étaient hors scrutin.",
     "source": "https://www.nga.org/governors/south-carolina/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "SD",
@@ -489,7 +529,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il veille à l’application des lois et propose un budget aux élus de la législature.",
     "fact": "Les 35 sénateurs et les 70 représentants sont élus pour deux ans.",
     "source": "https://www.nga.org/governors/south-dakota/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "TN",
@@ -501,7 +542,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
     "fact": "En 2026, le scrutin portait sur 17 des 33 sièges du Sénat et sur la totalité des 99 sièges de la chambre basse.",
     "source": "https://www.nga.org/governors/tennessee/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "TX",
@@ -513,7 +555,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
     "fact": "Le Sénat compte 31 sièges et la chambre basse en compte 150. La législature se réunit en session ordinaire tous les deux ans, pour 140 jours au maximum.",
     "source": "https://www.nga.org/governors/texas/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "UT",
@@ -525,7 +568,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il présente un projet de budget que les deux chambres examinent et votent.",
     "fact": "Le Sénat compte 29 sièges et la chambre basse en compte 75. L’initiative citoyenne permet de proposer une loi ordinaire. Elle ne permet pas de modifier directement la Constitution de l’État.",
     "source": "https://www.nga.org/governors/utah/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "VT",
@@ -537,7 +581,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de deux ans. Il veille à l’application des lois et propose un budget aux élus de la législature.",
     "fact": "Les 30 sénateurs et les 150 représentants sont élus pour deux ans, comme le gouverneur.",
     "source": "https://www.nga.org/governors/vermont/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "VA",
@@ -549,7 +594,8 @@
     "structure": "La gouverneure dirige l’exécutif pour quatre ans. La Constitution de l’État lui interdit d’enchaîner deux mandats consécutifs.",
     "fact": "Les élections législatives de l’État ont lieu les années impaires. Le Sénat compte 40 sièges et la chambre basse en compte 100.",
     "source": "https://www.nga.org/governors/virginia/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "WA",
@@ -561,7 +607,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Les deux chambres votent les lois et le budget de l’État.",
     "fact": "Le Sénat compte 49 sièges et la chambre basse en compte 98. Les citoyens peuvent soumettre une proposition de loi aux électeurs par pétition ou la présenter d’abord à la législature.",
     "source": "https://www.nga.org/governors/washington/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "WV",
@@ -573,7 +620,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il présente un projet de budget que les deux chambres examinent et votent.",
     "fact": "En 2026, le scrutin portait sur 17 des 34 sièges du Sénat et sur la totalité des 100 sièges de la chambre basse.",
     "source": "https://www.nga.org/governors/west-virginia/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "WI",
@@ -585,7 +633,8 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il veille à l’application des lois et propose un budget aux élus de la législature.",
     "fact": "En 2026, le scrutin portait sur 17 des 33 sièges du Sénat et sur la totalité des 99 sièges de la chambre basse.",
     "source": "https://www.nga.org/governors/wisconsin/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   },
   {
     "id": "WY",
@@ -597,6 +646,7 @@
     "structure": "Le gouverneur dirige l’exécutif de l’État pour un mandat de quatre ans. Il peut signer les textes votés par les deux chambres ou y opposer son veto.",
     "fact": "Le Sénat compte 31 sièges et la chambre basse en compte 62. Après le dépôt d’une initiative populaire, une session législative doit se tenir et s’achever avant que les électeurs puissent voter sur le texte.",
     "source": "https://www.nga.org/governors/wyoming/",
-    "verified": "2026-12-17"
+    "verified": "2026-12-17",
+    "leaderVerified": "2026-12-19"
   }
 ]

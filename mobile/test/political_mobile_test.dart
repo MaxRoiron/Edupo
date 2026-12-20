@@ -10,6 +10,7 @@ import 'package:mobile/screens/program_detail_screen.dart';
 import 'package:mobile/screens/politician_detail_screen.dart';
 import 'package:mobile/screens/text_reader_screen.dart';
 import 'package:mobile/theme/app_theme.dart';
+import 'package:mobile/theme/political_identity.dart';
 import 'package:mobile/widgets/political_components.dart';
 
 void main() {
@@ -49,6 +50,33 @@ void main() {
   ProgramsScreen feed() => ProgramsScreen(
     repository: PoliticalRepository(loadAsset: () async => raw),
   );
+
+  test('les libellés restent lisibles sur les 26 fonds de parti', () {
+    for (final entry in politicalIdentities.entries) {
+      final identity = entry.value;
+      final icon = identity.onColor.computeLuminance() + .05;
+      final background = identity.color.computeLuminance() + .05;
+      expect(
+        icon > background ? icon / background : background / icon,
+        greaterThanOrEqualTo(3),
+        reason: entry.key,
+      );
+      final flagContrast =
+          (identity.flagSurface.computeLuminance() + .05) /
+          (identity.ink.computeLuminance() + .05);
+      expect(flagContrast, greaterThanOrEqualTo(3), reason: entry.key);
+      for (final color in [
+        identity.ink,
+        AppColors.textSecondary,
+        AppColors.frBlue,
+      ]) {
+        final contrast =
+            (identity.surface.computeLuminance() + .05) /
+            (color.computeLuminance() + .05);
+        expect(contrast, greaterThanOrEqualTo(4.5), reason: entry.key);
+      }
+    }
+  });
 
   testWidgets('recherche, aucun résultat, réinitialisation et vue mesures', (
     tester,
@@ -93,7 +121,10 @@ void main() {
     'le comparateur indique les thèmes documentés pour les deux partis',
     (tester) async {
       await show(tester, feed());
-      await tester.tap(find.text('Comparer deux partis'));
+      final compare = find.widgetWithText(FilledButton, 'Comparer deux partis');
+      expect(tester.getSize(compare).width, 390 - 2 * 24);
+      expect(tester.getSize(compare).height, greaterThanOrEqualTo(64));
+      await tester.tap(compare);
       await tester.pumpAndSettle();
       expect(find.text('Un thème, deux partis.'), findsOneWidget);
       await tester.tap(find.byIcon(Icons.expand_more_rounded).first);
@@ -107,49 +138,124 @@ void main() {
     tester,
   ) async {
     await show(tester, feed());
-    final card = find.byKey(const ValueKey('party-card-debout'));
+    final card = find.byKey(const ValueKey('party-card-dlf'));
     expect(card, findsOneWidget);
     expect(tester.getSize(card).height, lessThan(250));
-    expect(find.text('Gauche'), findsOneWidget);
+    expect(find.byType(PoliticalPositionFlag), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('le portrait ne repousse pas les informations sous le logo', (
+    tester,
+  ) async {
+    await show(tester, feed(), width: 570);
+    await tester.enterText(find.byType(TextField), 'Bompard');
+    await tester.pumpAndSettle();
+    final card = find.byKey(const ValueKey('party-card-lfi'));
+    Finder inside(Finder child) => find.descendant(of: card, matching: child);
+    expect(politicalIdentity('lfi').color, const Color(0xFFD1271C));
+    expect(
+      tester.widget<Material>(card).color,
+      politicalIdentity('lfi').surface,
+    );
+    final logo = tester.getRect(inside(find.byType(PartyMark)));
+    final flag = tester.getRect(inside(find.byType(PoliticalPositionFlag)));
+    final photo = tester.getRect(
+      inside(find.byKey(const ValueKey('candidate-portrait'))),
+    );
+    expect(flag.top - logo.bottom, inInclusiveRange(0, 14));
+    expect(flag.center.dy, inInclusiveRange(photo.top, photo.bottom));
+    expect(tester.getSize(card).height, lessThan(180));
+  });
+
+  testWidgets('les portraits ouvrent les crédits dans chaque onglet', (
+    tester,
+  ) async {
+    await show(tester, feed());
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('party-card-debout')),
+        matching: find.byKey(const ValueKey('candidate-portrait')),
+      ),
+      findsNothing,
+    );
+    await tester.enterText(find.byType(TextField), 'Bompard');
+    await tester.pumpAndSettle();
+    final declaredCard = find.byKey(const ValueKey('party-card-lfi'));
+    final photo = find.descendant(
+      of: declaredCard,
+      matching: find.byKey(const ValueKey('candidate-portrait')),
+    );
+    expect(photo, findsOneWidget);
+    await tester.tap(photo);
+    await tester.pumpAndSettle();
+    expect(find.text('Crédits photo'), findsOneWidget);
+    expect(find.text('Jean-Luc Mélenchon'), findsWidgets);
+    await tester.tapAt(const Offset(10, 100));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Autres'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'MoDem');
+    await tester.pumpAndSettle();
+    final uncertainCard = find.byKey(const ValueKey('party-card-modem'));
+    expect(uncertainCard, findsOneWidget);
+    expect(
+      find.descendant(
+        of: uncertainCard,
+        matching: find.byKey(const ValueKey('candidate-portrait')),
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets(
-    'candidate portrait opens its photo credit, uncertain party has none',
+    'les retraits affichent motif, portrait, sources et mesures séparées',
     (tester) async {
       await show(tester, feed());
+      await tester.enterText(find.byType(TextField), 'Ruffin');
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('party-card-debout')), findsNothing);
+      await tester.tap(find.text('Retraits'));
+      await tester.pumpAndSettle();
+      for (final party
+          in catalog.forSection(CampaignSection.withdrawals).parties) {
+        final withdrawal = party.election2027.withdrawal!;
+        await tester.enterText(find.byType(TextField), withdrawal.name);
+        await tester.pumpAndSettle();
+        final card = find.byKey(ValueKey('party-card-${party.id}'));
+        expect(card, findsOneWidget);
+        expect(
+          find.descendant(of: card, matching: find.text(withdrawal.name)),
+          findsOneWidget,
+        );
+        expect(find.text(withdrawal.outcome), findsOneWidget);
+        expect(find.text(party.election2027.summary), findsOneWidget);
+        expect(
+          find.descendant(
+            of: card,
+            matching: find.byKey(const ValueKey('candidate-portrait')),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: card, matching: find.byType(SourcesButton)),
+          findsOneWidget,
+        );
+      }
+      await tester.enterText(find.byType(TextField), 'Ruffin');
+      await tester.tap(find.text('Mesures'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ProposalCard), findsWidgets);
       expect(
-        find.descendant(
-          of: find.byKey(const ValueKey('party-card-debout')),
-          matching: find.byKey(const ValueKey('candidate-portrait')),
-        ),
-        findsNothing,
+        tester
+            .widgetList<ProposalCard>(find.byType(ProposalCard))
+            .every((card) => card.party.id == 'debout'),
+        isTrue,
       );
-      await tester.enterText(find.byType(TextField), 'Bompard');
+      await tester.tap(find.text('En lice'));
       await tester.pumpAndSettle();
-      final declaredCard = find.byKey(const ValueKey('party-card-lfi'));
-      final photo = find.descendant(
-        of: declaredCard,
-        matching: find.byKey(const ValueKey('candidate-portrait')),
-      );
-      expect(photo, findsOneWidget);
-      await tester.tap(photo);
-      await tester.pumpAndSettle();
-      expect(find.text('Crédits photo'), findsOneWidget);
-      expect(find.text('Jean-Luc Mélenchon'), findsWidgets);
-      await tester.tapAt(const Offset(10, 100));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField), 'MoDem');
-      await tester.pumpAndSettle();
-      final uncertainCard = find.byKey(const ValueKey('party-card-modem'));
-      expect(uncertainCard, findsOneWidget);
-      expect(
-        find.descendant(
-          of: uncertainCard,
-          matching: find.byKey(const ValueKey('candidate-portrait')),
-        ),
-        findsNothing,
-      );
+      expect(find.byKey(const ValueKey('party-card-debout')), findsNothing);
+      expect(find.byKey(const ValueKey('party-card-dlf')), findsOneWidget);
     },
   );
 
@@ -178,8 +284,7 @@ void main() {
     tester.view.resetViewInsets();
     await tester.enterText(find.byType(TextField), '');
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Candidatures déclarées'));
-    await tester.tap(find.text('Candidatures déclarées'));
+    expect(find.text('En lice'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'MoDem');
     await tester.pumpAndSettle();
     expect(find.text('Aucun résultat pour ces critères.'), findsOneWidget);
@@ -246,7 +351,18 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.byType(ProposalCard).first, 300);
-    await tester.tap(find.byType(ProposalCard).first);
+    final first = find.byType(ProposalCard).first;
+    expect(tester.widget<ProposalCard>(first).party.id, party.id);
+    expect(
+      find.descendant(
+        of: first,
+        matching: find.text(
+          '${party.abbreviation} · ${party.proposals.first.theme}',
+        ),
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(first);
     await tester.pumpAndSettle();
     expect(find.byType(TextReaderScreen), findsOneWidget);
     await tester.scrollUntilVisible(
@@ -286,7 +402,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('personne sans portrait réutilisable : état explicite', (
+  testWidgets('la fiche de Selma Labib affiche son portrait et son crédit', (
     tester,
   ) async {
     final npa = catalog.parties.singleWhere(
@@ -295,7 +411,7 @@ void main() {
     await show(tester, PoliticianDetailScreen(party: npa));
     expect(find.text('Selma Labib'), findsWidgets);
     expect(
-      find.text('Portrait indisponible en licence réutilisable.'),
+      find.byKey(const ValueKey('portrait-image-Selma Labib')),
       findsWidgets,
     );
     expect(tester.takeException(), isNull);

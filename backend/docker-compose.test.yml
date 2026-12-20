@@ -1,22 +1,26 @@
+name: edupo-tests
 services:
   db:
     image: postgres:17-alpine
-    restart: always
-    env_file:
-      - .env.test
-    ports:
-      - "5433:5432"
-    volumes:
-      - ../docker/postgres_data_tests:/var/lib/postgresql/data
-
+    environment:
+      POSTGRES_DB: edupo_test
+      POSTGRES_PASSWORD: tests_only
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "edupo_test"]
+      interval: 2s
+      retries: 30
   backend:
     build: .
-    command: ["python", "-m", "pytest"]
-    volumes:
-      - .:/app
-    env_file:
-      - .env.test
-    depends_on:
-      - db
+    command: ["sh", "-ec", "PYTHONPATH=. python tests/verify_migrations.py && python -m pytest"]
     environment:
-      - POSTGRES_SERVER=db
+      POSTGRES_DB: edupo_test
+      POSTGRES_SERVER: db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: tests_only
+      SECRET_KEY: ephemeral_test_key
+      LAW_SYNC_ENABLED: "false"
+    depends_on:
+      db:
+        condition: service_healthy

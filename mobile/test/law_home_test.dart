@@ -17,6 +17,42 @@ import 'support/atlas_assets.dart';
 void main() {
   setUp(() => LawFeedCache.instance.clear());
 
+  testWidgets('Onglet des ordonnances sur un petit écran', (tester) async {
+    tester.view.physicalSize = const Size(320, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    FlutterSecureStorage.setMockInitialValues({});
+    ApiService.setHttpClient(
+      MockClient((request) async {
+        final ordinance = request.url.queryParameters['group'] == 'ordinances';
+        return http.Response(
+          jsonEncode(
+            ordinance
+                ? [
+                    {
+                      'id': 1,
+                      'title': 'Ordonnance du 3 mai',
+                      'status': 'ordinance',
+                      'stage_date': '2026-05-03',
+                    },
+                  ]
+                : [],
+          ),
+          200,
+        );
+      }),
+    );
+    await tester.pumpWidget(MaterialApp(home: const HomeScreen()));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Ordonnances'));
+    await tester.tap(find.text('Ordonnances'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ordonnance du 3 mai'), findsOneWidget);
+    expect(find.text('Ordonnance du 3 mai 2026'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Cards display while collection is still pending', (
     tester,
   ) async {
@@ -106,6 +142,10 @@ void main() {
         if (request.url.path == '/law/sync') {
           return http.Response('{"status":"cached"}', 200);
         }
+        if (request.url.path == '/catalog/institutions') {
+          return http.Response('{}', 503);
+        }
+        expect(request.url.path, '/law');
         reads++;
         return http.Response(
           jsonEncode(
@@ -149,61 +189,64 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    // No platform cache provider under the widget test clock.
+    await tester.pump(const Duration(milliseconds: 1100));
     await tester.pumpAndSettle();
-    expect(reads, 2);
+    expect(reads, 1);
     expect(scroll.controller!.offset, offset);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
   });
-  testWidgets('Launch synchronizes the feed and searches on the server', (
-    tester,
-  ) async {
-    FlutterSecureStorage.setMockInitialValues({});
-    final requests = <http.Request>[];
-    ApiService.setHttpClient(
-      MockClient((request) async {
-        requests.add(request);
-        if (request.url.path == '/law/sync') {
-          return http.Response('{"status":"ok"}', 200);
-        }
-        return http.Response(
-          jsonEncode([
-            {
-              'id': 1,
-              'title': 'Êtes-vous favorable au logement étudiant ?',
-              'description': 'Résumé',
-              'status': 'pending',
-              'vote_date': null,
-              'category': 'Logement',
-            },
-          ]),
-          200,
-        );
-      }),
-    );
-    await tester.pumpWidget(
-      MaterialApp(theme: AppTheme.lightTheme, home: const HomeScreen()),
-    );
-    await tester.pump(const Duration(milliseconds: 100));
-    await tester.pump(const Duration(seconds: 2));
-    expect(
-      requests.any(
-        (request) =>
-            request.method == 'POST' && request.url.path == '/law/sync',
-      ),
-      isTrue,
-    );
-    expect(
-      find.text('Êtes-vous favorable au logement étudiant ?'),
-      findsOneWidget,
-    );
-    await tester.enterText(find.byType(TextField), 'logement');
-    await tester.pump(const Duration(milliseconds: 400));
-    await tester.pump(const Duration(milliseconds: 100));
-    expect(requests.last.url.queryParameters['q'], 'logement');
-    expect(tester.takeException(), isNull);
-    await tester.pumpWidget(const SizedBox.shrink());
-  });
+  testWidgets(
+    'Launch reads the feed without synchronizing and searches on the server',
+    (tester) async {
+      FlutterSecureStorage.setMockInitialValues({});
+      final requests = <http.Request>[];
+      ApiService.setHttpClient(
+        MockClient((request) async {
+          requests.add(request);
+          if (request.url.path == '/law/sync') {
+            return http.Response('{"status":"ok"}', 200);
+          }
+          return http.Response(
+            jsonEncode([
+              {
+                'id': 1,
+                'title': 'Êtes-vous favorable au logement étudiant ?',
+                'description': 'Résumé',
+                'status': 'pending',
+                'vote_date': null,
+                'category': 'Logement',
+              },
+            ]),
+            200,
+          );
+        }),
+      );
+      await tester.pumpWidget(
+        MaterialApp(theme: AppTheme.lightTheme, home: const HomeScreen()),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(seconds: 2));
+      expect(
+        requests.any(
+          (request) =>
+              request.method == 'POST' && request.url.path == '/law/sync',
+        ),
+        isFalse,
+      );
+      expect(
+        find.text('Êtes-vous favorable au logement étudiant ?'),
+        findsOneWidget,
+      );
+      await tester.enterText(find.byType(TextField), 'logement');
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(requests.last.url.queryParameters['q'], 'logement');
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
 
   testWidgets('Network failure is an error with retry, not an empty feed', (
     tester,
@@ -228,51 +271,48 @@ void main() {
     expect(find.text('Aucune loi trouvée.'), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
   });
-  testWidgets(
-    'A search started during synchronization receives the refreshed snapshot',
-    (tester) async {
-      FlutterSecureStorage.setMockInitialValues({});
-      final synchronization = Completer<http.Response>();
-      var refreshed = false;
-      ApiService.setHttpClient(
-        MockClient((request) async {
-          if (request.url.path == '/law/sync') return synchronization.future;
-          return http.Response(
-            jsonEncode([
-              {
-                'id': 1,
-                'title': refreshed
-                    ? 'Êtes-vous favorable au logement actualisé ?'
-                    : 'Êtes-vous favorable au logement initial ?',
-                'description': 'Résumé',
-                'status': 'pending',
-                'category': 'Logement',
-              },
-            ]),
-            200,
-          );
-        }),
-      );
-      await tester.pumpWidget(
-        MaterialApp(theme: AppTheme.lightTheme, home: const HomeScreen()),
-      );
-      await tester.pump(const Duration(milliseconds: 100));
-      await tester.enterText(find.byType(TextField), 'logement');
-      await tester.pump(const Duration(milliseconds: 400));
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(
-        find.text('Êtes-vous favorable au logement initial ?'),
-        findsOneWidget,
-      );
-      refreshed = true;
-      synchronization.complete(http.Response('{"status":"ok"}', 200));
-      await tester.pump(const Duration(milliseconds: 100));
-      await tester.pump(const Duration(milliseconds: 500));
-      expect(
-        find.text('Êtes-vous favorable au logement actualisé ?'),
-        findsOneWidget,
-      );
-      await tester.pumpWidget(const SizedBox.shrink());
-    },
-  );
+  testWidgets('A manual refresh preserves the current search', (tester) async {
+    FlutterSecureStorage.setMockInitialValues({});
+    final synchronization = Completer<http.Response>();
+    var refreshed = false;
+    ApiService.setHttpClient(
+      MockClient((request) async {
+        if (request.url.path == '/law/sync') return synchronization.future;
+        return http.Response(
+          jsonEncode([
+            {
+              'id': 1,
+              'title': refreshed
+                  ? 'Êtes-vous favorable au logement actualisé ?'
+                  : 'Êtes-vous favorable au logement initial ?',
+              'description': 'Résumé',
+              'status': 'pending',
+              'category': 'Logement',
+            },
+          ]),
+          200,
+        );
+      }),
+    );
+    await tester.pumpWidget(
+      MaterialApp(theme: AppTheme.lightTheme, home: const HomeScreen()),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.enterText(find.byType(TextField), 'logement');
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(
+      find.text('Êtes-vous favorable au logement initial ?'),
+      findsOneWidget,
+    );
+    refreshed = true;
+    await tester.tap(find.byIcon(Icons.refresh_rounded));
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(
+      find.text('Êtes-vous favorable au logement actualisé ?'),
+      findsOneWidget,
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
 }

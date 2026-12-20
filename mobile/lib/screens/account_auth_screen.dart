@@ -1,6 +1,10 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import '../widgets/civic_alert.dart';
 import 'package:flutter/services.dart';
 import '../services/api_service.dart';
+import 'privacy_screen.dart';
+import '../repositories/legal_repository.dart';
 import '../theme/civic_theme.dart';
 import '../widgets/civic_components.dart';
 
@@ -18,6 +22,28 @@ class _AccountAuthScreenState extends State<AccountAuthScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   final _confirmation = TextEditingController();
+  bool _accepted = false;
+  LegalEdition _edition = LegalEdition.bundled;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.register) _loadTerms();
+  }
+
+  Future<void> _loadTerms() async {
+    final next = await LegalEdition.fetch();
+    if (mounted && next != null && next.version != _edition.version) {
+      setState(() {
+        _edition = next;
+        if (_accepted) {
+          _error = 'Les conditions ont changé. Veuillez les relire.';
+        }
+        _accepted = false;
+      });
+    }
+  }
+
   bool _hidden = true, _hiddenConfirmation = true, _busy = false;
   String? _error;
   @override
@@ -31,6 +57,13 @@ class _AccountAuthScreenState extends State<AccountAuthScreen> {
 
   Future<void> _submit() async {
     if (_busy || !_form.currentState!.validate()) return;
+    if (widget.register && !_accepted) {
+      setState(
+        () => _error =
+            'Veuillez lire et accepter les CGU pour créer votre compte.',
+      );
+      return;
+    }
     FocusScope.of(context).unfocus();
     setState(() {
       _busy = true;
@@ -38,6 +71,7 @@ class _AccountAuthScreenState extends State<AccountAuthScreen> {
     });
     final result = widget.register
         ? await ApiService.register(
+            termsVersion: _edition.version,
             username: _name.text.trim(),
             email: _email.text.trim(),
             password: _password.text,
@@ -51,16 +85,12 @@ class _AccountAuthScreenState extends State<AccountAuthScreen> {
       _busy = false;
       _error = result.success ? null : result.message;
     });
+    if (widget.register && result.statusCode == 422) _loadTerms();
     if (result.success) {
       TextInput.finishAutofillContext();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            widget.register
-                ? 'Votre compte a été créé.'
-                : 'Vous êtes connecté.',
-          ),
-        ),
+      CivicAlert.success(
+        context,
+        widget.register ? 'Votre compte a été créé.' : 'Vous êtes connecté.',
       );
       Navigator.of(context).pop(true);
     }
@@ -227,8 +257,10 @@ class _AccountAuthScreenState extends State<AccountAuthScreen> {
                                 validator: (value) =>
                                     value == null || value.isEmpty
                                     ? 'Indiquez votre mot de passe.'
-                                    : widget.register && value.length < 6
-                                    ? 'Utilisez au moins 6 caractères.'
+                                    : widget.register &&
+                                          (value.runes.length < 12 ||
+                                              utf8.encode(value).length > 72)
+                                    ? 'Utilisez au moins 12 caractères et au maximum 72 octets.'
                                     : null,
                               ),
                               if (widget.register) ...[
@@ -266,6 +298,21 @@ class _AccountAuthScreenState extends State<AccountAuthScreen> {
                                   validator: (value) => value != _password.text
                                       ? 'Les mots de passe ne correspondent pas.'
                                       : null,
+                                ),
+                                LegalLink(edition: _edition),
+                                CheckboxListTile(
+                                  value: _accepted,
+                                  contentPadding: EdgeInsets.zero,
+                                  controlAffinity:
+                                      ListTileControlAffinity.leading,
+                                  title: const Text(
+                                    'J’accepte les conditions générales d’utilisation.',
+                                  ),
+                                  onChanged: _busy
+                                      ? null
+                                      : (value) => setState(
+                                          () => _accepted = value ?? false,
+                                        ),
                                 ),
                               ],
                               if (_error != null) ...[

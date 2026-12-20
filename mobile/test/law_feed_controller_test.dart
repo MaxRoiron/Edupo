@@ -25,6 +25,48 @@ http.Response page(int offset, {int count = 25, String label = 'mesure'}) =>
 
 void main() {
   test(
+    'Le 49.3 est fourni par le serveur sans scrutin ni recherche supplémentaire',
+    () async {
+      var calls = 0;
+      ApiService.setHttpClient(
+        MockClient((request) async {
+          calls++;
+          expect(request.url.queryParameters['group'], 'voted');
+          return http.Response(
+            jsonEncode([
+              {
+                'id': 8,
+                'status': 'adopted',
+                'stage': 'adoption_49_3',
+                'stage_date': '2028-02-10',
+              },
+            ]),
+            200,
+          );
+        }),
+      );
+      final feed = LawFeedController(cache: LawFeedCache());
+      addTearDown(feed.dispose);
+      await feed.select(group: 'voted');
+      final law = feed.laws.single;
+      expect(law.hasResults, isFalse);
+      expect(law.voteDateLabel, isNull);
+      expect(law.date, 'Adoption le 10 février 2028');
+      expect(calls, 1);
+    },
+  );
+
+  test('Une ordonnance est distincte du vote de ratification', () {
+    final law = Law.fromJson({
+      'id': 4,
+      'status': 'ordinance',
+      'stage_date': '2025-09-01',
+    });
+    expect(law.isVoted || law.isPending, false);
+    expect(law.date, 'Ordonnance du 1 septembre 2025');
+  });
+
+  test(
     'Resuming revalidates the database without discarding paginated cards',
     () async {
       var changed = false;
@@ -51,55 +93,23 @@ void main() {
       feed.dispose();
     },
   );
-  test(
-    'A partial import refreshes available data while keeping its warning',
-    () async {
-      final sync = Completer<http.Response>();
-      var refreshed = false;
-      ApiService.setHttpClient(
-        MockClient((request) async {
-          if (request.url.path == '/law/sync') return sync.future;
-          return page(
-            0,
-            label: refreshed ? 'mesure actualisée' : 'mesure initiale',
-          );
-        }),
-      );
-      final feed = LawFeedController(cache: LawFeedCache());
-      await feed.refresh(sync: true);
-      refreshed = true;
-      sync.complete(http.Response('{"status":"partial","records":1}', 200));
-      await feed.synchronize();
-      expect(feed.laws.first.title, contains('actualisée'));
-      expect(feed.syncWarning, isNotNull);
-      feed.dispose();
-    },
-  );
-  test(
-    'A slow collection does not delay the first page or a manual refresh',
-    () async {
-      final sync = Completer<http.Response>();
-      var collections = 0;
-      ApiService.setHttpClient(
-        MockClient((request) async {
-          if (request.url.path == '/law/sync') {
-            collections++;
-            return sync.future;
-          }
-          return page(0);
-        }),
-      );
-      final feed = LawFeedController(cache: LawFeedCache());
-      await feed.refresh(sync: true);
-      expect(feed.laws.length, 25);
-      expect(feed.syncing, isTrue);
-      await feed.refresh(sync: true);
-      expect(collections, 1);
-      sync.complete(http.Response('{"status":"cached"}', 200));
-      await feed.synchronize();
-      feed.dispose();
-    },
-  );
+  test('Rapid resumes are throttled, manual refresh always reads', () async {
+    var calls = 0;
+    ApiService.setHttpClient(
+      MockClient((request) async {
+        expect(request.method, 'GET');
+        calls++;
+        return page(0);
+      }),
+    );
+    final feed = LawFeedController(cache: LawFeedCache());
+    await feed.refresh();
+    await feed.resume();
+    expect(calls, 1);
+    await feed.refresh();
+    expect(calls, 2);
+    feed.dispose();
+  });
 
   test('A delayed search response cannot overwrite a newer query', () async {
     final slow = Completer<http.Response>();
@@ -119,33 +129,20 @@ void main() {
     feed.dispose();
   });
 
-  test(
-    'Background updates retain all loaded pages and offer an explicit refresh',
-    () async {
-      final sync = Completer<http.Response>();
-      final offsets = <int>[];
-      ApiService.setHttpClient(
-        MockClient((request) async {
-          if (request.url.path == '/law/sync') return sync.future;
-          final offset = int.parse(request.url.queryParameters['offset']!);
-          offsets.add(offset);
-          return page(offset);
-        }),
-      );
-      final feed = LawFeedController(cache: LawFeedCache());
-      await feed.refresh(sync: true);
-      await feed.loadMore();
-      sync.complete(http.Response('{"status":"ok","updated":1}', 200));
-      await feed.synchronize();
-      expect(feed.laws.length, 50);
-      expect(feed.updatesAvailable, isTrue);
-      expect(offsets, [0, 25]);
-      await feed.refresh();
-      expect(feed.laws.length, 25);
-      expect(feed.updatesAvailable, isFalse);
-      feed.dispose();
-    },
-  );
+  test('Transient errors retry only reads', () async {
+    var reads = 0;
+    ApiService.setHttpClient(
+      MockClient((request) async {
+        reads++;
+        return reads == 1 ? http.Response('', 503) : page(0);
+      }),
+    );
+    final feed = LawFeedController(cache: LawFeedCache());
+    await feed.refresh();
+    expect(feed.laws.length, 25);
+    expect(reads, 2);
+    feed.dispose();
+  });
 
   test(
     'Cached cards stay readable during revalidation and a network failure',
@@ -191,21 +188,17 @@ void main() {
   test(
     'An update arriving during scrolling does not replace visible cards',
     () async {
-      final sync = Completer<http.Response>();
+      var reads = 0;
       ApiService.setHttpClient(
-        MockClient(
-          (request) async =>
-              request.url.path == '/law/sync' ? sync.future : page(0),
-        ),
+        MockClient((_) async => page(0, label: 'lecture ${reads++}')),
       );
       final feed = LawFeedController(
         cache: LawFeedCache(),
         canApplyUpdate: () => false,
       );
-      await feed.refresh(sync: true);
+      await feed.refresh();
       final original = feed.laws;
-      sync.complete(http.Response('{"status":"ok","created":1}', 200));
-      await feed.synchronize();
+      await feed.refresh(preservePosition: true);
       expect(identical(original, feed.laws), isTrue);
       expect(feed.updatesAvailable, isTrue);
       feed.dispose();

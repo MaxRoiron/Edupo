@@ -8,9 +8,11 @@ class Party {
     required this.name,
     required this.shortName,
     this.color,
+    this.orientation,
   });
   final String id, name, shortName;
   final Color? color;
+  final String? orientation;
 
   /// `color` travels as a `#RRGGBB` string.
   factory Party.fromJson(Map<String, dynamic> json) {

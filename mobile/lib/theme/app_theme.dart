@@ -29,24 +29,26 @@ class AppColors {
   static const Color divider = Color(0xFFECEAE4);
 
   // Glassmorphism
-  static const Color glassWhite = Color(0xCCFFFFFF);   // 80% white
-  static const Color glassBorder = Color(0x33FFFFFF);    // 20% white
-  static const Color glassShadow = Color(0x0A000000);    // very subtle shadow
+  static const Color glassWhite = Color(0xCCFFFFFF); // 80% white
+  static const Color glassBorder = Color(0x33FFFFFF); // 20% white
+  static const Color glassShadow = Color(0x0A000000); // very subtle shadow
 
-  // Category colors
-  static const Color catDefense = Color(0xFF1E40AF);
-  static const Color catEconomie = Color(0xFF047857);
-  static const Color catTravail = Color(0xFFB45309);
-  static const Color catInterieur = Color(0xFF7C3AED);
-  static const Color catDefault = Color(0xFF6B7280);
-
-  static Color getCategoryColor(String category) {
-    if (category.contains('Défense')) return catDefense;
-    if (category.contains('Économie') || category.contains('Écologie')) return catEconomie;
-    if (category.contains('Travail') || category.contains('Social')) return catTravail;
-    if (category.contains('Intérieur')) return catInterieur;
-    return catDefault;
-  }
+  // Saturated accents for the law category borders and translucent fills.
+  static Color getCategoryColor(String category) =>
+      switch (category.trim().toLowerCase()) {
+        'législation' => const Color(0xFF5135FF),
+        'éducation' => const Color(0xFFA21AFF),
+        'santé' => const Color(0xFFFA125E),
+        'écologie' => const Color(0xFF16AC41),
+        'numérique' => const Color(0xFF00A5D5),
+        'logement' => const Color(0xFFFF5810),
+        'travail' || 'social' => const Color(0xFFE99100),
+        'économie' => const Color(0xFF00A88B),
+        'intérieur' => const Color(0xFFDE169E),
+        'transports' => const Color(0xFF007FFF),
+        'défense' => const Color(0xFF3253BE),
+        _ => const Color(0xFF647294),
+      };
 }
 
 class AppTheme {
@@ -71,9 +73,7 @@ class AppTheme {
       cardTheme: CardThemeData(
         color: AppColors.cardBackground,
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         backgroundColor: AppColors.frWhite,

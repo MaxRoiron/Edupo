@@ -1,8 +1,9 @@
 # Module Jeu
 
-Mini-jeux de culture civique. Les jeux sont lus dans `assets/games/*.json`
-derrière `GameRepository` ; thèmes et partis (écrans de sélection) restent
-dans `mocks/`.
+Le dépôt de jeux charge la copie embarquée, puis vérifie les éditions
+de `/catalog/games` et `/catalog/parties` en arrière-plan à l’ouverture de l’onglet.
+Une session déjà lancée conserve ses questions. Les fichiers de `mocks/`
+redirigent les anciens imports vers les données générées.
 
 ## Structure
 
@@ -10,9 +11,10 @@ dans `mocks/`.
 lib/game/
   game_theme.dart        couleurs/styles dérivés du thème de l'app
   models/                Game (enveloppe + payloads), Topic, Party, GameMode…
-  mocks/                 thèmes et partis des écrans de sélection
+  mocks/                 compatibilité des anciens imports
   data/
     game_repository      interface (fetchGames) + filtre mode/tags
+    catalog_game_repository éditions distantes et cache
     local_game_repository lit assets/games/*.json
   engines/
     game_registry        type -> widget, GamePlayInfo
@@ -47,16 +49,10 @@ type → écran de fin (étoiles / étoiles possibles).
 "dateLabel"? }], "explanation"? }` — `items` dans le BON ordre ; sans
 `dateLabel`, le numéro d'étape est affiché. 1 étoile par carte bien placée.
 
-Un jeu de type ou de mode inconnu, ou au `data` invalide, est ignoré sans
-planter (le back peut ajouter des types avant la mise à jour de l'app).
-Les tags reprennent les ids de `mocks/topics_mock.dart` et
-`mocks/parties_mock.dart`.
-
-## Brancher le back
-
-Créer `ApiGameRepository extends GameRepository` qui implémente
-`fetchGames(mode:, tags:)` avec `Game.parseList(json)`, puis
-`GameRepository.instance = const ApiGameRepository();`. Rien d'autre ne change.
+Une édition distante illisible conserve la dernière édition utilisable.
+Modifier `backend/catalog/games.json`, incrémenter `revision`, vérifier les
+tags de thèmes et de partis puis lancer `python3 scripts/sync_mobile_catalogs.py`
+depuis la racine pour actualiser la copie embarquée de la prochaine version.
 
 ## Ajouter un type de jeu (ex. `clues`)
 
